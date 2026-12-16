@@ -93,7 +93,7 @@ async def replay_bench(root: Path, policy: str, n: int, seed: int, llm_mode: str
         "seed": seed,
         "asr": c.asr.name,
         "tts": c.tts.name,
-        "llm": getattr(c.llm, "model", ""),
+        "llm": getattr(c.llm, "model", "recorded openai/gpt-oss-20b replies (closest prompt)"),
         "llm_mode": llm_mode,
     }
     RESULTS.mkdir(exist_ok=True)
@@ -252,6 +252,7 @@ def wer_bench(root: Path, model: str = "base", seed: int = 0, b: int = 1000, thr
     rtf = np.array([r["asr_s"] / r["audio_s"] for r in rows if r["audio_s"] > 0])
     summary = {
         "asr": asr.name,
+        "threads": threads,
         "utterances": len(rows),
         "words": int(words.sum()),
         "wer": float(edits.sum() / words.sum()),
