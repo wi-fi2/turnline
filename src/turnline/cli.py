@@ -105,7 +105,7 @@ def cmd_serve(args) -> None:
         traces=args.traces,
         trust_proxy=args.trust_proxy,
     )
-    uvicorn.run(create_app(cfg), host=args.host, port=args.port, log_level="info")
+    uvicorn.run(create_app(cfg, preload=True), host=args.host, port=args.port, log_level="info")
 
 
 def main(argv: list[str] | None = None) -> None:

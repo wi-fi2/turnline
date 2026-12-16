@@ -76,6 +76,7 @@ class TurnTrace:
             "trace_id": self.trace_id,
             "marks_ms": {k: round(v, 1) for k, v in self.marks.items()},
             "over_budget": self.over_budget(),
+            "budget": self.budget,
             **self.attrs,
         }
 

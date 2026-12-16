@@ -123,9 +123,18 @@ class WSTransport:
         await self.ws.send_bytes(data)
 
 
-def create_app(cfg: ServeConfig | None = None, components_factory=None) -> FastAPI:
+def create_app(cfg: ServeConfig | None = None, components_factory=None, preload: bool = False) -> FastAPI:
+    """`preload` loads the models at startup instead of on the first conversation."""
+    from contextlib import asynccontextmanager
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        if preload:
+            await asyncio.to_thread(components)
+        yield
+
     cfg = cfg or ServeConfig()
-    app = FastAPI(title="turnline")
+    app = FastAPI(title="turnline", lifespan=lifespan)
     limiter = RateLimiter(cfg.sessions_per_ip, cfg.window_s, cfg.max_concurrent)
     log = TraceLog(cfg.traces)
     state: dict = {}
