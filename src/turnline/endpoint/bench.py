@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import itertools
 import json
+import resource
+import sys
 import time
 from pathlib import Path
 
@@ -43,6 +45,9 @@ BOOT_FIELDS = {
     "dec_p95": ("decision_p95_ms", "decision_p95_ci"),
     "fir": ("fir", "fir_ci"),
 }
+
+
+RSS_PER_MB = 1 << 20 if sys.platform == "darwin" else 1 << 10  # ru_maxrss is bytes on macOS, KiB on Linux
 
 
 def zero_padded(r: dict) -> bool:
@@ -123,25 +128,28 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
 
     models = {fs: M.train(train, fs, seed) for fs in ("all", "acoustic", "text")}
 
-    def gbm_ms(m: M.Endpointer, rs: list[dict]) -> np.ndarray:
-        """Features + model time per clip: the measured acoustic-feature time plus one timed call."""
+    per_call_ms: dict[str, float] = {}
+
+    def gbm_ms(m: M.Endpointer, rs: list[dict], key: str) -> np.ndarray:
+        """Features + model time per clip: the measured acoustic-feature time plus one timed call
+        (the mean of up to 200 single-row calls, timed in this run and recorded in the result)."""
         x = M.matrix(rs[:200], m.names)
         t0 = time.perf_counter()
         for i in range(len(x)):
             m.score(x[i : i + 1])
-        per_call = (time.perf_counter() - t0) / len(x) * 1000
-        return np.array([r["acoustic_s"] * 1000 + per_call for r in rs])
+        per_call_ms[key] = (time.perf_counter() - t0) / len(x) * 1000
+        return np.array([r["acoustic_s"] * 1000 + per_call_ms[key] for r in rs])
 
-    def arms(rs):
+    def arms(rs, split):
         """score, model time (ms), needs_asr for every endpointer on a set of rows."""
         d = {}
         for fs in ("all", "acoustic"):
             m = models[fs]
-            d[f"learned-{fs}"] = (m.score(M.matrix(rs, m.names)), gbm_ms(m, rs), m.needs_text)
+            d[f"learned-{fs}"] = (m.score(M.matrix(rs, m.names)), gbm_ms(m, rs, f"learned-{fs}/{split}"), m.needs_text)
         d["smart-turn"] = (np.array([r["smart_turn"] for r in rs]), np.array([r["smart_turn_s"] * 1000 for r in rs]), False)
         return d
 
-    arms_val, arms_test = arms(val), arms(test)
+    arms_val, arms_test = arms(val, "val"), arms(test, "test")
     fixed = {f"fixed-{t}ms": Fixed(t) for t in FIXED_MS}
 
     def data(rs, arm_d):
@@ -291,6 +299,7 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
             "load_avg_asr_pass_test": q([r["asr_load"] for r in test if r.get("asr_load") is not None])
             if any(r.get("asr_load") is not None for r in test)
             else None,
+            "trailing_ms_synthetic_eng": q([r["trailing_ms"] for r in rows if r["language"] == "eng" and r["synthetic"]]),
             "trailing_ms_human_by_label": {
                 str(lab): q([r["trailing_ms"] for r in rows if r["language"] == "eng" and not r["synthetic"] and r["complete"] == lab])
                 for lab in (True, False)
@@ -305,7 +314,9 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
         "permutation_importance_val_auc": importances,
         "bootstrap": {"resamples": b, "seed": seed},
         "selection_keys": list(SELECT_KEYS),
+        "gbm_call_ms": per_call_ms,
         "runtime_s": round(time.time() - t_start, 1),
+        "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / RSS_PER_MB, 1),
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=1, default=float))
