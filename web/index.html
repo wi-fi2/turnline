@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>turnline</title>
+    <style>
+      :root { --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --bar: #3a6ea5; --over: #c0533a; --line: #e4e1da; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #161615; --fg: #ecebe7; --muted: #9b9a95; --bar: #6fa0d6; --over: #e0775c; --line: #2c2b29; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      .sub { color: var(--muted); margin: 0 0 20px; }
+      button { font: inherit; font-weight: 600; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; }
+      #status { margin-left: 12px; color: var(--muted); }
+      section { margin-top: 24px; }
+      h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+      #log p { margin: 4px 0; } #log .you::before { content: "you · "; color: var(--muted); }
+      #log .agent::before { content: "agent · "; color: var(--muted); } #log .sys { color: var(--muted); font-style: italic; }
+      .fall { border-top: 1px solid var(--line); padding: 8px 0; }
+      svg text { fill: var(--fg); font: 11px system-ui, sans-serif; } svg .title { fill: var(--muted); }
+      svg .val { fill: var(--muted); } svg .bar { fill: var(--bar); } svg .over { fill: var(--over); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>turnline</h1>
+      <p class="sub">A voice agent that learns when you have finished speaking. Talk, pause, interrupt it.
+        Each turn shows where the time went after you stopped talking.</p>
+      <button id="talk">Talk</button><span id="status">stopped</span>
+      <section><h2>Latency per turn</h2><div id="waterfalls"></div></section>
+      <section><h2>Conversation</h2><div id="log"></div></section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
