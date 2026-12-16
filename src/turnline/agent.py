@@ -106,6 +106,7 @@ class Session:
         self.frame_times: deque[float] = deque(maxlen=4096)
         self.frame_base = 0  # absolute index of frame_times[0]
         self.ring: deque[np.ndarray] = deque(maxlen=self.PREROLL_FRAMES)
+        self.ring_probs: deque[float] = deque(maxlen=self.PREROLL_FRAMES)
         self.turn_frames: list[np.ndarray] | None = None
         self.turn_probs: list[float] = []
         self.eos_frame = -1
@@ -141,14 +142,17 @@ class Session:
             self.turn_probs.append(prob)
         else:
             self.ring.append(x)
+            self.ring_probs.append(prob)
         ev = self.sm.push(prob)
         if ev and ev.kind == "speech_start":
             if self.speaking():
                 await self.barge_in(ev)
             if self.turn_frames is None:
-                self.turn_frames = list(self.ring)
-                self.turn_probs = [0.0] * (len(self.turn_frames) - 1) + [prob]
+                # Keep the VAD's own probabilities for the pre-roll, as the offline features see them
+                # (VAD over the whole clip): zeros here would move the first speech region late.
+                self.turn_frames, self.turn_probs = list(self.ring), list(self.ring_probs)
                 self.ring.clear()
+                self.ring_probs.clear()
             elif self.decision_task is not None:
                 self._note("resume", frame=ev.frame, silence_ms=(ev.speech_frame - self.eos_frame - 1) * FRAME_MS)
                 self.decision_task.cancel()

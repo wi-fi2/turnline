@@ -176,3 +176,18 @@ async def test_asr_failure_under_a_transcript_model_reports_an_error_and_the_ses
     assert types[0] == "error" and "asr down" in rec.messages[0][1]["message"]
     assert "turn_end" in types and "metrics" in types
     await s.close()
+
+
+async def test_turn_keeps_the_vad_probabilities_of_its_onset_frames():
+    """The pre-roll's speech frames keep their real VAD probabilities, so the live turn's speech
+    regions start where the offline features (VAD over the whole clip) say speech started."""
+    from turnline.agent import ScoredEndpointer
+    from turnline.vad import speech_regions
+
+    seen = []
+    ep = ScoredEndpointer("probe", lambda audio, probs, lang, tr: seen.append((len(audio), probs)) or 0.9, 0.8, 0.5, 600, 1200)
+    await run_episode(episode(Step(silence(480), 0), Step(tone(800), 1500)), components(ep), pace=0)
+    n_audio, probs = seen[0]
+    assert n_audio == len(probs) * 512
+    # 10 pre-roll frames: 7 of silence, then the 3 speech frames that triggered speech_start.
+    assert speech_regions(probs)[0] == (7, 7 + 25)
