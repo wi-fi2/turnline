@@ -39,9 +39,12 @@ def components(policy: str, llm_mode: str):
     from .vad import SileroVAD
 
     asr = LocalWhisper("base", threads=2)
+    # "demo" answers every turn with the recorded reply closest to the transcript, at the recorded
+    # token timing: real provider latency without spending API quota.
+    llm = DemoLLM(LLM_CACHE) if llm_mode == "demo" else RecordedLLM(LLM_CACHE, mode=llm_mode)
     return Components(
         asr=asr,
-        llm=RecordedLLM(LLM_CACHE, mode=llm_mode),
+        llm=llm,
         tts=PiperTTS(threads=1),
         endpointer=make_endpointer(policy, asr),
         vad_factory=SileroVAD,
