@@ -95,14 +95,17 @@ def build_acoustic(root: Path, out: Path) -> None:
             _progress(i, len(rows), t_start)
 
 
-def build_asr(root: Path, out: Path, model: str = "base", languages=("eng",), threads: int = 2) -> None:
+def build_asr(root: Path, out: Path, model: str = "base", languages=("eng",), threads: int = 2, limit: int | None = None) -> None:
     """Pass 2: Whisper transcripts (and their run time) of the same turn audio. Whisper-base writes
     Hindi in Urdu script, so only English is transcribed by default (see README)."""
     from ..asr import LANG_CODES, LocalWhisper
 
     out.mkdir(parents=True, exist_ok=True)
     cache = out / "asr.jsonl"
+    done = sum(1 for _ in cache.open()) if cache.exists() else 0
     rows = _todo(root, cache, lambda r: r["language"] in languages)
+    if limit is not None:
+        rows = rows[: max(0, limit - done)]  # the fixed order makes the first `limit` clips a seeded sample
     vad, asr = SileroVAD(), LocalWhisper(model, threads=threads)
     t_start = time.time()
     print(f"ASR pass: {len(rows)} clips with {asr.name}", flush=True)

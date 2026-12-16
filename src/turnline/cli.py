@@ -30,7 +30,7 @@ def cmd_features(args) -> None:
     if args.which in ("acoustic", "all"):
         build_acoustic(root, root / "features")
     if args.which in ("asr", "all"):
-        build_asr(root, root / "features", model=args.asr_model)
+        build_asr(root, root / "features", model=args.asr_model, limit=args.asr_limit)
 
 
 def cmd_train(args) -> None:
@@ -76,6 +76,21 @@ def cmd_bench(args) -> None:
         print(json.dumps(wer_bench(root, args.asr_model)["summary"], indent=1))
 
 
+def cmd_fetch_models(args) -> None:
+    """Download every model `serve` needs, so a container starts without network access."""
+    from .endpoint.smartturn import URL as ST_URL
+    from .paths import fetch, whisper_dir
+    from .tts import PiperTTS
+    from .vad import SileroVAD
+
+    SileroVAD()
+    fetch(ST_URL, "smart-turn-v3.2-cpu.onnx")
+    for size in args.whisper:
+        whisper_dir(size)
+    PiperTTS()
+    print("models ready")
+
+
 def cmd_serve(args) -> None:
     import uvicorn
 
@@ -108,6 +123,7 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("features", help="precompute VAD, prosody, Smart Turn scores and Whisper transcripts")
     s.add_argument("which", choices=["acoustic", "asr", "all"], nargs="?", default="all")
     s.add_argument("--asr-model", default="base")
+    s.add_argument("--asr-limit", type=int, default=2400, help="English clips to transcribe (the results used 2400)")
     s.set_defaults(fn=cmd_features)
 
     s = sub.add_parser("train-endpoint", help="train the endpointer, choose its policy, write results and the model")
@@ -126,6 +142,10 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--bootstrap", type=int, default=1000)
     s.add_argument("--seed", type=int, default=0)
     s.set_defaults(fn=cmd_bench)
+
+    s = sub.add_parser("fetch-models", help="download the VAD, ASR, TTS and Smart Turn models")
+    s.add_argument("--whisper", nargs="+", default=["base"])
+    s.set_defaults(fn=cmd_fetch_models)
 
     s = sub.add_parser("serve", help="run the voice agent (web client + WebSocket)")
     s.add_argument("--policy", default="learned")

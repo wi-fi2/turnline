@@ -1,0 +1,8 @@
+.venv
+data
+traces
+web/node_modules
+web/dist
+src/turnline/static
+**/__pycache__
+.git
