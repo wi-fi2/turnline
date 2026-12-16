@@ -1,0 +1,860 @@
+{
+ "summary": {
+  "policy": "fixed-700ms",
+  "episodes": 30,
+  "pace": 1.0,
+  "premature_episodes": 6,
+  "first_turn_marks_ms": {
+   "endpoint": {
+    "n": 24,
+    "p50": 704.7,
+    "p95": 706.285
+   },
+   "asr": {
+    "n": 24,
+    "p50": 1459.0,
+    "p95": 2256.6949999999993
+   },
+   "llm_first_token": {
+    "n": 24,
+    "p50": 1933.85,
+    "p95": 2754.824999999999
+   },
+   "tts_first_audio": {
+    "n": 24,
+    "p50": 2389.5,
+    "p95": 3209.0249999999987
+   }
+  },
+  "all_turn_marks_ms": {
+   "endpoint": {
+    "n": 30,
+    "p50": 704.7,
+    "p95": 706.255
+   },
+   "asr": {
+    "n": 30,
+    "p50": 1481.3,
+    "p95": 2389.3499999999995
+   },
+   "llm_first_token": {
+    "n": 30,
+    "p50": 1956.0,
+    "p95": 2902.5599999999995
+   },
+   "tts_first_audio": {
+    "n": 30,
+    "p50": 2403.5,
+    "p95": 3280.845
+   }
+  },
+  "stage_durations_ms": {
+   "endpoint->asr": {
+    "n": 30,
+    "p50": 776.5,
+    "p95": 1687.0449999999996
+   },
+   "asr->llm_first_token": {
+    "n": 30,
+    "p50": 451.6,
+    "p95": 513.2199999999999
+   },
+   "llm_first_token->tts_first_audio": {
+    "n": 30,
+    "p50": 436.9000000000001,
+    "p95": 607.755
+   }
+  },
+  "llm_sources": [
+   "demo"
+  ],
+  "load_avg_1m": {
+   "min": 3.19873046875,
+   "median": 3.849365234375,
+   "max": 5.35595703125
+  }
+ },
+ "episodes": [
+  {
+   "file": "edacc-0119.wav",
+   "premature": 1,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ],
+    [
+     2,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "interrupted",
+     "marks_ms": {
+      "endpoint": 704.8
+     }
+    },
+    {
+     "turn": 2,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 705.0,
+      "asr": 1317.8,
+      "llm_first_token": 1828.4,
+      "tts_first_audio": 2202.0
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0015.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 702.8,
+      "asr": 1371.7,
+      "llm_first_token": 1883.5,
+      "tts_first_audio": 2300.7
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0093.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 706.2,
+      "asr": 1195.9,
+      "llm_first_token": 1707.4,
+      "tts_first_audio": 2130.1
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0037.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.9,
+      "asr": 1422.5,
+      "llm_first_token": 1531.3,
+      "tts_first_audio": 1962.4
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0026.wav",
+   "premature": 1,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ],
+    [
+     2,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "interrupted",
+     "marks_ms": {
+      "endpoint": 704.7
+     }
+    },
+    {
+     "turn": 2,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 703.8,
+      "asr": 1670.6,
+      "llm_first_token": 2133.5,
+      "tts_first_audio": 2454.7
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0193.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.6,
+      "asr": 1205.2,
+      "llm_first_token": 1636.1,
+      "tts_first_audio": 1968.5
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0130.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.5,
+      "asr": 1307.4,
+      "llm_first_token": 1747.7,
+      "tts_first_audio": 2267.8
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0017.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 705.1,
+      "asr": 1437.2,
+      "llm_first_token": 1947.4,
+      "tts_first_audio": 2376.5
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0050.wav",
+   "premature": 2,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ],
+    [
+     2,
+     null,
+     700.0
+    ],
+    [
+     3,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "interrupted",
+     "marks_ms": {
+      "endpoint": 705.9,
+      "asr": 1223.4
+     }
+    },
+    {
+     "turn": 2,
+     "status": "interrupted",
+     "marks_ms": {
+      "endpoint": 706.4,
+      "asr": 1156.9
+     }
+    },
+    {
+     "turn": 3,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 705.5,
+      "asr": 1216.7,
+      "llm_first_token": 1728.6,
+      "tts_first_audio": 2130.0
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0065.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 705.1,
+      "asr": 1285.6,
+      "llm_first_token": 1795.9,
+      "tts_first_audio": 2249.0
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0075.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.6,
+      "asr": 1270.4,
+      "llm_first_token": 1624.1,
+      "tts_first_audio": 2249.9
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0142.wav",
+   "premature": 1,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ],
+    [
+     2,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "interrupted",
+     "marks_ms": {
+      "endpoint": 703.9
+     }
+    },
+    {
+     "turn": 2,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.6,
+      "asr": 2446.5,
+      "llm_first_token": 2962.5,
+      "tts_first_audio": 3266.6
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0019.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 705.0,
+      "asr": 1465.1,
+      "llm_first_token": 1818.8,
+      "tts_first_audio": 2404.5
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0042.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.0,
+      "asr": 1346.5,
+      "llm_first_token": 1778.5,
+      "tts_first_audio": 2163.8
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0121.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 702.7,
+      "asr": 1900.8,
+      "llm_first_token": 2332.8,
+      "tts_first_audio": 2713.4
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0086.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 708.7,
+      "asr": 3012.1,
+      "llm_first_token": 3444.1,
+      "tts_first_audio": 3883.6
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0104.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.6,
+      "asr": 1497.5,
+      "llm_first_token": 2011.8,
+      "tts_first_audio": 2376.5
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0150.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.8,
+      "asr": 1559.9,
+      "llm_first_token": 1999.8,
+      "tts_first_audio": 2539.5
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0071.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 699.5,
+      "asr": 2319.5,
+      "llm_first_token": 2829.3,
+      "tts_first_audio": 3292.5
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0135.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 703.5,
+      "asr": 1498.3,
+      "llm_first_token": 2010.1,
+      "tts_first_audio": 2447.2
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0181.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.7,
+      "asr": 1452.9,
+      "llm_first_token": 1964.6,
+      "tts_first_audio": 2402.5
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0136.wav",
+   "premature": 1,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ],
+    [
+     2,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "interrupted",
+     "marks_ms": {
+      "endpoint": 704.6
+     }
+    },
+    {
+     "turn": 2,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.1,
+      "asr": 1865.5,
+      "llm_first_token": 2219.4,
+      "tts_first_audio": 2997.1
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0111.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 703.8,
+      "asr": 1611.1,
+      "llm_first_token": 2043.0,
+      "tts_first_audio": 2458.9
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0139.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.9,
+      "asr": 1568.0,
+      "llm_first_token": 2079.7,
+      "tts_first_audio": 2516.4
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0004.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.7,
+      "asr": 1408.5,
+      "llm_first_token": 1920.3,
+      "tts_first_audio": 2341.2
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0186.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.7,
+      "asr": 1775.9,
+      "llm_first_token": 2287.6,
+      "tts_first_audio": 2736.0
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0087.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 703.1,
+      "asr": 1668.0,
+      "llm_first_token": 2100.0,
+      "tts_first_audio": 2551.2
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0164.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 705.0,
+      "asr": 1434.4,
+      "llm_first_token": 1544.6,
+      "tts_first_audio": 2069.4
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0059.wav",
+   "premature": 1,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ],
+    [
+     2,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "interrupted",
+     "marks_ms": {
+      "endpoint": 704.4
+     }
+    },
+    {
+     "turn": 2,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 704.7,
+      "asr": 1586.5,
+      "llm_first_token": 2016.9,
+      "tts_first_audio": 2494.1
+     }
+    }
+   ]
+  },
+  {
+   "file": "edacc-0008.wav",
+   "premature": 0,
+   "decisions": [
+    [
+     1,
+     null,
+     700.0
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "status": "done",
+     "marks_ms": {
+      "endpoint": 706.3,
+      "asr": 1795.1,
+      "llm_first_token": 1904.3,
+      "tts_first_audio": 2412.1
+     }
+    }
+   ]
+  }
+ ],
+ "seed": 0,
+ "asr": "faster-whisper/base/int8",
+ "tts": "piper/en_US-lessac-medium",
+ "llm": "recorded openai/gpt-oss-20b replies (closest prompt)",
+ "llm_mode": "demo"
+}

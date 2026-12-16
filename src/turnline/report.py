@@ -56,14 +56,21 @@ def replay_table(results: list[dict]) -> str:
     """End-to-end replays: ms from end of speech to each milestone, first turn of each episode."""
     keys = ("endpoint", "asr", "llm_first_token", "tts_first_audio")
     lines = [
-        "| endpointer | episodes | cut off early | " + " | ".join(f"{k} p50 / p95" for k in keys) + " |",
-        "|---|---|---|" + "---|" * len(keys),
+        "| endpointer | episodes | cut off early | first turns answered | "
+        + " | ".join(f"{k} p50 / p95" for k in keys)
+        + " | load avg (median) |",
+        "|---|---|---|---|" + "---|" * len(keys) + "---|",
     ]
     for r in results:
         s = r["summary"]
         m = s["first_turn_marks_ms"]
         cells = [f"{m[k]['p50']:.0f} / {m[k]['p95']:.0f}" if k in m else "n/a" for k in keys]
-        lines.append(f"| {s['policy']} | {s['episodes']} | {s['premature_episodes']} | " + " | ".join(cells) + " |")
+        n = m.get("tts_first_audio", {}).get("n", 0)
+        load = s.get("load_avg_1m", {}).get("median")
+        load_cell = "n/a" if load is None else f"{load:.1f}"
+        lines.append(
+            f"| {s['policy']} | {s['episodes']} | {s['premature_episodes']} | {n} | " + " | ".join(cells) + f" | {load_cell} |"
+        )
     return "\n".join(lines)
 
 
