@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>turnline: my learned endpointer lost to a {{headline_ms}} ms timer</title>
+<meta name="description" content="A streaming voice agent and an end-of-turn benchmark on {{n_test}} held-out clips. The learned endpointer lost to a fixed timer; Smart Turn decided {{st_ddec_abs}} ms sooner, but CPU speech recognition hid the difference.">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="turnline: my learned model lost to a {{headline_ms}} ms timer">
+<meta property="og:description" content="An end-of-turn benchmark for voice agents that leads with its negative result.">
+<meta property="og:url" content="https://wi-fi2.github.io/turnline/">
+<meta property="og:image" content="https://wi-fi2.github.io/turnline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/turnline/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://wi-fi2.github.io/turnline/">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <span class="brand"><span class="led" aria-hidden="true"></span>turnline</span>
+  <span class="model">end-of-turn bench, {{n_test}} held-out clips</span>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <h1 id="hero-h">My learned model lost to a [[headline_ms]] ms timer.</h1>
+  <p class="lede">turnline is a streaming voice agent built to answer the moment you stop talking. Its own end-of-turn model did not beat a fixed silence timer. Pipecat's Smart Turn declared the turn over [[st_ddec_abs]] ms sooner at the median, and barge-in stops the agent [[barge_p50]] ms after you start talking over it (p50). On this CPU none of that reached the user: the transcript arrived after every decision.</p>
+  <figure class="panel hero-panel">
+    {{chart:hero}}
+    <figcaption>Turn-over decision, median ms after the last speech frame, on [[n_test]] held-out clips. Every policy was tuned to cut people off no more often than the [[headline_ms]] ms timer.</figcaption>
+  </figure>
+</section>
+
+<section id="try" aria-labelledby="try-h">
+  <div class="head">
+    <h2 id="try-h">Try it: replay a turn</h2>
+    <p>[[live_n]] recorded episodes: one Indian-English utterance each, streamed in real time through the full session under three endpointers. Pick one to see where each policy declared the turn over and how long every stage took. Arrow keys step through the episodes. No audio is played or shipped.</p>
+  </div>
+  <div id="app" class="app" data-src="/turnline/data/replays.json">
+    <noscript><p class="empty">The replayer needs JavaScript. The same records are in <a href="https://github.com/{{repo}}/tree/{{sha}}/traces">traces/</a>.</p></noscript>
+    <p class="loading" aria-hidden="true">Loading the traces…</p>
+  </div>
+</section>
+
+<section aria-labelledby="problem-h">
+  <div class="head">
+    <h2 id="problem-h">The problem: cutting people off, or answering late</h2>
+  </div>
+  <div class="cols">
+    <p>A voice agent has to decide when you have finished. Most wait for a fixed stretch of silence. People pause mid-sentence, though: in the human test recordings, [[pause_n]] mid-turn pauses had a median of [[pause_p50]] ms and a 95th percentile of [[pause_p95]] ms. A [[headline_ms]] ms timer still cuts people off [[fixed_fir]] of the time, and every reply waits the full [[headline_ms]] ms.</p>
+    <p>A learned endpointer should know the difference between "um, and…" and a finished question, end finished turns early and wait out the unfinished ones. The benchmark asks whether it does, at the same cut-off rate as the timer. turnline's model reads prosody (pitch and energy at the end of speech, speaking rate, earlier pauses) and transcript cues (a trailing "and", a filler, no final punctuation).</p>
+  </div>
+</section>
+
+<section aria-labelledby="how-h">
+  <div class="head">
+    <h2 id="how-h">How it works: the signal chain</h2>
+  </div>
+  <ol class="chain" aria-label="Signal chain from microphone to speaker">
+    <li class="node"><span class="nm">Mic</span><span class="ds">AudioWorklet, {{sr_khz}} kHz PCM over a WebSocket</span></li>
+    <li class="node vad"><span class="nm">VAD</span><span class="ds">Silero, [[frame_ms]] ms frames. After [[first_check]] ms of silence it reports end of speech.</span></li>
+    <li class="node split">
+      <span class="branch"><span class="nm">Endpointer</span><span class="ds">Fixed timer, turnline GBM or Smart Turn. Scores the pause once and waits by score.</span></span>
+      <span class="par" aria-hidden="true">∥</span>
+      <span class="branch"><span class="nm">ASR</span><span class="ds">faster-whisper base on CPU, started at the same check for every policy.</span></span>
+    </li>
+    <li class="node"><span class="nm">LLM</span><span class="ds">Streamed; the demo replays recorded replies at their recorded token timing.</span></li>
+    <li class="node"><span class="nm">TTS</span><span class="ds">Piper on CPU, sentence by sentence, back to an AudioWorklet.</span></li>
+  </ol>
+  <div class="cols">
+    <p><strong>Barge-in.</strong> If the VAD hears speech while the agent is talking, the server cancels the LLM and TTS and tells the browser to flush playback.</p>
+    <p><strong>Budget.</strong> Every stage writes a span to a JSONL trace, checked against a latency budget per turn. The replayer above reads those traces.</p>
+  </div>
+</section>
+
+<section aria-labelledby="res-h">
+  <div class="head">
+    <h2 id="res-h">Results</h2>
+    <p>[[n_test]] held-out Smart Turn v3.2 English clips ([[n_complete]] finished, [[n_incomplete]] unfinished turns). Intervals are 95%, from [[boot_n]] paired bootstrap resamples over clips and pauses.</p>
+  </div>
+  <div class="table-scroll panel">
+  <table>
+    <caption>Every policy tuned on validation to the [[headline_ms]] ms timer's cut-off rate, then run once on test. Decision: ms from the last speech frame to "turn over", model compute included.</caption>
+    <thead><tr><th scope="col">Endpointer</th><th scope="col" class="num">Cut-off rate [95% CI]</th><th scope="col" class="num">Δ vs timer, pp</th><th scope="col" class="num">Decision p50 / p95 (mean)</th><th scope="col" class="num">Δ decision p50 vs timer</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="key k-fixed" aria-hidden="true"></span>Fixed [[headline_ms]] ms timer</th><td class="num">[[fixed_fir]] {{fixed_fir_ci}}</td><td class="num"></td><td class="num">[[fixed_dec_p50]] / [[fixed_dec_p95]]</td><td class="num"></td></tr>
+      <tr><th scope="row"><span class="key k-st" aria-hidden="true"></span>Smart Turn v3.2</th><td class="num">[[st_fir]] {{st_fir_ci}}</td><td class="num">[[st_dfir]] {{st_dfir_ci}}</td><td class="num">[[st_dec_p50]] / [[st_dec_p95]] ({{st_dec_mean}})</td><td class="num hi">[[st_ddec]] ms {{st_ddec_ci}}</td></tr>
+      <tr><th scope="row"><span class="key k-pro" aria-hidden="true"></span>turnline GBM, prosody only</th><td class="num">[[pro_fir]] {{pro_fir_ci}}</td><td class="num">[[pro_dfir]] {{pro_dfir_ci}}</td><td class="num">[[pro_dec_p50]] / [[pro_dec_p95]] ({{pro_dec_mean}})</td><td class="num">[[pro_ddec]] ms {{pro_ddec_ci}}</td></tr>
+      <tr><th scope="row"><span class="key k-all" aria-hidden="true"></span>turnline GBM, prosody + transcript</th><td class="num">[[all_fir]] {{all_fir_ci}}</td><td class="num">[[all_dfir]] {{all_dfir_ci}}</td><td class="num">[[all_dec_p50]] / [[all_dec_p95]] ({{all_dec_mean}})</td><td class="num bad">[[all_ddec]] ms {{all_ddec_ci}}</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="cols">
+    <p><strong>Smart Turn decides sooner</strong>, [[st_ddec_abs]] ms at the median, at a cut-off rate the data cannot tell apart from the timer's ([[st_dfir]] pp, interval {{st_dfir_ci}}). That is non-inferiority within [[st_dfir_hi]] points, not equality. Its p95 is no better ([[st_ddec95]] ms {{st_ddec95_ci}}).</p>
+    <p><strong>turnline's own model loses.</strong> Prosody alone separates finished from unfinished turns poorly (AUC [[auc_pro]] against Smart Turn's [[auc_st]]), so it sends [[pro_fallback_share]] of finished turns to a [[pro_fallback]] ms fallback. The transcript lifts AUC to [[auc_all]] and cuts off fewer people, but the model has to wait for Whisper.</p>
+  </div>
+
+  <h3>Every timer target, not just {{headline_ms}} ms</h3>
+  <figure class="panel">
+    {{chart:legend}}
+    {{chart:frontier}}
+    <figcaption>Lower and further left is better. Each policy was matched to [[n_targets]] fixed timers; the ringed points are the [[headline_ms]] ms comparison fixed before any test result was seen.</figcaption>
+    <details class="datatable"><summary>Show the chart as a table</summary><div class="table-scroll">{{chart:frontiertable}}</div></details>
+  </figure>
+
+  <h3>Classification</h3>
+  <div class="table-scroll">{{chart:classification}}</div>
+  <p class="small">Hindi ([[n_hin]] test clips, all synthetic, no transcripts): prosody-only GBM AUC [[auc_hin_pro]], Smart Turn [[auc_hin_st]]. Most useful features on validation: {{top_features}}.</p>
+
+  <h3>End to end, live</h3>
+  <div class="table-scroll">{{chart:live}}</div>
+  <p>Smart Turn says "done" soonest, but the transcript arrives later than every decision, so first audio does not improve. The transcript model cuts off the fewest speakers ([[live_all_cut]], against [[live_fixed_cut]] for the timer) and is the slowest to answer.</p>
+
+  <h3>Barge-in and Indian-English ASR</h3>
+  <div class="cols">
+    <p>Speech onset to the LLM stream cancelled: p50 [[barge_p50]] ms, p95 [[barge_p95]] ms, max [[barge_max]] ms over [[barge_n]] interruptions, timed server-side (VAD detection p50 [[barge_detect_p50]] ms, cancel [[barge_cancel_p50]] ms). A second speaker interrupted the agent in [[barge_speech]] clean and [[barge_speech_snr5]] noisy episodes; non-speech bursts wrongly did in [[barge_noise_white]] white-noise, [[barge_noise_pink]] pink-noise and [[barge_noise_clicks]] click episodes. Audio sent after an interrupt: [[barge_after]].</p>
+    <p>faster-whisper base (int8, CPU) on [[wer_n]] EdAcc Indian-English utterances ([[wer_words]] words): WER [[wer]], 95% CI [[wer_ci]]. The utterances come from [[wer_speakers]] speakers ({{wer_speaker_counts}} utterances), so this is mostly two people, and the interval is narrower than speaker-level variation would give.</p>
+  </div>
+</section>
+
+<section aria-labelledby="lim-h">
+  <div class="head">
+    <h2 id="lim-h">Honest limits</h2>
+  </div>
+  <dl class="limits">
+    <dt>CPU speech recognition hides the differences.</dt>
+    <dd>Whisper base takes [[asr_p50_s]] s (p50) here, longer than any policy waits. End of speech to "turn over and transcript in hand" is [[fixed_ready_p50]] / [[fixed_ready_p95]] ms for all four, and the paired difference from the timer is [[st_dready]] for Smart Turn and every other policy; across all [[n_targets]] targets the largest is [[max_ready_diff]] ms. Smart Turn's [[st_ddec]] ms is decision latency only. The endpointer starts to matter once ASR is faster than the timer.</dd>
+    <dt>The benchmark had a bug, and it was caught and fixed.</dt>
+    <dd>The first run started ASR at the [[first_check]] ms check for the transcript model but only after the timer fired for the others, a "win" that came from overlapping ASR with the wait; every policy now gets the same early ASR, and the first-run numbers are not reported. A review then found the transcript model tied on decision latency, so selection fell back to grid order and picked one eager setting for every target: a [[pre_all_fir]] cut-off rate against the timer's [[fixed_fir]], not matched to it. Ties are now broken by the policy's own timer and every policy was re-picked, which also moved Smart Turn from [[pre_st_fir]] to [[st_fir]] and prosody-only from [[pre_pro_fir]] to [[pro_fir]].</dd>
+    <dt>The clips are not the conversations.</dt>
+    <dd>[[synthetic_share]]% of the English test clips are synthetic speech. Pause lengths are borrowed from pauses inside human clips, not observed per clip. Unfinished human clips are zero-padded far more often than finished ones ([[pad_incomplete]] against [[pad_complete]]), and trailing silence alone separates the labels with AUC [[pad_auc]], so a model could be reading the padding. Smart Turn's validation clips were in its training set. The intervals treat clips and pauses as independent, so they are likely too narrow.</dd>
+    <dt>The live runs are for earlier settings.</dt>
+    <dd>They used the thresholds from before the tie-break fix and a voice whose training data is research-only, answered every turn with one of [[n_recordings]] recorded LLM replies, and ran one after another under different machine load.</dd>
+    <dt>No audio here.</dt>
+    <dd>The Smart Turn data is CC BY 4.0 but its cards credit third-party audio without separate terms, EdAcc names two licences without saying which covers what, and the replay voice's data forbids redistribution. So this page ships timings and Whisper's transcripts, not recordings.</dd>
+  </dl>
+</section>
+
+<section aria-labelledby="links-h">
+  <div class="head"><h2 id="links-h">Links</h2></div>
+  <ul class="links">
+    <li><a href="https://github.com/{{repo}}">Source code and README</a></li>
+    <li><a href="https://github.com/{{repo}}/blob/{{sha}}/results/RESULTS.md">Full results tables, all {{n_targets}} timers</a></li>
+    <li><a href="https://github.com/{{repo}}/blob/{{sha}}/results/data_provenance.json">Data provenance and licences</a></li>
+    <li><a href="https://github.com/{{repo}}/tree/{{sha}}/traces">Replay and barge-in traces</a></li>
+    <li><a href="https://github.com/pipecat-ai/smart-turn">Pipecat Smart Turn</a></li>
+  </ul>
+  <p class="small">Transcripts on this page are faster-whisper output on EdAcc audio (edinburghcstr/edacc; its card names Public Domain and CC BY-SA). Replies are recorded <code>gpt-oss-20b</code> output. Smart Turn v3.2 data CC BY 4.0, pipecat-ai. Code MIT.</p>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Vaibhav Arya · <a href="https://github.com/wi-fi2">GitHub ↗</a> · <a href="https://github.com/{{repo}}/tree/{{sha}}/site">Source for this page</a> · Numbers from <a href="https://github.com/{{repo}}/tree/{{sha}}/results">results/ @ {{sha7}}</a></p>
+</footer>
+</body>
+</html>
