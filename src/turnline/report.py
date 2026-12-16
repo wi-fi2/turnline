@@ -47,3 +47,33 @@ def classification_table(res: dict) -> str:
     n = res["classification_test"][next(iter(res["classification_test"]))]
     lines.append("| n clips | " + " | ".join(str(n[g]["n"]) for g in groups) + " |")
     return "\n".join(lines)
+
+
+def replay_table(results: list[dict]) -> str:
+    """End-to-end replays: ms from end of speech to each milestone, first turn of each episode."""
+    keys = ("endpoint", "asr", "llm_first_token", "tts_first_audio")
+    lines = [
+        "| endpointer | episodes | cut off early | " + " | ".join(f"{k} p50 / p95" for k in keys) + " |",
+        "|---|---|---|" + "---|" * len(keys),
+    ]
+    for r in results:
+        s = r["summary"]
+        m = s["first_turn_marks_ms"]
+        cells = [f"{m[k]['p50']:.0f} / {m[k]['p95']:.0f}" if k in m else "n/a" for k in keys]
+        lines.append(f"| {s['policy']} | {s['episodes']} | {s['premature_episodes']} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def barge_in_table(res: dict) -> str:
+    s = res["summary"]
+    lines = ["| fixture | episodes | interrupted | audio sent after interrupt |", "|---|---|---|---|"]
+    for kind in ("speech", "speech_snr5", "noise_white", "noise_pink", "noise_clicks"):
+        if kind in s:
+            k = s[kind]
+            lines.append(f"| {kind} | {k['episodes']} | {k['interrupted']} | {k['audio_after_interrupt']} |")
+    t = [
+        f"{key}: p50 {s[key]['p50']:.1f}, p95 {s[key]['p95']:.1f}, max {s[key]['max']:.1f} (n={s[key]['n']})"
+        for key in ("onset_to_detect_ms", "detect_to_cancel_ms", "onset_to_cancel_ms")
+        if key in s
+    ]
+    return "\n".join(lines) + "\n\n" + "\n".join(f"- {x}" for x in t)
