@@ -1,0 +1,7 @@
+{
+ "hi": 0.985,
+ "lo": 0.985,
+ "mid_ms": 400,
+ "fallback_ms": 800,
+ "matched_to": "fixed-700ms"
+}
