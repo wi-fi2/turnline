@@ -36,6 +36,7 @@ class ServeConfig:
     asr: str = "base"  # faster-whisper size, or "groq"
     tts: str = "piper"  # piper | tone
     traces: str | None = "traces/turns.jsonl"
+    log_text: bool = False  # also write transcripts and replies to the trace file (off: visitors' words are not kept)
     trust_proxy: bool = False  # take the client IP from the last X-Forwarded-For hop (set on Hugging Face Spaces)
     sessions_per_ip: int = 5  # new conversations per IP per window
     window_s: float = 600.0
@@ -142,7 +143,7 @@ def create_app(cfg: ServeConfig | None = None, components_factory=None, preload:
     cfg = cfg or ServeConfig()
     app = FastAPI(title="turnline", lifespan=lifespan)
     limiter = RateLimiter(cfg.sessions_per_ip, cfg.window_s, cfg.max_concurrent)
-    log = TraceLog(cfg.traces)
+    log = TraceLog(cfg.traces, keep_text=cfg.log_text)
     state: dict = {}
 
     def components() -> Components:

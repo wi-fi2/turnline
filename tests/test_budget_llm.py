@@ -96,3 +96,17 @@ async def test_demo_answers_with_the_closest_recorded_prompt(tmp_path):
         (tmp_path / f"{i}.json").write_text(json.dumps({"messages": [{"role": "user", "content": q}], "deltas": [[0, a]]}))
     demo = DemoLLM(tmp_path, speed=0)
     assert [d async for d in demo.stream([{"role": "user", "content": "can you book me a table"}])] == ["Done."]
+
+
+async def test_trace_log_leaves_out_what_was_said_unless_asked(tmp_path):
+    from conftest import components, tone
+    from turnline.agent import FixedEndpointer
+    from turnline.replay import Episode, Step, run_episode
+
+    for keep in (False, True):
+        path = tmp_path / f"turns-{keep}.jsonl"
+        ep = Episode("t", [Step(tone(800), 1500)], expected_turns=1, tail_ms=3000)
+        await run_episode(ep, components(FixedEndpointer(400)), pace=0, log=TraceLog(path, keep_text=keep))
+        (rec,) = read(path)
+        assert rec["status"] == "done" and "endpoint" in rec["marks_ms"]
+        assert ("transcript" in rec and "spoken" in rec) == keep

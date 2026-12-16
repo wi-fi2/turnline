@@ -97,16 +97,25 @@ class TurnTrace:
         ]
 
 
-class TraceLog:
-    """Appends one JSON object per finished turn: the summary plus its spans."""
+TEXT_ATTRS = ("transcript", "spoken")  # what the user said and what the agent answered
 
-    def __init__(self, path: str | os.PathLike | None):
+
+class TraceLog:
+    """Appends one JSON object per finished turn: the summary plus its spans. What was said is left
+    out unless `keep_text`: timings are enough for the benchmarks, and a public demo should not
+    keep visitors' words."""
+
+    def __init__(self, path: str | os.PathLike | None, keep_text: bool = False):
         self.path = Path(path) if path else None
+        self.keep_text = keep_text
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def write(self, trace: TurnTrace, **extra) -> None:
-        self.write_raw({"type": "turn", **trace.summary(), **extra, "spans": trace.otel()})
+        summary = trace.summary()
+        if not self.keep_text:
+            summary = {k: v for k, v in summary.items() if k not in TEXT_ATTRS}
+        self.write_raw({"type": "turn", **summary, **extra, "spans": trace.otel()})
 
     def write_raw(self, record: dict) -> None:
         if self.path:

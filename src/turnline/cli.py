@@ -103,6 +103,7 @@ def cmd_serve(args) -> None:
         asr=args.asr,
         tts=args.tts,
         traces=args.traces,
+        log_text=args.log_text,
         trust_proxy=args.trust_proxy,
     )
     uvicorn.run(create_app(cfg, preload=True), host=args.host, port=args.port, log_level="info")
@@ -155,6 +156,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--asr", default="base", help="faster-whisper size (tiny, base) or 'groq'")
     s.add_argument("--tts", default="piper", choices=["piper", "tone"])
     s.add_argument("--traces", default="traces/turns.jsonl")
+    s.add_argument("--log-text", action="store_true", help="also log transcripts and replies (off by default)")
     s.add_argument("--trust-proxy", action="store_true", help="client IP = last X-Forwarded-For hop (proxy-appended)")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=7860)
