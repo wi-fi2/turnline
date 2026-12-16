@@ -186,9 +186,21 @@ class Session:
         async def transcript():
             return (await asyncio.shield(asr_task))[0]
 
-        d = await self.c.endpointer.decide(audio, probs, self.c.language, transcript)
+        try:
+            d = await self.c.endpointer.decide(audio, probs, self.c.language, transcript)
+        except Exception as e:  # a failed ASR or scorer must not leave the turn hanging with no reply
+            await self._abandon_turn(f"error: {type(e).__name__}: {e}")
+            return
         self.decision = d
         await self._maybe_end()
+
+    async def _abandon_turn(self, status: str) -> None:
+        """Drop the pending turn so the next utterance starts afresh, and tell the client why."""
+        self._note("turn_error", status=status, frame=self.sm.frame)
+        if self.asr_task is not None and not self.asr_task.done():
+            self.asr_task.cancel()
+        self.turn_frames, self.turn_probs, self.decision, self.decision_task, self.asr_task = None, [], None, None, None
+        await self.t.send_json({"type": "error", "turn": None, "message": status})
 
     async def _maybe_end(self) -> None:
         d = self.decision

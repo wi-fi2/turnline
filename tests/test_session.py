@@ -143,3 +143,36 @@ async def test_barge_in_does_not_wait_for_a_slow_asr_run():
     c = components(FixedEndpointer(300), asr=SlowASR())
     res = await run_episode(episode(Step(tone(600), 500), Step(tone(600), 800), expected=2, tail=1000), c, pace=0.2)
     assert res["barge_in"] and res["barge_in"][0]["detect_to_cancel_ms"] < 100
+
+
+async def test_asr_failure_under_a_transcript_model_reports_an_error_and_the_session_recovers():
+    from conftest import FakeASR
+    from turnline.agent import ScoredEndpointer, Session
+    from turnline.replay import Recorder
+
+    class FlakyASR(FakeASR):
+        def __call__(self, audio, language="en"):
+            if self.calls == 0:
+                self.calls += 1
+                raise RuntimeError("asr down")
+            return super().__call__(audio, language)
+
+    reads_text = ScoredEndpointer("text", lambda audio, probs, lang, tr: 0.9, 0.8, 0.5, 600, 1200, needs_text=True)
+    c = components(reads_text, asr=FlakyASR())
+    res = await run_episode(episode(Step(tone(800), 1500), Step(tone(800), 1500), expected=1), c, pace=0)
+    assert res["events"].count("turn_error") == 1 and res["events"].count("turn_end") == 1
+    assert res["turns"] == [{"turn": 1, "status": "done", "marks_ms": res["turns"][0]["marks_ms"]}]
+
+    # The client is told: an error message, then the second utterance is answered as turn 1.
+    rec = Recorder()
+    s = Session(components(reads_text, asr=FlakyASR()), rec)
+    for x in (tone(800), silence(1500), tone(800), silence(1500)):
+        for i in range(0, len(x), 512):
+            await s.feed((np.clip(x[i : i + 512], -1, 1) * 32767).astype("<i2").tobytes())
+            for task in (s.decision_task, s.asr_task, s.response_task):
+                if task is not None and not task.done():
+                    await asyncio.wait([task])
+    types = [m["type"] for _, m in rec.messages]
+    assert types[0] == "error" and "asr down" in rec.messages[0][1]["message"]
+    assert "turn_end" in types and "metrics" in types
+    await s.close()
