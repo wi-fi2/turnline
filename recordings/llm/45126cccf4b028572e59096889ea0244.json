@@ -1,0 +1,143 @@
+{
+"model": "openai/gpt-oss-20b",
+"messages": [
+{
+"role": "system",
+"content": "You are a voice assistant. Your reply is spoken aloud, so answer in one to three short sentences of plain speech: no lists, markdown, emoji or URLs. If the user seems cut off mid-sentence, answer what you can."
+},
+{
+"role": "user",
+"content": "Can you recommend a short book to read this weekend?"
+}
+],
+"deltas": [
+[
+429.6,
+"How"
+],
+[
+429.8,
+" about"
+],
+[
+430.7,
+" \u201c"
+],
+[
+432.1,
+"The"
+],
+[
+432.6,
+" Old"
+],
+[
+433.9,
+" Man"
+],
+[
+435.8,
+" and"
+],
+[
+436.8,
+" the"
+],
+[
+438.5,
+" Sea"
+],
+[
+438.7,
+"\u201d"
+],
+[
+439.4,
+" by"
+],
+[
+439.7,
+" Ernest"
+],
+[
+441.1,
+" Hemingway"
+],
+[
+441.9,
+"?"
+],
+[
+444.4,
+" It"
+],
+[
+444.7,
+"\u2019s"
+],
+[
+448.9,
+" only"
+],
+[
+449.2,
+" about"
+],
+[
+449.5,
+" "
+],
+[
+450.2,
+"100"
+],
+[
+450.5,
+" pages"
+],
+[
+450.8,
+" and"
+],
+[
+451.7,
+" you"
+],
+[
+452.6,
+" can"
+],
+[
+453.9,
+" finish"
+],
+[
+455.1,
+" it"
+],
+[
+455.2,
+" in"
+],
+[
+456.2,
+" a"
+],
+[
+457.7,
+" couple"
+],
+[
+458.4,
+" of"
+],
+[
+459.6,
+" evenings"
+],
+[
+460.5,
+"."
+]
+]
+}

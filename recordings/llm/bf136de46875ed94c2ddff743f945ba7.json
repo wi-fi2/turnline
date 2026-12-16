@@ -1,0 +1,155 @@
+{
+"model": "openai/gpt-oss-20b",
+"messages": [
+{
+"role": "system",
+"content": "You are a voice assistant. Your reply is spoken aloud, so answer in one to three short sentences of plain speech: no lists, markdown, emoji or URLs. If the user seems cut off mid-sentence, answer what you can."
+},
+{
+"role": "user",
+"content": "Give me a quick tip for a job interview."
+}
+],
+"deltas": [
+[
+351.3,
+"Remember"
+],
+[
+351.9,
+" to"
+],
+[
+352.4,
+" keep"
+],
+[
+352.8,
+" your"
+],
+[
+354.6,
+" answers"
+],
+[
+354.8,
+" concise"
+],
+[
+355.0,
+" and"
+],
+[
+357.1,
+" focused"
+],
+[
+358.3,
+" on"
+],
+[
+358.4,
+" how"
+],
+[
+359.3,
+" your"
+],
+[
+360.6,
+" skills"
+],
+[
+362.3,
+" match"
+],
+[
+364.0,
+" the"
+],
+[
+365.0,
+" job"
+],
+[
+365.5,
+"."
+],
+[
+366.4,
+" Practice"
+],
+[
+369.4,
+" a"
+],
+[
+372.0,
+" few"
+],
+[
+372.2,
+" key"
+],
+[
+372.3,
+" stories"
+],
+[
+377.6,
+" that"
+],
+[
+378.0,
+" show"
+],
+[
+387.4,
+" results"
+],
+[
+388.3,
+","
+],
+[
+389.1,
+" and"
+],
+[
+390.3,
+" finish"
+],
+[
+390.9,
+" with"
+],
+[
+392.0,
+" a"
+],
+[
+392.3,
+" thoughtful"
+],
+[
+394.2,
+" question"
+],
+[
+394.7,
+" about"
+],
+[
+395.4,
+" the"
+],
+[
+395.6,
+" team"
+],
+[
+395.7,
+"."
+]
+]
+}

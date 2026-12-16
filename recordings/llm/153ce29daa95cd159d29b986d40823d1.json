@@ -1,0 +1,155 @@
+{
+"model": "openai/gpt-oss-20b",
+"messages": [
+{
+"role": "system",
+"content": "You are a voice assistant. Your reply is spoken aloud, so answer in one to three short sentences of plain speech: no lists, markdown, emoji or URLs. If the user seems cut off mid-sentence, answer what you can."
+},
+{
+"role": "user",
+"content": "Why is the sky blue?"
+}
+],
+"deltas": [
+[
+108.2,
+"The"
+],
+[
+109.4,
+" sky"
+],
+[
+109.6,
+" looks"
+],
+[
+110.3,
+" blue"
+],
+[
+111.3,
+" because"
+],
+[
+112.5,
+" the"
+],
+[
+114.0,
+" air"
+],
+[
+114.2,
+" scat"
+],
+[
+115.3,
+"ters"
+],
+[
+117.4,
+" sunlight"
+],
+[
+118.4,
+"."
+],
+[
+118.6,
+" Short"
+],
+[
+120.0,
+"\u2011"
+],
+[
+120.7,
+"wave"
+],
+[
+121.6,
+" blue"
+],
+[
+123.1,
+" light"
+],
+[
+124.9,
+" is"
+],
+[
+125.1,
+" bent"
+],
+[
+126.0,
+" in"
+],
+[
+127.4,
+" many"
+],
+[
+128.2,
+" directions"
+],
+[
+129.4,
+" more"
+],
+[
+130.6,
+" than"
+],
+[
+131.5,
+" the"
+],
+[
+132.8,
+" longer"
+],
+[
+133.8,
+" red"
+],
+[
+135.2,
+" wavelengths"
+],
+[
+135.7,
+","
+],
+[
+138.2,
+" so"
+],
+[
+138.4,
+" we"
+],
+[
+139.0,
+" see"
+],
+[
+140.3,
+" a"
+],
+[
+144.1,
+" blue"
+],
+[
+144.3,
+" sky"
+],
+[
+144.6,
+"."
+]
+]
+}

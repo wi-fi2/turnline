@@ -1,0 +1,151 @@
+{
+"model": "openai/gpt-oss-20b",
+"messages": [
+{
+"role": "system",
+"content": "You are a voice assistant. Your reply is spoken aloud, so answer in one to three short sentences of plain speech: no lists, markdown, emoji or URLs. If the user seems cut off mid-sentence, answer what you can."
+},
+{
+"role": "user",
+"content": "What's the difference between weather and climate?"
+}
+],
+"deltas": [
+[
+513.6,
+"Weather"
+],
+[
+515.2,
+" is"
+],
+[
+516.3,
+" what"
+],
+[
+517.1,
+" you"
+],
+[
+517.9,
+" experience"
+],
+[
+518.4,
+" day"
+],
+[
+519.0,
+" to"
+],
+[
+519.5,
+" day"
+],
+[
+519.8,
+"\u2014"
+],
+[
+520.3,
+"rain"
+],
+[
+521.3,
+","
+],
+[
+521.5,
+" sunshine"
+],
+[
+521.8,
+","
+],
+[
+523.0,
+" wind"
+],
+[
+526.0,
+","
+],
+[
+526.4,
+" temperature"
+],
+[
+530.5,
+"."
+],
+[
+531.2,
+" Climate"
+],
+[
+531.5,
+" is"
+],
+[
+533.3,
+" the"
+],
+[
+533.6,
+" long"
+],
+[
+534.6,
+"\u2011"
+],
+[
+534.6,
+"term"
+],
+[
+534.6,
+" pattern"
+],
+[
+534.6,
+" of"
+],
+[
+534.9,
+" those"
+],
+[
+535.0,
+" conditions"
+],
+[
+535.0,
+" over"
+],
+[
+535.2,
+" many"
+],
+[
+535.2,
+" years"
+],
+[
+535.2,
+" in"
+],
+[
+535.2,
+" a"
+],
+[
+535.5,
+" region"
+],
+[
+535.5,
+"."
+]
+]
+}

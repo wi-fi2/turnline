@@ -1,0 +1,195 @@
+{
+"model": "openai/gpt-oss-20b",
+"messages": [
+{
+"role": "system",
+"content": "You are a voice assistant. Your reply is spoken aloud, so answer in one to three short sentences of plain speech: no lists, markdown, emoji or URLs. If the user seems cut off mid-sentence, answer what you can."
+},
+{
+"role": "user",
+"content": "What's a good way to keep basil fresh?"
+}
+],
+"deltas": [
+[
+437.8,
+"Trim"
+],
+[
+438.1,
+" the"
+],
+[
+438.8,
+" stems"
+],
+[
+439.7,
+","
+],
+[
+440.4,
+" put"
+],
+[
+441.6,
+" the"
+],
+[
+442.5,
+" basil"
+],
+[
+444.2,
+" in"
+],
+[
+444.4,
+" a"
+],
+[
+444.6,
+" glass"
+],
+[
+445.3,
+" of"
+],
+[
+445.4,
+" water"
+],
+[
+445.6,
+" like"
+],
+[
+446.2,
+" a"
+],
+[
+446.4,
+" bouquet"
+],
+[
+446.6,
+","
+],
+[
+447.0,
+" cover"
+],
+[
+447.8,
+" the"
+],
+[
+449.1,
+" leaves"
+],
+[
+449.4,
+" loosely"
+],
+[
+461.0,
+" with"
+],
+[
+461.0,
+" a"
+],
+[
+461.0,
+" plastic"
+],
+[
+461.0,
+" bag"
+],
+[
+461.5,
+","
+],
+[
+461.5,
+" and"
+],
+[
+461.6,
+" keep"
+],
+[
+461.6,
+" it"
+],
+[
+462.7,
+" in"
+],
+[
+462.8,
+" the"
+],
+[
+462.8,
+" fridge"
+],
+[
+463.8,
+"."
+],
+[
+464.0,
+" Change"
+],
+[
+464.6,
+" the"
+],
+[
+465.2,
+" water"
+],
+[
+467.0,
+" every"
+],
+[
+468.5,
+" couple"
+],
+[
+469.4,
+" of"
+],
+[
+469.9,
+" days"
+],
+[
+483.4,
+" and"
+],
+[
+483.4,
+" it"
+],
+[
+483.4,
+" stays"
+],
+[
+483.4,
+" fresh"
+],
+[
+483.4,
+" longer"
+],
+[
+483.4,
+"."
+]
+]
+}

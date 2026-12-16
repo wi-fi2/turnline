@@ -33,7 +33,7 @@ def edacc(root: Path) -> list[dict]:
 def components(policy: str, llm_mode: str):
     from .agent import Components
     from .asr import LocalWhisper
-    from .llm import RecordedLLM
+    from .llm import DemoLLM, RecordedLLM
     from .server import make_endpointer
     from .tts import PiperTTS
     from .vad import SileroVAD
@@ -219,10 +219,10 @@ def normalise(text: str) -> list[str]:
     return [w.strip("'") for w in t.split() if w.strip("'") and w.strip("'") not in _FILLERS]
 
 
-def wer_bench(root: Path, model: str = "base", seed: int = 0, b: int = 1000) -> dict:
+def wer_bench(root: Path, model: str = "base", seed: int = 0, b: int = 1000, threads: int = 2) -> dict:
     from .asr import LocalWhisper
 
-    asr = LocalWhisper(model, threads=2)
+    asr = LocalWhisper(model, threads=threads)
     rows = []
     for r in edacc(root):
         audio = load(r["path"])

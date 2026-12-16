@@ -73,7 +73,7 @@ def cmd_bench(args) -> None:
     elif args.suite == "wer":
         from .bench_live import wer_bench
 
-        print(json.dumps(wer_bench(root, args.asr_model)["summary"], indent=1))
+        print(json.dumps(wer_bench(root, args.asr_model, threads=args.threads)["summary"], indent=1))
 
 
 def cmd_fetch_models(args) -> None:
@@ -137,8 +137,9 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--policy", default="learned", help="replay: learned | smart-turn | fixed-<ms>")
     s.add_argument("--episodes", type=int, default=40)
     s.add_argument("--pace", type=float, default=1.0, help="replay: 1 = real time, 0 = as fast as possible")
-    s.add_argument("--llm-mode", default="auto", choices=["auto", "replay", "live"])
+    s.add_argument("--llm-mode", default="demo", choices=["auto", "replay", "live", "demo"])
     s.add_argument("--asr-model", default="base")
+    s.add_argument("--threads", type=int, default=2, help="wer: ASR threads")
     s.add_argument("--bootstrap", type=int, default=1000)
     s.add_argument("--seed", type=int, default=0)
     s.set_defaults(fn=cmd_bench)

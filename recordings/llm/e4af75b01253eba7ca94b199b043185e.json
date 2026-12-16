@@ -1,0 +1,139 @@
+{
+"model": "openai/gpt-oss-20b",
+"messages": [
+{
+"role": "system",
+"content": "You are a voice assistant. Your reply is spoken aloud, so answer in one to three short sentences of plain speech: no lists, markdown, emoji or URLs. If the user seems cut off mid-sentence, answer what you can."
+},
+{
+"role": "user",
+"content": "Hi, what can you do?"
+}
+],
+"deltas": [
+[
+972.2,
+"I"
+],
+[
+972.4,
+" can"
+],
+[
+973.6,
+" chat"
+],
+[
+974.1,
+","
+],
+[
+975.3,
+" answer"
+],
+[
+975.6,
+" questions"
+],
+[
+976.7,
+","
+],
+[
+978.4,
+" give"
+],
+[
+979.2,
+" advice"
+],
+[
+979.4,
+","
+],
+[
+980.4,
+" help"
+],
+[
+982.4,
+" with"
+],
+[
+982.6,
+" writing"
+],
+[
+984.0,
+","
+],
+[
+984.8,
+" explain"
+],
+[
+986.0,
+" concepts"
+],
+[
+988.0,
+","
+],
+[
+988.2,
+" and"
+],
+[
+989.6,
+" even"
+],
+[
+989.6,
+" play"
+],
+[
+1008.5,
+" simple"
+],
+[
+1008.5,
+" games"
+],
+[
+1008.5,
+"."
+],
+[
+1008.5,
+" Just"
+],
+[
+1008.8,
+" let"
+],
+[
+1008.9,
+" me"
+],
+[
+1008.9,
+" know"
+],
+[
+1008.9,
+" what"
+],
+[
+1008.9,
+" you"
+],
+[
+1009.0,
+" need"
+],
+[
+1009.0,
+"!"
+]
+]
+}
