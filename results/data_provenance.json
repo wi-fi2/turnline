@@ -1,0 +1,131 @@
+{
+ "generated_by": "scripts/provenance.py from the local data/ directory",
+ "smart_turn_data": {
+  "repos": {
+   "train": {
+    "repo": "pipecat-ai/smart-turn-data-v3.2-train",
+    "revision": "f8c95d284595defb6b88a715c356cbc5c31b7ad1",
+    "shards_total": 83,
+    "shards_picked": [
+     5,
+     33,
+     49,
+     53
+    ],
+    "matches_seeded_pick": true
+   },
+   "test": {
+    "repo": "pipecat-ai/smart-turn-data-v3.2-test",
+    "revision": "dfc179241fee65b0efe81ca37786f41ce26f38ec",
+    "shards_total": 10,
+    "shards_picked": [
+     0,
+     6,
+     9
+    ],
+    "matches_seeded_pick": true
+   }
+  },
+  "seed": 0,
+  "languages_kept": [
+   "eng",
+   "hin"
+  ],
+  "licence": "cc-by-4.0",
+  "licence_source": "dataset card metadata and body of both repos, read 2026-12-16: 'This dataset is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).' The cards also credit third-party audio (Liva AI, Midcentury, MundoAI) and CC0 freesound noise without stating their terms separately.",
+  "clips": 6495,
+  "clips_per_shard": {
+   "test/0": 921,
+   "test/6": 914,
+   "test/9": 873,
+   "train/33": 943,
+   "train/49": 939,
+   "train/5": 920,
+   "train/53": 985
+  },
+  "clips_by_split_language_source": {
+   "test/eng/human": 1609,
+   "test/eng/synthetic": 722,
+   "test/hin/synthetic": 377,
+   "train/eng/human": 1707,
+   "train/eng/synthetic": 871,
+   "train/hin/synthetic": 470,
+   "val/eng/human": 418,
+   "val/eng/synthetic": 205,
+   "val/hin/synthetic": 116
+  }
+ },
+ "asr_pass": {
+  "model": [
+   "faster-whisper/base/int8"
+  ],
+  "clips_transcribed": 2412,
+  "by_split_language_source": {
+   "test/eng/human": 718,
+   "test/eng/synthetic": 308,
+   "train/eng/human": 725,
+   "train/eng/synthetic": 374,
+   "val/eng/human": 189,
+   "val/eng/synthetic": 98
+  },
+  "note": "English clips, transcribed in the fixed hash order of endpoint/dataset.py and stopped for time; the set is not exactly the first N clips of that order (see README), so `--asr-limit` does not regenerate it exactly."
+ },
+ "edacc": {
+  "repo": "edinburghcstr/edacc",
+  "revision": "d9ae7bd344f0562b766ec93ee5ce8f2f9568ce66",
+  "licence": "Public Domain, Creative Commons Attribution-ShareAlike International Public License (CC-BY-SA)",
+  "licence_source": "dataset card, 'Licensing Information', read 2026-12-16; it names both without saying which part each covers. Only per-utterance counts are committed, no audio or text.",
+  "utterances_sampled": 200,
+  "utterances_scored": 199,
+  "utterances_per_speaker": {
+   "EDACC-C36-A": 110,
+   "EDACC-C05-B": 86,
+   "EDACC-C34-A": 3
+  }
+ },
+ "models": {
+  "smart_turn": {
+   "url": "https://huggingface.co/pipecat-ai/smart-turn-v3/resolve/f766f81d3cfdf7737ac64aad813d91bbfd56bf93/smart-turn-v3.2-cpu.onnx",
+   "licence": "bsd-2-clause (model card metadata)",
+   "parameters": "about 8 M: model card 'Params: 8M'; GitHub README 'approximately 8M parameters' (Whisper Tiny encoder with a linear classifier)"
+  },
+  "silero_vad": {
+   "url": "https://github.com/snakers4/silero-vad/raw/v5.1.2/src/silero_vad/data/silero_vad.onnx",
+   "licence": "MIT"
+  },
+  "faster_whisper": {
+   "Systran/faster-whisper-tiny": "d90ca5fe260221311c53c58e660288d3deb8d356",
+   "Systran/faster-whisper-base": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+  },
+  "piper_voices": {
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "repo_licence": "mit",
+   "voices": {
+    "ljspeech": {
+     "file": "en/en_US/ljspeech/medium/en_US-ljspeech-medium",
+     "dataset_licence": "public domain (MODEL_CARD: 'License: public domain', LJ Speech)",
+     "used_for": "serve and the Docker image"
+    },
+    "lessac": {
+     "file": "en/en_US/lessac/medium/en_US-lessac-medium",
+     "dataset_licence": "Blizzard 2013 Lessac research licence (MODEL_CARD links cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html): research purposes only, no commercial use, no distribution of the materials",
+     "used_for": "the committed live replay and barge-in results; not baked into the image"
+    }
+   }
+  }
+ },
+ "serve_model_downloads_bytes": {
+  "files": {
+   "silero_vad.onnx": 2327524,
+   "smart-turn-v3.2-cpu.onnx": 8679182,
+   "faster-whisper-base/config.json": 2309,
+   "faster-whisper-base/model.bin": 145217532,
+   "faster-whisper-base/tokenizer.json": 2203239,
+   "faster-whisper-base/vocabulary.txt": 459861,
+   "piper/en_US-ljspeech-medium.onnx": 63531379,
+   "piper/en_US-ljspeech-medium.onnx.json": 4972
+  },
+  "total": 222425998
+ }
+}
