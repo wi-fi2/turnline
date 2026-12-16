@@ -1,0 +1,316 @@
+"""One voice conversation: VAD -> endpointing -> ASR -> LLM -> TTS, with barge-in.
+
+The session is driven by audio frames. Silence is counted in frames, so every endpointing decision
+depends only on the audio that arrived, and the replay harness reproduces it exactly. Model calls run
+in worker threads so audio keeps flowing while they work.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import struct
+import time
+from collections import deque
+from dataclasses import dataclass, field
+from typing import Protocol
+
+import numpy as np
+
+from .budget import TraceLog, TurnTrace
+from .endpoint.dataset import turn_audio
+from .llm import SYSTEM_PROMPT, SentenceChunker
+from .vad import FRAME, FRAME_MS, SR, VADStateMachine, speech_regions
+
+FRAME_S = FRAME / SR
+
+
+class Transport(Protocol):
+    async def send_json(self, data: dict) -> None: ...
+    async def send_bytes(self, data: bytes) -> None: ...
+
+
+@dataclass
+class Decision:
+    wait_ms: float  # end the turn once silence since end of speech reaches this
+    score: float | None = None
+    transcript: object | None = None  # asr.Transcript, when the endpointer already ran ASR
+    model_ms: float = 0.0
+
+
+class FixedEndpointer:
+    def __init__(self, silence_ms: float):
+        self.silence_ms = silence_ms
+        self.name = f"fixed-{int(silence_ms)}ms"
+
+    async def decide(self, audio: np.ndarray, probs: np.ndarray, language: str) -> Decision:
+        return Decision(self.silence_ms)
+
+
+class ScoredEndpointer:
+    """Scores the turn once the VAD reports end of speech, then picks a wait from the score (the
+    same three-tier rule as endpoint.policy.Scored, so offline and live numbers describe one policy)."""
+
+    def __init__(self, name: str, score_fn, hi: float, lo: float, mid_ms: float, fallback_ms: float):
+        self.name, self.score_fn = name, score_fn
+        self.hi, self.lo, self.mid_ms, self.fallback_ms = hi, lo, mid_ms, fallback_ms
+
+    async def decide(self, audio: np.ndarray, probs: np.ndarray, language: str) -> Decision:
+        t0 = time.perf_counter()
+        score, transcript = await asyncio.to_thread(self.score_fn, audio, probs, language)
+        wait = 0.0 if score >= self.hi else self.mid_ms if score >= self.lo else self.fallback_ms
+        return Decision(wait, score, transcript, (time.perf_counter() - t0) * 1000)
+
+
+def learned_scorer(model, asr):
+    """Score function for the trained endpointer: acoustic features + ASR transcript features."""
+    from .asr import LANG_CODES
+    from .endpoint import features as F
+
+    def score(audio: np.ndarray, probs: np.ndarray, language: str):
+        regions = speech_regions(probs)
+        tr = asr(audio, LANG_CODES.get(language, "en")) if model.needs_text else None
+        p, _ = model.score_one(F.acoustic(audio, regions), tr.text if tr else "", language, tr.logprob if tr else 0.0)
+        return p, tr
+
+    return score
+
+
+def smart_turn_scorer(st):
+    return lambda audio, probs, language: (st(audio), None)
+
+
+@dataclass
+class Components:
+    asr: object
+    llm: object
+    tts: object
+    endpointer: object
+    vad_factory: object
+    language: str = "eng"
+    budget: dict | None = None
+    asr_lock: asyncio.Semaphore = field(default_factory=lambda: asyncio.Semaphore(1))
+    max_turns: int | None = None
+
+
+class Session:
+    PREROLL_FRAMES = 10  # 320 ms of audio kept from before speech_start, so word onsets are not clipped
+
+    def __init__(self, c: Components, transport: Transport, trace_log: TraceLog | None = None, clock=time.perf_counter):
+        self.c, self.t, self.log, self.clock = c, transport, trace_log or TraceLog(None), clock
+        self.vad = c.vad_factory()
+        self.sm = VADStateMachine()
+        self.buf = b""
+        self.frame_times: deque[float] = deque(maxlen=4096)
+        self.frame_base = 0  # absolute index of frame_times[0]
+        self.ring: deque[np.ndarray] = deque(maxlen=self.PREROLL_FRAMES)
+        self.turn_frames: list[np.ndarray] | None = None
+        self.turn_probs: list[float] = []
+        self.eos_frame = -1
+        self.eos_time = 0.0
+        self.decision_task: asyncio.Task | None = None
+        self.decision: Decision | None = None
+        self.response_task: asyncio.Task | None = None
+        self.playing_until = 0.0
+        self.turn_id = 0
+        self.history: list[dict] = []
+        self.events: list[dict] = []  # decisions, for the replay harness and tests
+
+    # ---- audio in ---------------------------------------------------------------------------
+    async def feed(self, pcm16: bytes) -> None:
+        self.buf += pcm16
+        step = FRAME * 2
+        while len(self.buf) >= step:
+            chunk, self.buf = self.buf[:step], self.buf[step:]
+            await self._frame(np.frombuffer(chunk, dtype="<i2").astype(np.float32) / 32768.0)
+
+    def _time_of(self, frame: int) -> float:
+        return self.frame_times[frame - self.frame_base]
+
+    async def _frame(self, x: np.ndarray) -> None:
+        now = self.clock()
+        if len(self.frame_times) == self.frame_times.maxlen:
+            self.frame_base += 1
+        self.frame_times.append(now)
+        prob = self.vad(x)
+        if self.turn_frames is not None:
+            self.turn_frames.append(x)
+            self.turn_probs.append(prob)
+        else:
+            self.ring.append(x)
+        ev = self.sm.push(prob)
+        if ev and ev.kind == "speech_start":
+            if self.speaking():
+                await self.barge_in(ev)
+            if self.turn_frames is None:
+                self.turn_frames = list(self.ring)
+                self.turn_probs = [0.0] * (len(self.turn_frames) - 1) + [prob]
+                self.ring.clear()
+            elif self.decision_task is not None:
+                self._note("resume", frame=ev.frame, silence_ms=(ev.speech_frame - self.eos_frame - 1) * FRAME_MS)
+                self.decision_task.cancel()
+                self.decision_task, self.decision = None, None
+        elif ev and ev.kind == "speech_end" and self.turn_frames is not None:
+            self.eos_frame = ev.speech_frame
+            self.eos_time = self._time_of(ev.speech_frame)  # a frame arrives when its audio ends
+            self._note("vad_end", frame=ev.frame, eos_frame=ev.speech_frame)
+            audio = np.concatenate(self.turn_frames)
+            self.decision_task = asyncio.create_task(self._decide(audio, np.array(self.turn_probs)))
+        await self._maybe_end()
+
+    def silence_ms(self) -> float:
+        return (self.sm.frame - self.eos_frame) * FRAME_MS if self.eos_frame >= 0 else 0.0
+
+    async def _decide(self, audio: np.ndarray, probs: np.ndarray) -> None:
+        d = await self.c.endpointer.decide(audio, probs, self.c.language)
+        self.decision = d
+        await self._maybe_end()
+
+    async def _maybe_end(self) -> None:
+        d = self.decision
+        if d is None or self.turn_frames is None or self.sm.in_speech:
+            return
+        if self.silence_ms() + 1e-6 >= d.wait_ms:
+            await self._end_turn(d)
+
+    # ---- turn end and response ---------------------------------------------------------------
+    async def _end_turn(self, d: Decision) -> None:
+        self.turn_id += 1
+        trace = TurnTrace(self.turn_id, self.eos_time, self.clock, self.c.budget)
+        trace.attrs.update(
+            policy=self.c.endpointer.name,
+            score=d.score,
+            wait_ms=d.wait_ms,
+            model_ms=round(d.model_ms, 1),
+            silence_frames=self.sm.frame - self.eos_frame,
+        )
+        trace.end(trace.start("endpoint", at_ms=0.0), policy=self.c.endpointer.name)
+        trace.mark("endpoint")
+        audio = turn_audio(np.concatenate(self.turn_frames), speech_regions(np.array(self.turn_probs)))
+        self._note("turn_end", turn=self.turn_id, score=d.score, wait_ms=d.wait_ms, frame=self.sm.frame)
+        self.turn_frames, self.turn_probs, self.decision, self.decision_task = None, [], None, None
+        await self.t.send_json({"type": "turn_end", "turn": self.turn_id, "policy": self.c.endpointer.name, "score": d.score})
+        if self.c.max_turns and self.turn_id > self.c.max_turns:
+            await self.t.send_json({"type": "limit", "reason": "demo turn limit reached"})
+            return
+        self.response_task = asyncio.create_task(self._respond(self.turn_id, audio, d, trace))
+
+    async def _respond(self, turn: int, audio: np.ndarray, d: Decision, trace: TurnTrace) -> None:
+        spoken: list[str] = []
+        status = "done"
+        try:
+            tr = d.transcript
+            span = trace.start("asr")
+            if tr is None:
+                async with self.c.asr_lock:
+                    from .asr import LANG_CODES
+
+                    tr = await asyncio.to_thread(self.c.asr, audio, LANG_CODES.get(self.c.language, "en"))
+            trace.end(span, reused=d.transcript is not None, model_s=round(tr.seconds, 3))
+            trace.mark("asr")
+            trace.attrs["transcript"] = tr.text
+            await self.t.send_json({"type": "transcript", "turn": turn, "text": tr.text, "t_ms": round(trace.now_ms(), 1)})
+            if not tr.text.strip():
+                status = "empty"
+                return
+            messages = [{"role": "system", "content": SYSTEM_PROMPT}, *self.history[-6:], {"role": "user", "content": tr.text}]
+            queue: asyncio.Queue[str | None] = asyncio.Queue()
+            producer = asyncio.create_task(self._generate(messages, queue, trace))
+            try:
+                await self._speak(turn, queue, trace, spoken)
+            finally:
+                producer.cancel()
+            self.history += [{"role": "user", "content": tr.text}, {"role": "assistant", "content": " ".join(spoken)}]
+        except asyncio.CancelledError:
+            status = "interrupted"
+            raise
+        except Exception as e:  # an outage must end the turn visibly, not hang the session
+            status = f"error: {type(e).__name__}: {e}"
+            await self.t.send_json({"type": "error", "turn": turn, "message": status})
+        finally:
+            trace.attrs.update(status=status, spoken=" ".join(spoken), llm_source=getattr(self.c.llm, "last_source", ""))
+            self.log.write(trace)
+            self._note("turn_done", turn=turn, status=status, marks=dict(trace.marks))
+            if status != "interrupted":
+                await self.t.send_json({"type": "metrics", "turn": turn, **trace.summary(), "spans": trace.otel()})
+
+    async def _generate(self, messages: list[dict], queue: asyncio.Queue, trace: TurnTrace) -> None:
+        chunker = SentenceChunker()
+        span = trace.start("llm")
+        try:
+            async for delta in self.c.llm.stream(messages):
+                trace.mark("llm_first_token")
+                for chunk in chunker.push(delta):
+                    await queue.put(chunk)
+            tail = chunker.flush()
+            if tail:
+                await queue.put(tail)
+        except Exception as e:
+            await queue.put(e)
+        finally:
+            trace.end(span)
+            await queue.put(None)
+
+    async def _speak(self, turn: int, queue: asyncio.Queue, trace: TurnTrace, spoken: list[str]) -> None:
+        span = trace.start("tts")
+        while (chunk := await queue.get()) is not None:
+            if isinstance(chunk, Exception):
+                raise chunk
+            pcm = await asyncio.to_thread(self.c.tts, chunk)
+            first = "tts_first_audio" not in trace.marks
+            trace.mark("tts_first_audio")
+            if first:
+                await self.t.send_json(
+                    {
+                        "type": "audio_start",
+                        "turn": turn,
+                        "sample_rate": self.c.tts.sample_rate,
+                        "t_ms": round(trace.marks["tts_first_audio"], 1),
+                    }
+                )
+            dur = len(pcm) / 2 / self.c.tts.sample_rate
+            self.playing_until = max(self.playing_until, self.clock()) + dur
+            await self.t.send_bytes(struct.pack("<I", turn) + pcm)
+            spoken.append(chunk)
+            await self.t.send_json({"type": "agent_text", "turn": turn, "text": chunk})
+        trace.end(span)
+
+    # ---- barge-in ----------------------------------------------------------------------------
+    def speaking(self) -> bool:
+        busy = self.response_task is not None and not self.response_task.done()
+        return busy or self.clock() < self.playing_until
+
+    async def barge_in(self, ev) -> dict:
+        """The user started talking over the agent: cancel generation and synthesis, tell the client
+        to drop queued audio. Returns the timing of the cancellation."""
+        onset = self._time_of(ev.speech_frame)
+        detected = self.clock()
+        task = self.response_task
+        generating = task is not None and not task.done()
+        if generating:
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
+        self.playing_until = 0.0
+        await self.t.send_json({"type": "interrupt", "turn": self.turn_id})
+        done = self.clock()
+        info = {
+            "turn": self.turn_id,
+            "onset_to_detect_ms": round((detected - onset) * 1000, 2),
+            "detect_to_cancel_ms": round((done - detected) * 1000, 2),
+            "onset_to_cancel_ms": round((done - onset) * 1000, 2),
+            "was_generating": generating,
+        }
+        self._note("barge_in", **info)
+        if self.log.path:
+            self.log.write_raw({"type": "barge_in", **info})
+        return info
+
+    def _note(self, kind: str, **kw) -> None:
+        self.events.append({"event": kind, **kw})
+
+    async def close(self) -> None:
+        for task in (self.decision_task, self.response_task):
+            if task is not None and not task.done():
+                task.cancel()
