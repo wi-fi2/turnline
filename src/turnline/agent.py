@@ -223,7 +223,8 @@ class Session:
         spoken: list[str] = []
         status = "done"
         try:
-            tr, t0, t1 = await asr_task
+            # Shielded: a barge-in must not wait for an ASR thread to finish (the ASR task is cancelled below).
+            tr, t0, t1 = await asyncio.shield(asr_task)
             at = [(t - trace.origin) * 1000 for t in (t0, t1)]
             trace.end(trace.start("asr", at_ms=at[0]), at_ms=at[1], model_s=round(tr.seconds, 3))
             trace.mark("asr", at_ms=max(at[1], trace.marks["endpoint"]))  # transcript in hand and turn over
@@ -242,6 +243,7 @@ class Session:
             self.history += [{"role": "user", "content": tr.text}, {"role": "assistant", "content": " ".join(spoken)}]
         except asyncio.CancelledError:
             status = "interrupted"
+            asr_task.cancel()
             raise
         except Exception as e:  # an outage must end the turn visibly, not hang the session
             status = f"error: {type(e).__name__}: {e}"

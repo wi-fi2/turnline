@@ -108,7 +108,9 @@ async def test_asr_starts_at_end_of_speech_and_runs_once_per_turn_for_every_endp
     from turnline.agent import ScoredEndpointer
 
     seen = []
-    reads_text = ScoredEndpointer("text", lambda audio, probs, lang, tr: seen.append(tr.text) or 0.9, 0.8, 0.5, 600, 1200, needs_text=True)
+    reads_text = ScoredEndpointer(
+        "text", lambda audio, probs, lang, tr: seen.append(tr.text) or 0.9, 0.8, 0.5, 600, 1200, needs_text=True
+    )
     for endpointer in (FixedEndpointer(700), reads_text):
         asr = FakeASR("book a table")
         c = components(endpointer, asr=asr)
@@ -125,3 +127,19 @@ async def test_speculative_transcript_is_dropped_when_the_speaker_resumes():
     res = await run_episode(episode(Step(tone(600), 400), Step(tone(600), 1500)), c, pace=0)
     assert res["events"].count("resume") == 1 and res["events"].count("turn_end") == 1
     assert asr.calls == 2  # one run abandoned at the resume, one for the finished turn
+
+
+async def test_barge_in_does_not_wait_for_a_slow_asr_run():
+    import time as _time
+
+    from conftest import FakeASR
+
+    class SlowASR(FakeASR):
+        def __call__(self, audio, language="en"):
+            _time.sleep(0.5)
+            return super().__call__(audio, language)
+
+    # 320 ms of silence ends the turn early; the speaker resumes while its ASR is still running.
+    c = components(FixedEndpointer(300), asr=SlowASR())
+    res = await run_episode(episode(Step(tone(600), 500), Step(tone(600), 800), expected=2, tail=1000), c, pace=0.2)
+    assert res["barge_in"] and res["barge_in"][0]["detect_to_cancel_ms"] < 100
