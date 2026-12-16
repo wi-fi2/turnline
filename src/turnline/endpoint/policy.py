@@ -109,12 +109,13 @@ def evaluate(policy, complete: dict, incomplete: dict, pool: PausePool) -> dict:
     """`complete` / `incomplete` hold per-clip arrays: asr_ms, score, model_ms."""
     done = policy.decide(len(complete["asr_ms"]), **complete)
     cut = policy.decide(len(incomplete["asr_ms"]), **incomplete)
-    return {"latency": done.ready, "decision": done.decided, "fir_per_clip": pool.survival(cut.nominal)}
+    return {"latency": done.ready, "decision": done.decided, "nominal": done.nominal, "fir_per_clip": pool.survival(cut.nominal)}
 
 
-def summarise(latency: np.ndarray, fir_per_clip: np.ndarray, decision: np.ndarray) -> dict:
-    """`p50_ms` / `p95_ms` are the ready latency; `decision_*` the endpointer's own delay."""
-    return {
+def summarise(latency: np.ndarray, fir_per_clip: np.ndarray, decision: np.ndarray, nominal: np.ndarray | None = None) -> dict:
+    """`p50_ms` / `p95_ms` are the ready latency; `decision_*` the endpointer's own delay; `nominal_*`
+    the policy's timer on finished turns, as if every model call were instant."""
+    out = {
         "fir": float(np.mean(fir_per_clip)),
         "p50_ms": float(np.percentile(latency, 50)),
         "p95_ms": float(np.percentile(latency, 95)),
@@ -122,3 +123,10 @@ def summarise(latency: np.ndarray, fir_per_clip: np.ndarray, decision: np.ndarra
         "decision_p50_ms": float(np.percentile(decision, 50)),
         "decision_p95_ms": float(np.percentile(decision, 95)),
     }
+    if nominal is not None:
+        out |= {
+            "nominal_p50_ms": float(np.percentile(nominal, 50)),
+            "nominal_p95_ms": float(np.percentile(nominal, 95)),
+            "nominal_mean_ms": float(np.mean(nominal)),
+        }
+    return out

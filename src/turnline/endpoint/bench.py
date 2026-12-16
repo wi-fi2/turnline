@@ -6,9 +6,12 @@ Method (README "Method" has the prose version):
    pauses from train-shard clips, test uses pauses from test clips.
 2. Each policy is scored on finished turns (latency) and unfinished turns (FIR); see policy.py.
 3. For every fixed threshold T, each model's policy parameters are picked on validation as the
-   setting with the lowest median ready latency (ties broken by p95, then by the median and p95
-   decision latency) whose validation FIR is no higher than fixed-T's. The picked setting is then
-   run once on test.
+   setting with the lowest median ready latency whose validation FIR is no higher than fixed-T's.
+   Ties are broken by ready p95, then decision p50 / p95, then the policy's nominal timer on
+   finished turns (p50, p95, mean). When ASR is slower than every timer, ready latency is the same
+   for every setting, so the rule is in effect a decision-latency rule; for a model that waits for
+   the transcript, decision latency ties too, and the nominal timer decides: the most eager setting
+   that stays within the FIR target. The picked setting is then run once on test.
 4. 95% intervals by bootstrap (finished clips, unfinished clips and the pause pool resampled
    together), and paired: the same resample is used for both policies of a comparison.
 """
@@ -72,11 +75,13 @@ def frontier(policies, comp: dict, inc: dict, pool: PausePool) -> list[tuple]:
     return [(p, summarise(**evaluate(p, comp, inc, pool))) for p in policies]
 
 
+SELECT_KEYS = ("p50_ms", "p95_ms", "decision_p50_ms", "decision_p95_ms", "nominal_p50_ms", "nominal_p95_ms", "nominal_mean_ms")
+
+
 def select(scored: list[tuple], max_fir: float):
-    """Lowest median ready latency (then p95, then decision latency) among policies within the FIR target."""
+    """Among policies within the FIR target, the lowest by SELECT_KEYS in order (see the module doc)."""
     ok = [(p, r) for p, r in scored if r["fir"] <= max_fir + 1e-12]
-    keys = ("p50_ms", "p95_ms", "decision_p50_ms", "decision_p95_ms")
-    return min(ok, key=lambda pr: tuple(pr[1].get(k, 0.0) for k in keys)) if ok else None
+    return min(ok, key=lambda pr: tuple(pr[1].get(k, 0.0) for k in SELECT_KEYS)) if ok else None
 
 
 def bootstrap(policies: dict, comp: dict, inc: dict, pool: PausePool, b: int, seed: int) -> dict:
@@ -255,6 +260,7 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
         "hindi_test": hindi,
         "permutation_importance_val_auc": importances,
         "bootstrap": {"resamples": b, "seed": seed},
+        "selection_keys": list(SELECT_KEYS),
         "runtime_s": round(time.time() - t_start, 1),
     }
     out.parent.mkdir(parents=True, exist_ok=True)

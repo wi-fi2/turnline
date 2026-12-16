@@ -83,6 +83,21 @@ def test_select_picks_fastest_policy_within_the_fir_target():
     assert select(tied, 0.05)[0] is b  # same ready time (ASR-bound): the quicker decision wins
 
 
+def test_select_breaks_an_asr_bound_tie_by_the_policys_own_timer():
+    """A transcript model whose every decision waits for slow ASR ties on ready and decision latency
+    for every setting; the most eager setting within the target must win, not the first in the grid."""
+    pool = PausePool(np.linspace(200, 1500, 60))
+    comp = arrays(50, np.linspace(0, 1, 50), asr=2000, model=1)
+    inc = arrays(50, np.linspace(0, 0.9, 50), asr=2000, model=1)
+    grid = [Scored("m", hi, hi, 400, fb, needs_asr=True) for hi in (0.99, 0.8) for fb in (1500, 800)]
+    scored = [(p, summarise(**evaluate(p, comp, inc, pool))) for p in grid]
+    assert len({(r["p50_ms"], r["p95_ms"], r["decision_p50_ms"], r["decision_p95_ms"]) for _, r in scored}) == 1
+    target = summarise(**evaluate(Fixed(700), comp, inc, pool))["fir"]
+    pol, res = select(scored, target)
+    assert (pol.hi, pol.fallback_ms) == (0.8, 800) and res["fir"] <= target
+    assert res["nominal_mean_ms"] == min(r["nominal_mean_ms"] for _, r in scored if r["fir"] <= target)
+
+
 def test_bootstrap_is_paired_and_seeded():
     pool = PausePool(np.linspace(200, 1500, 50))
     comp = {k: arrays(40, np.linspace(0, 1, 40)) for k in ("f", "g")}
