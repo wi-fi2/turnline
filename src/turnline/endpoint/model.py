@@ -48,14 +48,38 @@ class Endpointer:
         return p, time.perf_counter() - t0
 
     def save(self, path: Path) -> None:
+        import sklearn
+
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(pickle.dumps({"names": self.names, "clf": self.clf, "meta": self.meta}))
+        meta = {**self.meta, "sklearn_version": sklearn.__version__}
+        path.write_bytes(pickle.dumps({"names": self.names, "clf": self.clf, "meta": meta}))
 
     @classmethod
-    def load(cls, path: Path) -> Endpointer:
+    def load(cls, path: Path, sklearn_version: str | None) -> Endpointer:
+        """`sklearn_version` is the version the pickle was written with (recorded in endpointer.json).
+        It is checked before unpickling: a scikit-learn model pickle is only reliable in that version."""
+        check_sklearn(sklearn_version, path.name)
         # Only load models you trained yourself: pickle runs code on load.
         d = pickle.loads(path.read_bytes())  # noqa: S301
         return cls(d["names"], d["clf"], d["meta"])
+
+
+def _minor(version: str) -> tuple[int, ...]:
+    return tuple(int(p) for p in version.split(".")[:2])
+
+
+def check_sklearn(recorded: str | None, what: str = "the endpointer") -> None:
+    """Raise a clear error unless the installed scikit-learn has the recorded major.minor version."""
+    import sklearn
+
+    if recorded is None:
+        raise RuntimeError(f"{what}: no scikit-learn version recorded; retrain with `turnline train-endpoint`")
+    if _minor(sklearn.__version__) != _minor(recorded):
+        raise RuntimeError(
+            f"{what} was pickled with scikit-learn {recorded}, but {sklearn.__version__} is installed, and pickled "
+            f"scikit-learn models do not load reliably across versions. Install scikit-learn~={'.'.join(recorded.split('.')[:2])}.0 "
+            "(as pyproject.toml pins) or retrain with `turnline train-endpoint`."
+        )
 
 
 def train(rows: list[dict], feature_set: str = "all", seed: int = 0) -> Endpointer:

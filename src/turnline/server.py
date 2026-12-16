@@ -57,7 +57,7 @@ def make_endpointer(policy: str):
         from .endpoint.model import Endpointer
 
         cfg = load_policy()
-        model = Endpointer.load(MODEL_DIR / "endpointer.pkl")
+        model = Endpointer.load(MODEL_DIR / "endpointer.pkl", cfg.get("sklearn_version"))
         return ScoredEndpointer(
             "learned", learned_scorer(model), cfg["hi"], cfg["lo"], cfg["mid_ms"], cfg["fallback_ms"], needs_text=model.needs_text
         )
@@ -203,7 +203,7 @@ def create_app(cfg: ServeConfig | None = None, components_factory=None, preload:
                     data = json.loads(msg["text"])
                     if data.get("type") == "playback":
                         log.write_raw({"type": "playback", "turn": data.get("turn"), "delay_ms": data.get("delay_ms")})
-        except (WebSocketDisconnect, asyncio.TimeoutError):
+        except (TimeoutError, WebSocketDisconnect):
             pass
         finally:
             limiter.release()

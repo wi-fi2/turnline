@@ -96,3 +96,21 @@ def test_smart_turn_window_keeps_the_end_and_pads_the_start():
     assert last_seconds(x)[-10:].tolist() == x.tolist() and last_seconds(x)[0] == 0
     assert len(last_seconds(np.ones(9 * SR))) == 8 * SR
     assert mel_filters().shape == (201, 80)
+
+
+def test_shipped_endpointer_loads_in_the_pinned_scikit_learn_and_scores_a_turn():
+    from turnline.server import make_endpointer
+
+    ep = make_endpointer("learned")  # what `turnline serve` loads, version check included
+    assert ep.needs_text
+    p = ep.score_fn(np.zeros(SR, np.float32), np.r_[np.ones(20), np.zeros(11)].astype(np.float32), "eng", None)
+    assert 0.0 <= p <= 1.0
+
+
+def test_a_model_pickled_by_another_scikit_learn_is_refused_with_a_clear_error():
+    from turnline.endpoint.model import check_sklearn
+
+    with pytest.raises(RuntimeError, match="pickled with scikit-learn 0.24.2"):
+        check_sklearn("0.24.2")
+    with pytest.raises(RuntimeError, match="no scikit-learn version recorded"):
+        check_sklearn(None)

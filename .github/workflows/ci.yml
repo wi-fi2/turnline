@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: ["3.10", "3.12"]
+        python: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,7 +21,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: sudo apt-get update && sudo apt-get install -y libsndfile1
       # Core dependencies only: the tests use deterministic stand-ins for the speech models and
-      # recorded LLM responses, so no model download and no API key.
+      # recorded LLM responses, so no model download and no API key. They do load the shipped
+      # endpointer (src/turnline/models/endpointer.pkl) in the pinned scikit-learn.
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q

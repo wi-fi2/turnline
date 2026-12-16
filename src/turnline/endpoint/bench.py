@@ -264,13 +264,13 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
         head = next(r for r in matched if r["fixed_ms"] == HEADLINE_FIXED_MS)
         model_dir.mkdir(parents=True, exist_ok=True)
         models["all"].save(model_dir / "endpointer.pkl")
+        import sklearn
+
         for name, fname in (("learned-all", "endpointer.json"), ("smart-turn", "smart_turn.json")):
             p = head["picked"].get(name)
             if p:
-                (model_dir / fname).write_text(
-                    json.dumps(
-                        {k: p[k] for k in ("hi", "lo", "mid_ms", "fallback_ms")} | {"matched_to": f"fixed-{HEADLINE_FIXED_MS}ms"},
-                        indent=1,
-                    )
-                )
+                cfg = {k: p[k] for k in ("hi", "lo", "mid_ms", "fallback_ms")} | {"matched_to": f"fixed-{HEADLINE_FIXED_MS}ms"}
+                if name == "learned-all":
+                    cfg["sklearn_version"] = sklearn.__version__  # endpointer.pkl only loads reliably in this version
+                (model_dir / fname).write_text(json.dumps(cfg, indent=1))
     return result

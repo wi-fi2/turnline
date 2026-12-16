@@ -3,5 +3,6 @@
  "lo": 0.985,
  "mid_ms": 400,
  "fallback_ms": 800,
- "matched_to": "fixed-700ms"
+ "matched_to": "fixed-700ms",
+ "sklearn_version": "1.10.0"
 }
