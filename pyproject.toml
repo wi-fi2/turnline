@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "turnline"
+version = "0.1.0"
+description = "A streaming voice agent with per-stage latency budgets, barge-in, and a learned end-of-turn detector."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+# The core (endpointing policies, budgets, replay, the WebSocket server) needs only these.
+dependencies = [
+    "numpy>=1.24",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "httpx>=0.27",
+    "onnxruntime>=1.17",
+    "scikit-learn>=1.3",
+    "soundfile>=0.12",
+]
+keywords = ["voice-agent", "turn-detection", "endpointing", "vad", "asr", "tts", "latency"]
+
+[project.optional-dependencies]
+# Local speech models for `turnline serve` and the benchmarks.
+speech = ["faster-whisper>=1.0", "piper-tts>=1.3"]
+# Fetching the benchmark data.
+data = ["huggingface_hub>=0.23", "pyarrow>=15"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6"]
+
+[project.scripts]
+turnline = "turnline.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/turnline"]
+artifacts = ["src/turnline/static/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 135
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E731", "B905"]

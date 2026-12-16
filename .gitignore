@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+data/
+web/node_modules/
+web/dist/
+src/turnline/static/
+traces/
+.env
+*.onnx
+*.joblib.tmp
+.DS_Store
