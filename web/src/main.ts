@@ -1,4 +1,5 @@
 import { floatToPcm16, parseAudioFrame, resample } from "./pcm";
+import { TurnState } from "./turns";
 import { bars, renderSvg } from "./waterfall";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -13,11 +14,7 @@ let mic: MediaStream | null = null;
 let player: AudioWorkletNode | null = null;
 let ttsRate = 22050;
 let policy = "";
-const interrupted = new Set<number>();
-const firstAudioAt = new Map<number, number>(); // turn -> performance.now() when its first audio arrived
-const playbackMs = new Map<number, number>(); // turn -> ms from first audio arriving to it being heard
-const firstChunkSent = new Set<number>();
-const pendingMetrics = new Map<number, any>();
+const turns = new TurnState(); // reset on every connection: the server numbers turns from 1 each time
 
 function say(who: "you" | "agent" | "sys", text: string) {
   const p = document.createElement("p");
@@ -26,11 +23,10 @@ function say(who: "you" | "agent" | "sys", text: string) {
   log.prepend(p);
 }
 
-function drawTurn(turn: number) {
-  const m = pendingMetrics.get(turn);
-  if (!m) return;
+function drawTurn(turn: number, m: any) {
+  if (turns.metrics.get(turn) !== m) return; // a reconnect since: this turn number now means another turn
   const marks: Record<string, number> = { ...m.marks_ms };
-  const pb = playbackMs.get(turn);
+  const pb = turns.playbackMs.get(turn);
   if (pb !== undefined && marks.tts_first_audio !== undefined) marks.playback = marks.tts_first_audio + pb;
   const div = document.createElement("div");
   div.className = "fall";
@@ -56,13 +52,13 @@ function onEvent(m: any) {
       break;
     case "interrupt":
       // Barge-in: drop everything queued for playback right now.
-      interrupted.add(m.turn);
+      turns.interrupt(m.turn);
       player?.port.postMessage({ type: "flush" });
       say("sys", "(interrupted)");
       break;
     case "metrics":
-      pendingMetrics.set(m.turn, m);
-      setTimeout(() => drawTurn(m.turn), 400); // give playback a moment to report when it started
+      turns.metrics.set(m.turn, m);
+      setTimeout(() => drawTurn(m.turn, m), 400); // give playback a moment to report when it started
       break;
     case "limit":
     case "error":
@@ -75,15 +71,14 @@ function onEvent(m: any) {
 function onAudio(data: ArrayBuffer) {
   if (!ctx || !player) return;
   const { turn, samples } = parseAudioFrame(data);
-  if (interrupted.has(turn)) return;
-  if (!firstAudioAt.has(turn)) firstAudioAt.set(turn, performance.now());
-  const first = !firstChunkSent.has(turn);
-  firstChunkSent.add(turn);
+  const ok = turns.accept(turn, performance.now());
+  if (!ok) return;
   const out = resample(samples, ttsRate, ctx.sampleRate);
-  player.port.postMessage({ type: "chunk", turn, first, samples: out }, [out.buffer]);
+  player.port.postMessage({ type: "chunk", turn, first: ok.first, samples: out }, [out.buffer]);
 }
 
 async function start() {
+  turns.reset();
   ctx = new AudioContext();
   await ctx.audioWorklet.addModule("/assets/worklets/capture.js");
   await ctx.audioWorklet.addModule("/assets/worklets/playback.js");
@@ -95,20 +90,24 @@ async function start() {
   player = new AudioWorkletNode(ctx, "playback");
   player.connect(ctx.destination);
   player.port.onmessage = (e) => {
-    if (e.data.type !== "started") return;
-    const t0 = firstAudioAt.get(e.data.turn);
-    if (t0 === undefined || !ctx) return;
-    const ms = performance.now() - t0 + (ctx.outputLatency || 0) * 1000;
-    playbackMs.set(e.data.turn, ms);
+    if (e.data.type !== "started" || !ctx) return;
+    const ms = turns.started(e.data.turn, performance.now(), (ctx.outputLatency || 0) * 1000);
+    if (ms === null) return;
     ws?.send(JSON.stringify({ type: "playback", turn: e.data.turn, delay_ms: Math.round(ms) }));
   };
   source.connect(capture);
 
   const proto = location.protocol === "https:" ? "wss" : "ws";
-  ws = new WebSocket(`${proto}://${location.host}/ws`);
-  ws.binaryType = "arraybuffer";
-  ws.onmessage = (e) => (typeof e.data === "string" ? onEvent(JSON.parse(e.data)) : onAudio(e.data));
-  ws.onclose = () => stop();
+  const sock = new WebSocket(`${proto}://${location.host}/ws`);
+  ws = sock;
+  sock.binaryType = "arraybuffer";
+  // A closed session's late messages and close event must not reach the next session.
+  sock.onmessage = (e) => {
+    if (ws === sock) typeof e.data === "string" ? onEvent(JSON.parse(e.data)) : onAudio(e.data);
+  };
+  sock.onclose = () => {
+    if (ws === sock) stop();
+  };
   capture.port.onmessage = (e) => {
     if (ws?.readyState === WebSocket.OPEN) ws.send(floatToPcm16(e.data));
   };
