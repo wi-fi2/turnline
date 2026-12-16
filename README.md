@@ -1,5 +1,7 @@
 # turnline
 
+**Live site:** https://wi-fi2.github.io/turnline/
+
 **A streaming voice agent that learns when you have finished talking.** The browser streams 16 kHz
 audio over a WebSocket; the server runs VAD → end-of-turn detection → ASR → LLM → TTS, tracks a
 latency budget for every stage, and stops talking the moment you talk over it.
@@ -308,6 +310,10 @@ for p in fixed-700 learned smart-turn; do turnline bench replay --policy $p --ep
 python scripts/make_tables.py                                       # results/RESULTS.md
 python scripts/provenance.py                                        # results/data_provenance.json
 ```
+
+The project page in `site/` (Vite, no framework) is built only from committed files: `results/`,
+`traces/` and the pre-fix `results/endpointing.json` at `c300cbc`, so it needs the full git history.
+`cd site && npm ci && npm run build`. It ships timings and transcripts, no audio.
 
 Deploying to a Hugging Face Space (Docker SDK, CPU basic): the `Dockerfile` builds the web client,
 installs the server and bakes the models into the image, with the LJ Speech Piper voice (public
