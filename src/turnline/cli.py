@@ -8,6 +8,8 @@ import json
 import sys
 from pathlib import Path
 
+from .tts import DEFAULT_VOICE, VOICES
+
 RESULTS = Path("results")
 
 
@@ -87,7 +89,7 @@ def cmd_fetch_models(args) -> None:
     fetch(ST_URL, "smart-turn-v3.2-cpu.onnx")
     for size in args.whisper:
         whisper_dir(size)
-    PiperTTS()
+    PiperTTS(voice=args.voice)
     print("models ready")
 
 
@@ -102,6 +104,7 @@ def cmd_serve(args) -> None:
         llm_cache=args.llm_cache,
         asr=args.asr,
         tts=args.tts,
+        voice=args.voice,
         traces=args.traces,
         log_text=args.log_text,
         trust_proxy=args.trust_proxy,
@@ -147,6 +150,7 @@ def main(argv: list[str] | None = None) -> None:
 
     s = sub.add_parser("fetch-models", help="download the VAD, ASR, TTS and Smart Turn models")
     s.add_argument("--whisper", nargs="+", default=["base"])
+    s.add_argument("--voice", default=DEFAULT_VOICE, choices=sorted(VOICES), help="Piper voice (see tts.py for licences)")
     s.set_defaults(fn=cmd_fetch_models)
 
     s = sub.add_parser("serve", help="run the voice agent (web client + WebSocket)")
@@ -155,6 +159,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--llm-cache", default="recordings/llm")
     s.add_argument("--asr", default="base", help="faster-whisper size (tiny, base) or 'groq'")
     s.add_argument("--tts", default="piper", choices=["piper", "tone"])
+    s.add_argument("--voice", default=DEFAULT_VOICE, choices=sorted(VOICES), help="Piper voice (see tts.py for licences)")
     s.add_argument("--traces", default="traces/turns.jsonl")
     s.add_argument("--log-text", action="store_true", help="also log transcripts and replies (off by default)")
     s.add_argument("--trust-proxy", action="store_true", help="client IP = last X-Forwarded-For hop (proxy-appended)")

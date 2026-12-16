@@ -48,7 +48,8 @@ def components(policy: str, llm_mode: str):
     return Components(
         asr=asr,
         llm=llm,
-        tts=PiperTTS(threads=2),  # same as the server; ASR and TTS rarely run at the same moment
+        # Same threads as the server. The committed results used the lessac voice (research-only licence, see tts.py).
+        tts=PiperTTS(threads=2, voice="lessac"),
         endpointer=make_endpointer(policy),
         vad_factory=SileroVAD,
     )

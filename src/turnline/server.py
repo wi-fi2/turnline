@@ -35,6 +35,7 @@ class ServeConfig:
     llm_cache: str = "recordings/llm"
     asr: str = "base"  # faster-whisper size, or "groq"
     tts: str = "piper"  # piper | tone
+    voice: str = "ljspeech"  # Piper voice, see tts.VOICES
     traces: str | None = "traces/turns.jsonl"
     log_text: bool = False  # also write transcripts and replies to the trace file (off: visitors' words are not kept)
     trust_proxy: bool = False  # take the client IP from the last X-Forwarded-For hop (set on Hugging Face Spaces)
@@ -77,7 +78,7 @@ def build_components(cfg: ServeConfig) -> Components:
 
     asr = GroqWhisper() if cfg.asr == "groq" else LocalWhisper(cfg.asr, threads=2)
     llm = DemoLLM(cfg.llm_cache) if cfg.llm_mode == "demo" else RecordedLLM(cfg.llm_cache, mode=cfg.llm_mode)
-    tts = ToneTTS() if cfg.tts == "tone" else PiperTTS()
+    tts = ToneTTS() if cfg.tts == "tone" else PiperTTS(voice=cfg.voice)
     return Components(
         asr=asr, llm=llm, tts=tts, endpointer=make_endpointer(cfg.policy), vad_factory=SileroVAD, max_turns=cfg.max_turns
     )

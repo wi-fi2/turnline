@@ -19,8 +19,11 @@ COPY --chown=user pyproject.toml README.md LICENSE ./
 COPY --chown=user src ./src
 COPY --chown=user --from=web /static ./src/turnline/static
 COPY --chown=user recordings ./recordings
-RUN pip install --no-cache-dir --user ".[speech]" && turnline fetch-models --whisper base
+# Bakes in the LJ Speech Piper voice (public-domain data). The lessac voice the live benchmarks used
+# is not baked in: its training data is under a research-only, no-redistribution licence (tts.py).
+RUN pip install --no-cache-dir --user ".[speech]" && turnline fetch-models --whisper base --voice ljspeech
 EXPOSE 7860
 # With a GROQ_API_KEY secret the agent answers live (and records); without one it runs the keyless
-# demo, which answers from recorded replies and says so on the page.
-CMD ["sh", "-c", "turnline serve --host 0.0.0.0 --port 7860 --trust-proxy --traces /tmp/turns.jsonl --llm-mode $([ -n \"$GROQ_API_KEY\" ] && echo auto || echo demo)"]
+# demo, which answers from recorded replies and says so on the page. Traces keep timings only:
+# visitors' transcripts and the replies are not logged (no --log-text).
+CMD ["sh", "-c", "turnline serve --host 0.0.0.0 --port 7860 --trust-proxy --voice ljspeech --traces /tmp/turns.jsonl --llm-mode $([ -n \"$GROQ_API_KEY\" ] && echo auto || echo demo)"]
