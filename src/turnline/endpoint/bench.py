@@ -245,8 +245,13 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
             "asr_ms_test": q([r["asr_s"] * 1000 for r in test]),
             "smart_turn_ms_test": q([r["smart_turn_s"] * 1000 for r in test]),
             "acoustic_feature_ms_test": q([r["acoustic_s"] * 1000 for r in test]),
-            "load_avg_test": q([r.get("load", np.nan) for r in test if r.get("load") is not None])
-            if any(r.get("load") for r in test)
+            # 1-minute load average sampled after each test clip in each feature pass: the acoustic pass
+            # (prosody + Smart Turn timings) and the ASR pass (Whisper timings) ran at different times.
+            "load_avg_acoustic_pass_test": q([r["load"] for r in test if r.get("load") is not None])
+            if any(r.get("load") is not None for r in test)
+            else None,
+            "load_avg_asr_pass_test": q([r["asr_load"] for r in test if r.get("asr_load") is not None])
+            if any(r.get("asr_load") is not None for r in test)
             else None,
             "trailing_ms_human_by_label": {
                 str(lab): q([r["trailing_ms"] for r in rows if r["language"] == "eng" and not r["synthetic"] and r["complete"] == lab])
