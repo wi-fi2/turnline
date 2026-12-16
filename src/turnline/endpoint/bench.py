@@ -237,8 +237,10 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
         "padded_share_human_all_splits": {
             str(lab): float(np.mean([zero_padded(r) for r in eng_human_rows if r["complete"] == lab])) for lab in (True, False)
         },
-        # How well the recording's trailing silence alone separates the labels (no model).
+        # How well trailing silence alone separates the labels (no model): over the whole recording, and
+        # within the 200 ms after the last speech frame that the endpointer sees (where the zeros are).
         "trailing_ms_auc_human_test": auc(y_h, np.array([r["trailing_ms"] for r in human])),
+        "visible_trailing_ms_auc_human_test": auc(y_h, np.minimum([r["trailing_ms"] for r in human], CHECK_MS)),
         "auc_human_test": {
             name: {
                 "all": auc(y_h, s[hum_idx]),
