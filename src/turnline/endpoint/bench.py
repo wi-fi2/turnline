@@ -74,7 +74,7 @@ def bootstrap(policies: dict, comp: dict, inc: dict, pool: PausePool, b: int, se
     resample, so differences between them are paired."""
     rng = np.random.default_rng(seed)
     latency = {n: p.decide(len(comp[n]["asr_ms"]), **comp[n])[1] for n, p in policies.items()}
-    decided = {n: p.decide(len(inc[n]["asr_ms"]), **inc[n])[0] for n, p in policies.items()}
+    decided = {n: p.decide(len(inc[n]["asr_ms"]), **inc[n])[0] for n, p in policies.items()}  # nominal times
     n_c = len(next(iter(latency.values())))
     n_i = len(next(iter(decided.values())))
     out = {n: {"p50": np.empty(b), "p95": np.empty(b), "fir": np.empty(b)} for n in policies}

@@ -4,7 +4,9 @@ A policy decides, at each pause, how long to wait before declaring the turn over
 
 * **false-interruption rate (FIR)**: over mid-turn pauses that last long enough for the VAD to end
   speech (>= 200 ms), the share in which the agent declares the turn over before the speaker
-  resumes. A pause of duration d is cut off by a decision taken at time t when d > t.
+  resumes. A pause of duration d is cut off by a decision taken at time t when d > t. t is the
+  policy's nominal time (its timer), with model compute counted as instant: a model that wrongly
+  says "done" is charged with a cut-off even if it was too slow to act before the speaker resumed.
 * **latency**: over finished turns, the time from the last speech frame until the transcript is
   ready for the LLM (decision delay plus any ASR still to run).
 
@@ -50,7 +52,7 @@ class Fixed:
 
     def decide(self, n: int, asr_ms: np.ndarray, **_) -> tuple[np.ndarray, np.ndarray]:
         t = np.full(n, quantise(self.silence_ms))
-        return t, t + asr_ms  # (time the turn is declared over, time the transcript is ready)
+        return t, t + asr_ms  # (nominal decision time, time the transcript is ready)
 
 
 @dataclass(frozen=True)
@@ -80,11 +82,11 @@ class Scored:
 
     def decide(self, n: int, asr_ms: np.ndarray, score: np.ndarray, model_ms: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         check = quantise(self.check_ms)
+        nominal = np.where(score >= self.hi, check, np.where(score >= self.lo, quantise(self.mid_ms), quantise(self.fallback_ms)))
         known = check + model_ms + (asr_ms if self.needs_asr else 0.0)
-        wait = np.where(score >= self.hi, known, np.where(score >= self.lo, quantise(self.mid_ms), quantise(self.fallback_ms)))
-        decided = np.maximum(wait, known)
+        decided = np.maximum(nominal, known)  # a verdict cannot be acted on before the model has given it
         ready = decided if self.needs_asr else decided + asr_ms
-        return decided, ready
+        return nominal, ready
 
 
 def evaluate(policy, complete: dict, incomplete: dict, pool: PausePool) -> dict:

@@ -28,18 +28,21 @@ def test_fixed_latency_adds_asr_after_the_timeout_and_fir_is_pool_survival():
 
 def test_scored_tiers_and_asr_on_the_critical_path():
     pol = Scored("m", hi=0.8, lo=0.5, mid_ms=600, fallback_ms=1200, needs_asr=True)
-    decided, ready = pol.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
-    assert decided.tolist() == [224 + 5 + 300, 608, 1216]
-    assert ready.tolist() == decided.tolist()  # the transcript is already in hand
+    nominal, ready = pol.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
+    assert nominal.tolist() == [224, 608, 1216]
+    assert ready.tolist() == [224 + 5 + 300, 608, 1216]  # the transcript is already in hand
     audio_only = Scored("st", 0.8, 0.5, 600, 1200, needs_asr=False)
-    decided, ready = audio_only.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
-    assert decided.tolist() == [229, 608, 1216] and (ready - decided).tolist() == [300, 300, 300]
+    nominal, ready = audio_only.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
+    assert nominal.tolist() == [224, 608, 1216] and ready.tolist() == [229 + 300, 908, 1516]
 
 
-def test_slow_model_cannot_decide_before_its_score_exists():
+def test_slow_model_pays_in_latency_but_earns_no_cutoff_credit():
     pol = Scored("m", hi=0.8, lo=0.5, mid_ms=400, fallback_ms=800, needs_asr=True)
-    decided, _ = pol.decide(1, **arrays(1, [0.6], asr=900, model=0))
-    assert decided[0] == 224 + 900  # mid tier says 416 ms, but ASR finishes later
+    nominal, ready = pol.decide(2, **arrays(2, [0.6, 0.9], asr=900, model=0))
+    assert ready.tolist() == [224 + 900, 224 + 900]  # the mid tier says 416 ms, but ASR finishes later
+    pool = PausePool([300, 500, 1000])
+    fir = summarise(**evaluate(pol, arrays(1, [1.0]), arrays(2, [0.6, 0.9], asr=900, model=0), pool))["fir"]
+    assert fir == pytest.approx((2 / 3 + 1.0) / 2)  # judged at 416 and 224 ms, not at 1124 ms
 
 
 def test_expected_fir_matches_random_pairing():
