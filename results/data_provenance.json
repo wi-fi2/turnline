@@ -68,7 +68,8 @@
    "val/eng/human": 189,
    "val/eng/synthetic": 98
   },
-  "note": "English clips, transcribed in the fixed hash order of endpoint/dataset.py and stopped for time; the set is not exactly the first N clips of that order (see README), so `--asr-limit` does not regenerate it exactly."
+  "in_first_n_of_fixed_order": 2384,
+  "note": "English clips, transcribed in the fixed hash order of endpoint/dataset.py and stopped for time. in_first_n_of_fixed_order counts how many of them are among the first N (= clips_transcribed) clips of that order; the rest were transcribed at the start of the run (cause not recorded), so `--asr-limit` does not regenerate the set exactly."
  },
  "edacc": {
   "repo": "edinburghcstr/edacc",

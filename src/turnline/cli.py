@@ -127,7 +127,7 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("features", help="precompute VAD, prosody, Smart Turn scores and Whisper transcripts")
     s.add_argument("which", choices=["acoustic", "asr", "all"], nargs="?", default="all")
     s.add_argument("--asr-model", default="base")
-    s.add_argument("--asr-limit", type=int, default=2400, help="English clips to transcribe (the results used 2400)")
+    s.add_argument("--asr-limit", type=int, default=2400, help="English clips to transcribe (see data_provenance.json)")
     s.set_defaults(fn=cmd_features)
 
     s = sub.add_parser("train-endpoint", help="train the endpointer, choose its policy, write results and the model")

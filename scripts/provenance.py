@@ -12,6 +12,7 @@ from pathlib import Path
 
 from turnline.bench_live import IGNORE
 from turnline.data import EDACC, LANGUAGES, SMART_TURN, pick_shards
+from turnline.endpoint.dataset import _order
 from turnline.endpoint.smartturn import URL as SMART_TURN_URL
 from turnline.paths import WHISPER_REVISIONS
 from turnline.tts import VOICE_REV, VOICES
@@ -35,6 +36,10 @@ def main() -> None:
     edacc_used = [r for r in edacc if r["text"].strip() != IGNORE]
 
     shards = {s: sorted({int(r["shard"].split("/")[1]) for r in manifest if r["shard"].startswith(s + "/")}) for s in SMART_TURN}
+
+    eng_order = [r["id"] for r in _order([r for r in manifest if r["language"] == "eng"])]
+    transcribed = {r["id"] for r in asr}
+    in_prefix = sum(1 for i in eng_order[: len(transcribed)] if i in transcribed)
 
     def counts(rows):
         c = Counter((r["split"], r["language"], "synthetic" if r["synthetic"] else "human") for r in rows)
@@ -75,8 +80,11 @@ def main() -> None:
             "model": sorted({r["asr_model"] for r in asr}),
             "clips_transcribed": len(asr),
             "by_split_language_source": counts([by_id[r["id"]] for r in asr]),
-            "note": "English clips, transcribed in the fixed hash order of endpoint/dataset.py and stopped for time; the set "
-            "is not exactly the first N clips of that order (see README), so `--asr-limit` does not regenerate it exactly.",
+            "in_first_n_of_fixed_order": in_prefix,
+            "note": "English clips, transcribed in the fixed hash order of endpoint/dataset.py and stopped for time. "
+            "in_first_n_of_fixed_order counts how many of them are among the first N (= clips_transcribed) clips of that "
+            "order; the rest were transcribed at the start of the run (cause not recorded), so `--asr-limit` does not "
+            "regenerate the set exactly.",
         },
         "edacc": {
             "repo": EDACC[0],
