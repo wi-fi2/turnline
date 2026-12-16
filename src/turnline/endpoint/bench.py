@@ -26,8 +26,9 @@ from pathlib import Path
 import numpy as np
 
 from ..stats import auc, ci
+from ..vad import FRAME, SR
 from . import model as M
-from .dataset import load_rows
+from .dataset import CHECK_MS, load_rows
 from .policy import Fixed, PausePool, Scored, evaluate, summarise
 
 FIXED_MS = [300, 400, 500, 600, 700, 800, 1000, 1200, 1500]
@@ -42,6 +43,12 @@ BOOT_FIELDS = {
     "dec_p95": ("decision_p95_ms", "decision_p95_ci"),
     "fir": ("fir", "fir_ci"),
 }
+
+
+def zero_padded(r: dict) -> bool:
+    """True when the recording stops less than CHECK_MS after the last speech frame, so the turn
+    audio the endpointer sees was zero-padded (dataset.turn_audio)."""
+    return r["n_samples"] < r["regions"][-1][1] * FRAME + int(CHECK_MS * SR / 1000)
 
 
 def pause_pool(rows: list[dict]) -> PausePool:
@@ -204,6 +211,37 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
             for g, m in groups.items()
         }
 
+    # Sensitivity to zero-padding. Turn audio is cut 200 ms after the last speech frame and zero-padded
+    # when the recording stops sooner; on human clips that happens more often for unfinished turns, so
+    # digital silence at the end could carry label information. Re-score human clips without padding.
+    human = [r for r in test if not r["synthetic"]]
+    y_h = np.array([r["complete"] for r in human])
+    pad_h = np.array([zero_padded(r) for r in human])
+    hum_idx = np.array([not r["synthetic"] for r in test])
+    eng_human_rows = [r for r in rows if r["language"] == "eng" and not r["synthetic"]]
+    padding = {
+        "padded_share_human_test": {
+            "complete": float(pad_h[y_h].mean()),
+            "incomplete": float(pad_h[~y_h].mean()),
+            "n_complete": int(y_h.sum()),
+            "n_incomplete": int((~y_h).sum()),
+        },
+        "padded_share_human_all_splits": {
+            str(lab): float(np.mean([zero_padded(r) for r in eng_human_rows if r["complete"] == lab])) for lab in (True, False)
+        },
+        # How well the recording's trailing silence alone separates the labels (no model).
+        "trailing_ms_auc_human_test": auc(y_h, np.array([r["trailing_ms"] for r in human])),
+        "auc_human_test": {
+            name: {
+                "all": auc(y_h, s[hum_idx]),
+                "unpadded": auc(y_h[~pad_h], s[hum_idx][~pad_h]),
+                "n_all": int(len(y_h)),
+                "n_unpadded": int((~pad_h).sum()),
+            }
+            for name, s in scores_test.items()
+        },
+    }
+
     # Hindi: no usable transcripts, so an acoustic model trained on every train clip vs Smart Turn.
     all_train = [r for r in rows if r["split"] == "train"]
     hin_test = [r for r in rows if r["language"] == "hin" and r["split"] == "test"]
@@ -263,6 +301,7 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
         "matched": matched,
         "classification_test": cls,
         "hindi_test": hindi,
+        "zero_padding_sensitivity": padding,
         "permutation_importance_val_auc": importances,
         "bootstrap": {"resamples": b, "seed": seed},
         "selection_keys": list(SELECT_KEYS),
