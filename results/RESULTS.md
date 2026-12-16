@@ -2,44 +2,46 @@
 
 ## Endpointing: latency at matched false-interruption rate (test)
 
-| matched to | policy | FIR % [95% CI] | decision p50 / p95 ms | Δ decision p50 [CI] | ready p50 / p95 ms | Δ ready p50 [CI] | Δ ready p95 [CI] |
-|---|---|---|---|---|---|---|---|
-| **fixed-300ms** | fixed | 60.1 [57.6, 62.7] | 320 / 320 | | 1901 / 3735 | | |
-| | learned-all | 6.2 [5.0, 7.5] | 1901 / 3735 | +1581 [1538, 1626] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 57.8 [54.4, 61.2] | 271 / 371 | -49 [-52, -47] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 14.0 [12.3, 15.6] | 436 / 735 | +116 [109, 125] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| **fixed-400ms** | fixed | 40.0 [37.7, 42.4] | 416 / 416 | | 1901 / 3735 | | |
-| | learned-all | 6.2 [5.0, 7.5] | 1901 / 3735 | +1485 [1442, 1527] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 39.6 [35.9, 43.2] | 274 / 800 | -142 [-144, -138] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 14.0 [12.3, 15.8] | 436 / 735 | +20 [13, 29] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| **fixed-500ms** | fixed | 26.0 [23.9, 28.3] | 512 / 512 | | 1901 / 3735 | | |
-| | learned-all | 6.2 [5.0, 7.6] | 1901 / 3735 | +1389 [1347, 1434] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 25.2 [21.9, 28.6] | 283 / 1216 | -229 [-232, -221] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 14.0 [12.3, 15.7] | 436 / 735 | -76 [-83, -67] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| **fixed-600ms** | fixed | 16.2 [14.4, 18.0] | 608 / 608 | | 1901 / 3735 | | |
-| | learned-all | 6.2 [5.0, 7.4] | 1901 / 3735 | +1293 [1250, 1331] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 16.5 [13.8, 19.6] | 1504 / 1504 | +896 [-305, 896] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 14.0 [12.3, 15.6] | 436 / 735 | -172 [-179, -161] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| **fixed-700ms** (headline) | fixed | 10.3 [8.7, 11.9] | 704 / 704 | | 1901 / 3735 | | |
-| | learned-all | 6.2 [5.0, 7.5] | 1901 / 3735 | +1197 [1157, 1238] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 9.7 [8.1, 11.4] | 1024 / 1024 | +320 [-288, 320] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 11.1 [9.4, 12.5] | 436 / 735 | -268 [-275, -259] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| **fixed-800ms** | fixed | 6.1 [5.0, 7.4] | 800 / 800 | | 1901 / 3735 | | |
-| | learned-all | 6.2 [5.1, 7.5] | 1901 / 3735 | +1101 [1057, 1148] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 5.7 [4.7, 6.9] | 1024 / 1024 | +224 [-192, 224] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 8.1 [6.7, 9.5] | 436 / 736 | -364 [-371, -353] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| **fixed-1000ms** | fixed | 2.3 [1.6, 3.1] | 1024 / 1024 | | 1901 / 3735 | | |
-| | learned-all | 2.5 [1.7, 3.4] | 1901 / 3735 | +877 [836, 919] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 3.5 [2.6, 4.6] | 1216 / 1216 | +192 [-224, 192] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 3.3 [2.4, 4.2] | 451 / 1504 | -573 [-585, -561] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| **fixed-1200ms** | fixed | 1.7 [1.1, 2.3] | 1216 / 1216 | | 1901 / 3735 | | |
-| | learned-all | 1.8 [1.2, 2.5] | 1901 / 3735 | +685 [642, 732] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 2.9 [2.0, 4.0] | 1504 / 1504 | +288 [-416, 288] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 2.2 [1.5, 3.0] | 465 / 1504 | -751 [-764, -735] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| **fixed-1500ms** | fixed | 0.9 [0.5, 1.5] | 1504 / 1504 | | 1901 / 3735 | | |
-| | learned-all | 1.1 [0.6, 1.8] | 1901 / 3735 | +397 [355, 444] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | learned-acoustic | 2.0 [1.1, 3.0] | 1504 / 1504 | +0 [0, 0] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
-| | smart-turn | 1.5 [0.9, 2.2] | 579 / 1504 | -925 [-978, -830] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| matched to | policy | FIR % [95% CI] | Δ FIR pp [CI] | decision p50 / p95 ms | decision mean ms · ended at first check | Δ decision p50 [CI] | ready p50 / p95 ms | Δ ready p50 [CI] | Δ ready p95 [CI] |
+|---|---|---|---|---|---|---|---|---|---|
+| **fixed-300ms** | fixed | 60.1 [57.6, 62.7] | | 320 / 320 | 320 | | 1901 / 3735 | | |
+| | learned-all | 45.1 [41.6, 48.9] | -15.1 [-19.1, -11.1] | 1901 / 3735 | 2116 · 100% | +1581 [1538, 1626] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | learned-acoustic | 57.8 [54.4, 61.2] | -2.4 [-6.1, 1.5] | 262 / 362 | 286 · 96% | -58 [-61, -55] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 24.9 [22.1, 28.0] | -35.2 [-38.9, -31.6] | 436 / 735 | 492 · 100% | +116 [109, 125] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| **fixed-400ms** | fixed | 40.0 [37.7, 42.4] | | 416 / 416 | 416 | | 1901 / 3735 | | |
+| | learned-all | 34.3 [31.0, 37.9] | -5.7 [-9.7, -1.8] | 1901 / 3735 | 2116 · 96% | +1485 [1442, 1527] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | learned-acoustic | 39.6 [35.9, 43.2] | -0.4 [-4.6, 3.7] | 266 / 800 | 365 · 84% | -150 [-153, -147] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 24.9 [21.8, 27.9] | -15.1 [-18.6, -11.4] | 436 / 735 | 492 · 100% | +20 [13, 29] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| **fixed-500ms** | fixed | 26.0 [23.9, 28.3] | | 512 / 512 | 512 | | 1901 / 3735 | | |
+| | learned-all | 20.4 [18.1, 23.0] | -5.6 [-8.4, -2.5] | 1901 / 3735 | 2116 · 69% | +1389 [1347, 1434] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | learned-acoustic | 25.2 [21.9, 28.6] | -0.7 [-4.5, 3.2] | 275 / 1216 | 594 · 65% | -237 [-241, -229] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 24.9 [22.0, 27.9] | -1.1 [-4.3, 2.5] | 436 / 735 | 492 · 100% | -76 [-83, -67] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| **fixed-600ms** | fixed | 16.2 [14.4, 18.0] | | 608 / 608 | 608 | | 1901 / 3735 | | |
+| | learned-all | 13.2 [11.2, 15.3] | -3.0 [-5.2, -0.8] | 1908 / 3735 | 2118 · 60% | +1300 [1256, 1340] | 1908 / 3735 | +6 [0, 15] | +0 [0, 0] |
+| | learned-acoustic | 16.5 [13.8, 19.6] | +0.3 [-2.8, 3.8] | 1504 / 1504 | 895 · 49% | +896 [-314, 896] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 18.6 [15.9, 21.5] | +2.4 [-0.8, 6.0] | 436 / 735 | 495 · 99% | -172 [-179, -161] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| **fixed-700ms** (headline) | fixed | 10.3 [8.7, 11.9] | | 704 / 704 | 704 | | 1901 / 3735 | | |
+| | learned-all | 7.7 [5.9, 9.6] | -2.6 [-4.6, -0.5] | 1901 / 3735 | 2116 · 53% | +1197 [1157, 1238] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | learned-acoustic | 10.6 [8.8, 12.2] | +0.2 [-1.6, 2.1] | 416 / 1024 | 693 · 7% | -288 [-288, 320] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 12.4 [10.3, 14.4] | +2.1 [-0.5, 4.5] | 436 / 735 | 498 · 89% | -268 [-275, -259] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| **fixed-800ms** | fixed | 6.1 [5.0, 7.4] | | 800 / 800 | 800 | | 1901 / 3735 | | |
+| | learned-all | 4.8 [3.7, 5.9] | -1.3 [-2.6, -0.0] | 1901 / 3735 | 2116 · 5% | +1101 [1057, 1148] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | learned-acoustic | 7.4 [6.2, 8.7] | +1.3 [0.0, 2.6] | 608 / 1024 | 713 · 7% | -192 [-192, -192] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 8.8 [7.2, 10.5] | +2.7 [0.9, 4.7] | 436 / 736 | 498 · 68% | -364 [-371, -353] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| **fixed-1000ms** | fixed | 2.3 [1.6, 3.1] | | 1024 / 1024 | 1024 | | 1901 / 3735 | | |
+| | learned-all | 2.6 [1.8, 3.4] | +0.2 [-0.3, 0.8] | 1901 / 3735 | 2116 · 5% | +877 [836, 919] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | learned-acoustic | 3.9 [3.0, 5.0] | +1.6 [0.8, 2.5] | 800 / 1216 | 909 · 7% | -224 [-224, -224] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 4.1 [2.9, 5.3] | +1.7 [0.5, 3.0] | 451 / 1504 | 600 · 68% | -573 [-585, -561] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| **fixed-1200ms** | fixed | 1.7 [1.1, 2.3] | | 1216 / 1216 | 1216 | | 1901 / 3735 | | |
+| | learned-all | 1.9 [1.3, 2.5] | +0.2 [-0.3, 0.7] | 1901 / 3735 | 2120 · 5% | +685 [642, 732] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | learned-acoustic | 2.9 [2.0, 4.0] | +1.2 [0.4, 2.3] | 1504 / 1504 | 1123 · 7% | +288 [-416, 288] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 2.9 [1.9, 3.9] | +1.2 [0.3, 2.3] | 465 / 1504 | 689 · 61% | -751 [-764, -735] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| **fixed-1500ms** | fixed | 0.9 [0.5, 1.5] | | 1504 / 1504 | 1504 | | 1901 / 3735 | | |
+| | learned-all | 1.1 [0.6, 1.8] | +0.2 [0.0, 0.6] | 1901 / 3735 | 2130 · 5% | +397 [355, 444] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | learned-acoustic | 2.0 [1.1, 3.0] | +1.1 [0.3, 1.9] | 1504 / 1504 | 1421 · 7% | +0 [0, 0] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+| | smart-turn | 2.2 [1.3, 3.2] | +1.3 [0.5, 2.2] | 579 / 1504 | 882 · 61% | -925 [-978, -830] | 1901 / 3735 | +0 [0, 0] | +0 [0, 0] |
+
+Δ columns are paired bootstrap differences against the fixed timer of the same row. *Decision mean · ended at first check*: mean decision time over finished turns, and the share of them a model policy ends at the first check (224 ms). A policy whose finished turns split between two of its timer values has a two-mode decision time, so its median can sit in either mode and its interval can be lopsided: the prosody-only policy matched to fixed-700ms ends finished turns 7% at 224 ms, 46% at 416 ms, 47% at 1024 ms, so its decision p50 Δ is -288 ms with interval [-288, 320]; its mean is 693 ms.
 
 ## Turn-end classification (test, threshold-free AUC and accuracy at 0.5)
 
@@ -50,6 +52,17 @@
 | smart-turn | 0.978 / 91.8% | 0.983 / 92.3% | 0.968 / 90.6% |
 | learned-text | 0.862 / 76.4% | 0.859 / 76.3% | 0.867 / 76.6% |
 | n clips | 1026 | 718 | 308 |
+
+## Sensitivity: zero-padded turn audio (human English test clips)
+
+| model | AUC, all human clips (n=718) | AUC, unpadded human clips (n=601) |
+|---|---|---|
+| learned-all | 0.906 | 0.895 |
+| learned-acoustic | 0.762 | 0.754 |
+| smart-turn | 0.983 | 0.985 |
+| learned-text | 0.859 | 0.848 |
+
+Zero-padded turn audio (the recording ends < 200 ms after the last speech frame): 26.6% of 369 unfinished vs 5.4% of 349 finished human test clips. Trailing silence alone, no model: AUC 0.613 within the 200 ms the endpointer sees, 0.542 over the whole recording.
 
 ## Hindi (test, acoustic features only)
 
@@ -66,7 +79,19 @@
 | learned | 30 | 1 | 29 | 1866 / 2272 | 1866 / 2272 | 2271 / 2739 | 2812 / 3214 | 5.6 |
 | smart-turn | 30 | 8 | 22 | 417 / 1028 | 1763 / 2397 | 2214 / 2848 | 2698 / 3333 | 5.3 |
 
-## Barge-in and noise fixtures
+Answered first turns only; each policy's set differs. Load averages differ between runs.
+
+## End-to-end replay, paired by episode
+
+| endpointer | (a) episodes | (a) first audio p50 / p95 | (a) median paired Δ vs fixed-700ms | (b) episodes | (b) first audio p50 / p95 | (b) median paired Δ vs fixed-700ms |
+|---|---|---|---|---|---|---|
+| fixed-700ms | 30 | 2404 / 3281 |  | 21 | 2376 / 2736 |  |
+| learned | 30 | 2788 / 3212 | +318 | 21 | 2702 / 3176 | +316 |
+| smart-turn | 30 | 2721 / 4715 | +399 | 21 | 2687 / 3336 | +345 |
+
+(a) every episode, from the end of the utterance to the first audio of the reply to its last turn; (b) the episodes whose first turn all endpointers answered. Medians of per-episode differences; no intervals.
+
+## Barge-in and noise fixtures (server-side timing)
 
 | fixture | episodes | interrupted | audio sent after interrupt |
 |---|---|---|---|
@@ -79,6 +104,8 @@
 - onset_to_detect_ms: p50 64.6, p95 69.4, max 72.3 (n=11)
 - detect_to_cancel_ms: p50 0.8, p95 3.4, max 5.4 (n=11)
 - onset_to_cancel_ms: p50 65.4, p95 72.1, max 77.7 (n=11)
+- 11 interrupts across 9 speech episodes (an episode can interrupt more than one reply)
+- times are server-side: speech onset (VAD frame) to the interrupt message sent; the browser's playback flush and the provider-side cancel are not timed
 
 ## ASR word error rate, EdAcc Indian English (faster-whisper/base/int8)
 

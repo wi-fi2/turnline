@@ -1,7 +1,7 @@
 {
- "hi": 0.9897,
+ "hi": 0.8688,
  "lo": 0.0392,
  "mid_ms": 400,
- "fallback_ms": 1000,
+ "fallback_ms": 2000,
  "matched_to": "fixed-700ms"
 }

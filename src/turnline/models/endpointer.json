@@ -1,8 +1,8 @@
 {
- "hi": 0.985,
- "lo": 0.985,
- "mid_ms": 400,
- "fallback_ms": 800,
+ "hi": 0.8725,
+ "lo": 0.0633,
+ "mid_ms": 800,
+ "fallback_ms": 1500,
  "matched_to": "fixed-700ms",
  "sklearn_version": "1.10.0"
 }
