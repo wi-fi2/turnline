@@ -1,0 +1,2855 @@
+{
+ "about": "Per-turn stage spans from the three live replays, in run order; written by scripts/export_site.py from traces/.",
+ "budget_ms": {
+  "endpoint": 500.0,
+  "asr": 900.0,
+  "llm_first_token": 1400.0,
+  "tts_first_audio": 1800.0
+ },
+ "replies": [
+  "First boil water with a pinch of whole spices\u2014cinnamon, cardamom, cloves, and a little black pepper. Add a few tea leaves or a tea bag and let it steep for a minute or two. Then pour in milk, a splash of sugar or honey, and simmer until it\u2019s fragrant. Strain, pour into a cup, and enjoy.",
+  "The sky looks blue because the air scatters sunlight. Short\u2011wave blue light is bent in many directions more than the longer red wavelengths, so we see a blue sky.",
+  "Did you know that a day on Venus is longer than its year? It takes Venus longer to rotate once than to orbit the Sun.",
+  "How about \u201cThe Old Man and the Sea\u201d by Ernest Hemingway? It\u2019s only about 100 pages and you can finish it in a couple of evenings.",
+  "Trim the stems, put the basil in a glass of water like a bouquet, cover the leaves loosely with a plastic bag, and keep it in the fridge. Change the water every couple of days and it stays fresh longer.",
+  "Remember to keep your answers concise and focused on how your skills match the job. Practice a few key stories that show results, and finish with a thoughtful question about the team.",
+  "Weather is what you experience day to day\u2014rain, sunshine, wind, temperature. Climate is the long\u2011term pattern of those conditions over many years in a region."
+ ],
+ "turns": {
+  "fixed": [
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 704.8,
+    "spans": [],
+    "over_budget": [
+     "endpoint"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 705.0,
+    "spans": [
+     [
+      "asr",
+      224.3,
+      1317.8
+     ],
+     [
+      "tts",
+      1318.0,
+      4058.5
+     ],
+     [
+      "llm",
+      1318.0,
+      1837.7
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 702.8,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1371.7
+     ],
+     [
+      "tts",
+      1371.9,
+      4390.4
+     ],
+     [
+      "llm",
+      1371.9,
+      1891.5
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 706.2,
+    "spans": [
+     [
+      "asr",
+      224.2,
+      1195.9
+     ],
+     [
+      "tts",
+      1196.0,
+      4140.5
+     ],
+     [
+      "llm",
+      1196.0,
+      1715.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.9,
+    "spans": [
+     [
+      "asr",
+      224.6,
+      1422.5
+     ],
+     [
+      "tts",
+      1422.6,
+      2822.4
+     ],
+     [
+      "llm",
+      1422.7,
+      1567.5
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 704.7,
+    "spans": [],
+    "over_budget": [
+     "endpoint"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 703.8,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1670.6
+     ],
+     [
+      "tts",
+      1670.7,
+      2925.4
+     ],
+     [
+      "llm",
+      1670.7,
+      2138.0
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 2
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.6,
+    "spans": [
+     [
+      "asr",
+      224.3,
+      1205.2
+     ],
+     [
+      "tts",
+      1205.4,
+      2602.1
+     ],
+     [
+      "llm",
+      1205.5,
+      1666.4
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.5,
+    "spans": [
+     [
+      "asr",
+      225.0,
+      1307.4
+     ],
+     [
+      "tts",
+      1307.5,
+      3419.3
+     ],
+     [
+      "llm",
+      1307.6,
+      1792.8
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 4
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 705.1,
+    "spans": [
+     [
+      "asr",
+      225.3,
+      1437.2
+     ],
+     [
+      "tts",
+      1437.3,
+      4445.6
+     ],
+     [
+      "llm",
+      1437.4,
+      1957.0
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 705.9,
+    "spans": [
+     [
+      "asr",
+      226.0,
+      1223.4
+     ],
+     [
+      "tts",
+      1223.6,
+      null
+     ],
+     [
+      "llm",
+      1223.6,
+      null
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "interrupted",
+    "endpoint_ms": 706.4,
+    "spans": [
+     [
+      "asr",
+      226.2,
+      1156.9
+     ],
+     [
+      "tts",
+      1157.0,
+      null
+     ],
+     [
+      "llm",
+      1157.0,
+      null
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 3,
+    "status": "done",
+    "endpoint_ms": 705.5,
+    "spans": [
+     [
+      "asr",
+      225.7,
+      1216.7
+     ],
+     [
+      "tts",
+      1216.9,
+      4193.9
+     ],
+     [
+      "llm",
+      1217.0,
+      1736.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 705.1,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1285.6
+     ],
+     [
+      "tts",
+      1285.7,
+      4399.5
+     ],
+     [
+      "llm",
+      1285.8,
+      1805.4
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.6,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1270.4
+     ],
+     [
+      "tts",
+      1270.5,
+      3032.2
+     ],
+     [
+      "llm",
+      1270.6,
+      1666.5
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 703.9,
+    "spans": [],
+    "over_budget": [
+     "endpoint"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 704.6,
+    "spans": [
+     [
+      "asr",
+      225.0,
+      2446.5
+     ],
+     [
+      "tts",
+      2446.7,
+      4266.6
+     ],
+     [
+      "llm",
+      2446.7,
+      2982.4
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 6
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 705.0,
+    "spans": [
+     [
+      "asr",
+      225.1,
+      1465.1
+     ],
+     [
+      "tts",
+      1465.3,
+      3182.4
+     ],
+     [
+      "llm",
+      1465.3,
+      1861.2
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.0,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1346.5
+     ],
+     [
+      "tts",
+      1346.7,
+      2816.4
+     ],
+     [
+      "llm",
+      1346.7,
+      1807.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 702.7,
+    "spans": [
+     [
+      "asr",
+      701.5,
+      1900.8
+     ],
+     [
+      "tts",
+      1901.0,
+      3377.1
+     ],
+     [
+      "llm",
+      1901.0,
+      2361.9
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 708.7,
+    "spans": [
+     [
+      "asr",
+      1222.1,
+      3012.1
+     ],
+     [
+      "tts",
+      3012.2,
+      4564.3
+     ],
+     [
+      "llm",
+      3012.3,
+      3473.2
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.6,
+    "spans": [
+     [
+      "asr",
+      225.2,
+      1497.5
+     ],
+     [
+      "tts",
+      1497.7,
+      3372.2
+     ],
+     [
+      "llm",
+      1497.8,
+      2033.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 6
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.8,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1559.9
+     ],
+     [
+      "tts",
+      1560.1,
+      3648.2
+     ],
+     [
+      "llm",
+      1560.1,
+      2044.8
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 4
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 699.5,
+    "spans": [
+     [
+      "asr",
+      787.7,
+      2319.4
+     ],
+     [
+      "tts",
+      2319.6,
+      5635.8
+     ],
+     [
+      "llm",
+      2319.7,
+      2839.3
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 703.5,
+    "spans": [
+     [
+      "asr",
+      224.4,
+      1498.3
+     ],
+     [
+      "tts",
+      1498.5,
+      4541.5
+     ],
+     [
+      "llm",
+      1498.5,
+      2018.2
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.7,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1452.9
+     ],
+     [
+      "tts",
+      1453.1,
+      4569.2
+     ],
+     [
+      "llm",
+      1453.1,
+      1972.7
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 704.6,
+    "spans": [],
+    "over_budget": [
+     "endpoint"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 704.1,
+    "spans": [
+     [
+      "asr",
+      225.6,
+      1865.5
+     ],
+     [
+      "tts",
+      1865.7,
+      3871.7
+     ],
+     [
+      "llm",
+      1865.8,
+      2261.7
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 703.8,
+    "spans": [
+     [
+      "asr",
+      225.9,
+      1611.1
+     ],
+     [
+      "tts",
+      1611.3,
+      3086.2
+     ],
+     [
+      "llm",
+      1611.3,
+      2072.1
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.9,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1568.0
+     ],
+     [
+      "tts",
+      1568.2,
+      4568.6
+     ],
+     [
+      "llm",
+      1568.2,
+      2087.8
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.7,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1408.5
+     ],
+     [
+      "tts",
+      1408.6,
+      4369.2
+     ],
+     [
+      "llm",
+      1408.7,
+      1928.2
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 704.7,
+    "spans": [
+     [
+      "asr",
+      223.4,
+      1775.9
+     ],
+     [
+      "tts",
+      1776.1,
+      4964.9
+     ],
+     [
+      "llm",
+      1776.1,
+      2295.7
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 703.1,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1668.0
+     ],
+     [
+      "tts",
+      1668.2,
+      3201.1
+     ],
+     [
+      "llm",
+      1668.2,
+      2129.0
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 705.0,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1434.4
+     ],
+     [
+      "tts",
+      1434.5,
+      3034.3
+     ],
+     [
+      "llm",
+      1434.6,
+      1579.9
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 704.4,
+    "spans": [],
+    "over_budget": [
+     "endpoint"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 704.7,
+    "spans": [
+     [
+      "asr",
+      224.9,
+      1586.5
+     ],
+     [
+      "tts",
+      1586.6,
+      3136.0
+     ],
+     [
+      "llm",
+      1586.7,
+      2048.3
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 706.3,
+    "spans": [
+     [
+      "asr",
+      226.5,
+      1795.1
+     ],
+     [
+      "tts",
+      1795.4,
+      3377.7
+     ],
+     [
+      "llm",
+      1795.4,
+      1940.8
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   }
+  ],
+  "learned": [
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1907.0,
+    "spans": [
+     [
+      "asr",
+      425.6,
+      1888.6
+     ],
+     [
+      "tts",
+      1907.2,
+      5158.4
+     ],
+     [
+      "llm",
+      1907.3,
+      2426.9
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1635.2,
+    "spans": [
+     [
+      "asr",
+      224.1,
+      1608.0
+     ],
+     [
+      "tts",
+      1635.5,
+      4760.3
+     ],
+     [
+      "llm",
+      1635.5,
+      2155.2
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1424.8,
+    "spans": [
+     [
+      "asr",
+      222.9,
+      1416.5
+     ],
+     [
+      "tts",
+      1425.0,
+      4788.0
+     ],
+     [
+      "llm",
+      1425.0,
+      1944.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1653.7,
+    "spans": [
+     [
+      "asr",
+      225.7,
+      1620.3
+     ],
+     [
+      "tts",
+      1653.9,
+      3217.4
+     ],
+     [
+      "llm",
+      1654.3,
+      1800.9
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 2294.7,
+    "spans": [
+     [
+      "asr",
+      225.4,
+      2212.3
+     ],
+     [
+      "tts",
+      2295.1,
+      3777.7
+     ],
+     [
+      "llm",
+      2295.1,
+      2762.9
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 2
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1564.0,
+    "spans": [
+     [
+      "asr",
+      225.1,
+      1545.6
+     ],
+     [
+      "tts",
+      1564.2,
+      3169.5
+     ],
+     [
+      "llm",
+      1564.3,
+      2025.1
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1306.7,
+    "spans": [
+     [
+      "asr",
+      223.8,
+      1296.2
+     ],
+     [
+      "tts",
+      1307.1,
+      3355.3
+     ],
+     [
+      "llm",
+      1307.2,
+      1791.0
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 4
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1547.1,
+    "spans": [
+     [
+      "asr",
+      226.4,
+      1509.7
+     ],
+     [
+      "tts",
+      1547.4,
+      4626.8
+     ],
+     [
+      "llm",
+      1547.5,
+      2067.1
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 1455.1,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1446.9
+     ],
+     [
+      "tts",
+      1455.3,
+      null
+     ],
+     [
+      "llm",
+      1455.3,
+      null
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 1456.5,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1441.0
+     ],
+     [
+      "tts",
+      1456.8,
+      4554.5
+     ],
+     [
+      "llm",
+      1456.8,
+      1976.4
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1456.6,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1442.7
+     ],
+     [
+      "tts",
+      1456.9,
+      4667.5
+     ],
+     [
+      "llm",
+      1456.9,
+      1976.5
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1613.9,
+    "spans": [
+     [
+      "asr",
+      224.6,
+      1601.0
+     ],
+     [
+      "tts",
+      1614.1,
+      3675.5
+     ],
+     [
+      "llm",
+      1614.1,
+      2010.0
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1953.7,
+    "spans": [
+     [
+      "asr",
+      225.1,
+      1924.5
+     ],
+     [
+      "tts",
+      1954.0,
+      3823.7
+     ],
+     [
+      "llm",
+      1954.1,
+      2490.0
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 6
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1678.8,
+    "spans": [
+     [
+      "asr",
+      226.3,
+      1656.0
+     ],
+     [
+      "tts",
+      1679.2,
+      3506.4
+     ],
+     [
+      "llm",
+      1679.2,
+      2075.3
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1557.1,
+    "spans": [
+     [
+      "asr",
+      224.6,
+      1507.3
+     ],
+     [
+      "tts",
+      1557.4,
+      3136.5
+     ],
+     [
+      "llm",
+      1557.4,
+      2018.3
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 2154.3,
+    "spans": [
+     [
+      "asr",
+      868.9,
+      2143.7
+     ],
+     [
+      "tts",
+      2154.5,
+      3691.2
+     ],
+     [
+      "llm",
+      2154.6,
+      2615.4
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 3013.8,
+    "spans": [
+     [
+      "asr",
+      1202.5,
+      2980.2
+     ],
+     [
+      "tts",
+      3014.3,
+      4576.4
+     ],
+     [
+      "llm",
+      3014.4,
+      3475.2
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1866.5,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1849.0
+     ],
+     [
+      "tts",
+      1866.7,
+      3829.0
+     ],
+     [
+      "llm",
+      1866.8,
+      2402.5
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 6
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1570.8,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1549.5
+     ],
+     [
+      "tts",
+      1571.2,
+      3685.6
+     ],
+     [
+      "llm",
+      1571.2,
+      2056.7
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 4
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1952.0,
+    "spans": [
+     [
+      "asr",
+      599.0,
+      1938.0
+     ],
+     [
+      "tts",
+      1952.8,
+      5195.9
+     ],
+     [
+      "llm",
+      1952.9,
+      2472.4
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1968.3,
+    "spans": [
+     [
+      "asr",
+      225.7,
+      1958.3
+     ],
+     [
+      "tts",
+      1968.5,
+      5444.3
+     ],
+     [
+      "llm",
+      1968.6,
+      2489.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1760.7,
+    "spans": [
+     [
+      "asr",
+      225.8,
+      1736.8
+     ],
+     [
+      "tts",
+      1761.0,
+      5372.5
+     ],
+     [
+      "llm",
+      1761.1,
+      2280.7
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 2237.9,
+    "spans": [
+     [
+      "asr",
+      626.5,
+      2215.2
+     ],
+     [
+      "tts",
+      2238.3,
+      4048.2
+     ],
+     [
+      "llm",
+      2238.3,
+      2634.2
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 2148.3,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1979.5
+     ],
+     [
+      "tts",
+      2148.8,
+      3961.1
+     ],
+     [
+      "llm",
+      2148.8,
+      2609.7
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 2199.0,
+    "spans": [
+     [
+      "asr",
+      225.0,
+      2147.1
+     ],
+     [
+      "tts",
+      2199.4,
+      5510.1
+     ],
+     [
+      "llm",
+      2199.6,
+      2719.1
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1490.3,
+    "spans": [
+     [
+      "asr",
+      224.6,
+      1478.4
+     ],
+     [
+      "tts",
+      1490.5,
+      4733.3
+     ],
+     [
+      "llm",
+      1490.5,
+      2010.1
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1948.2,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1920.8
+     ],
+     [
+      "tts",
+      1948.5,
+      5226.6
+     ],
+     [
+      "llm",
+      1948.6,
+      2468.2
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1896.5,
+    "spans": [
+     [
+      "asr",
+      223.4,
+      1872.2
+     ],
+     [
+      "tts",
+      1896.8,
+      3547.4
+     ],
+     [
+      "llm",
+      1896.8,
+      2357.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1620.1,
+    "spans": [
+     [
+      "asr",
+      222.9,
+      1610.5
+     ],
+     [
+      "tts",
+      1620.3,
+      3333.3
+     ],
+     [
+      "llm",
+      1620.4,
+      1765.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 2136.9,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      2116.4
+     ],
+     [
+      "tts",
+      2137.2,
+      3594.1
+     ],
+     [
+      "llm",
+      2137.3,
+      2604.5
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 2
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 2160.1,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      2123.2
+     ],
+     [
+      "tts",
+      2160.5,
+      3881.0
+     ],
+     [
+      "llm",
+      2160.6,
+      2308.8
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   }
+  ],
+  "smart-turn": [
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 416.8,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 420.8,
+    "spans": [
+     [
+      "asr",
+      223.1,
+      1631.3
+     ],
+     [
+      "tts",
+      1631.5,
+      4831.1
+     ],
+     [
+      "llm",
+      1631.7,
+      2151.3
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 416.7,
+    "spans": [
+     [
+      "asr",
+      226.0,
+      2139.5
+     ],
+     [
+      "tts",
+      2139.7,
+      5684.4
+     ],
+     [
+      "llm",
+      2139.7,
+      2659.3
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 432.6,
+    "spans": [
+     [
+      "asr",
+      224.1,
+      2037.0
+     ],
+     [
+      "tts",
+      2037.1,
+      5807.6
+     ],
+     [
+      "llm",
+      2037.2,
+      2556.8
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1029.8,
+    "spans": [
+     [
+      "asr",
+      224.6,
+      1897.8
+     ],
+     [
+      "tts",
+      1898.0,
+      3578.1
+     ],
+     [
+      "llm",
+      1898.3,
+      2044.7
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 416.7,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 417.0,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      2362.7
+     ],
+     [
+      "tts",
+      2362.8,
+      4020.3
+     ],
+     [
+      "llm",
+      2362.9,
+      2823.7
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 416.9,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1629.0
+     ],
+     [
+      "tts",
+      1629.3,
+      3179.8
+     ],
+     [
+      "llm",
+      1629.3,
+      2090.1
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 417.7,
+    "spans": [
+     [
+      "asr",
+      224.6,
+      1617.2
+     ],
+     [
+      "tts",
+      1617.5,
+      4146.0
+     ],
+     [
+      "llm",
+      1617.5,
+      2103.3
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 4
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 415.6,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1610.0
+     ],
+     [
+      "tts",
+      1610.2,
+      4960.6
+     ],
+     [
+      "llm",
+      1610.2,
+      2129.8
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 416.8,
+    "spans": [
+     [
+      "asr",
+      224.5,
+      1523.6
+     ],
+     [
+      "tts",
+      1523.8,
+      null
+     ],
+     [
+      "llm",
+      1523.8,
+      null
+     ]
+    ],
+    "over_budget": [
+     "asr"
+    ],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "interrupted",
+    "endpoint_ms": 416.9,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 3,
+    "status": "done",
+    "endpoint_ms": 415.6,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1547.7
+     ],
+     [
+      "tts",
+      1547.9,
+      4830.8
+     ],
+     [
+      "llm",
+      1548.2,
+      2067.8
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1027.2,
+    "spans": [
+     [
+      "asr",
+      224.6,
+      1693.6
+     ],
+     [
+      "tts",
+      1693.8,
+      4922.9
+     ],
+     [
+      "llm",
+      1693.9,
+      2213.5
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 416.5,
+    "spans": [
+     [
+      "asr",
+      225.1,
+      1488.2
+     ],
+     [
+      "tts",
+      1488.4,
+      3394.7
+     ],
+     [
+      "llm",
+      1488.4,
+      1884.3
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 444.4,
+    "spans": [
+     [
+      "asr",
+      549.8,
+      2333.6
+     ],
+     [
+      "tts",
+      2333.8,
+      4420.8
+     ],
+     [
+      "llm",
+      2333.9,
+      2869.7
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 6
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 437.0,
+    "spans": [
+     [
+      "asr",
+      224.9,
+      1998.3
+     ],
+     [
+      "tts",
+      1998.5,
+      3906.8
+     ],
+     [
+      "llm",
+      1998.5,
+      2394.4
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 480.7,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1889.6
+     ],
+     [
+      "tts",
+      1889.9,
+      3581.6
+     ],
+     [
+      "llm",
+      1890.0,
+      2351.1
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 421.3,
+    "spans": [
+     [
+      "asr",
+      964.4,
+      2400.2
+     ],
+     [
+      "tts",
+      2400.4,
+      4089.3
+     ],
+     [
+      "llm",
+      2400.4,
+      2861.7
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 1028.0,
+    "spans": [
+     [
+      "asr",
+      2115.4,
+      4288.7
+     ],
+     [
+      "tts",
+      4288.9,
+      6000.1
+     ],
+     [
+      "llm",
+      4288.9,
+      4749.6
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 415.2,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1569.8
+     ],
+     [
+      "tts",
+      1570.0,
+      3427.2
+     ],
+     [
+      "llm",
+      1570.0,
+      2105.8
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 6
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 415.9,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 416.4,
+    "spans": [
+     [
+      "asr",
+      1250.3,
+      2907.8
+     ],
+     [
+      "tts",
+      2907.9,
+      6115.2
+     ],
+     [
+      "llm",
+      2907.9,
+      3427.5
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 416.6,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 416.8,
+    "spans": [
+     [
+      "asr",
+      626.6,
+      3611.8
+     ],
+     [
+      "tts",
+      3612.1,
+      6697.4
+     ],
+     [
+      "llm",
+      3612.2,
+      4131.7
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 415.7,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1701.0
+     ],
+     [
+      "tts",
+      1701.1,
+      5000.2
+     ],
+     [
+      "llm",
+      1701.2,
+      2220.7
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 414.9,
+    "spans": [
+     [
+      "asr",
+      223.2,
+      1780.2
+     ],
+     [
+      "tts",
+      1780.4,
+      5052.7
+     ],
+     [
+      "llm",
+      1780.4,
+      2300.0
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 416.8,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "interrupted",
+    "endpoint_ms": 418.2,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 3,
+    "status": "interrupted",
+    "endpoint_ms": 415.4,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 4,
+    "status": "done",
+    "endpoint_ms": 414.7,
+    "spans": [
+     [
+      "asr",
+      1793.5,
+      2995.1
+     ],
+     [
+      "tts",
+      2995.3,
+      4917.4
+     ],
+     [
+      "llm",
+      2995.3,
+      3391.2
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 5
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 415.6,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "done",
+    "endpoint_ms": 1024.8,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1442.6
+     ],
+     [
+      "tts",
+      1442.8,
+      3461.7
+     ],
+     [
+      "llm",
+      1442.8,
+      1927.8
+     ]
+    ],
+    "over_budget": [
+     "endpoint",
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 4
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 417.1,
+    "spans": [
+     [
+      "asr",
+      224.7,
+      1706.2
+     ],
+     [
+      "tts",
+      1706.4,
+      4899.6
+     ],
+     [
+      "llm",
+      1706.5,
+      2226.0
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 415.8,
+    "spans": [
+     [
+      "asr",
+      224.1,
+      1592.5
+     ],
+     [
+      "tts",
+      1592.7,
+      4823.3
+     ],
+     [
+      "llm",
+      1592.7,
+      2112.3
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 416.7,
+    "spans": [
+     [
+      "asr",
+      225.9,
+      1780.7
+     ],
+     [
+      "tts",
+      1780.8,
+      4846.4
+     ],
+     [
+      "llm",
+      1780.9,
+      2300.5
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 416.7,
+    "spans": [
+     [
+      "asr",
+      224.8,
+      1835.4
+     ],
+     [
+      "tts",
+      1835.6,
+      3344.3
+     ],
+     [
+      "llm",
+      1835.6,
+      2296.5
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 3
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 416.7,
+    "spans": [
+     [
+      "asr",
+      224.6,
+      1411.7
+     ],
+     [
+      "tts",
+      1411.8,
+      2841.2
+     ],
+     [
+      "llm",
+      1411.9,
+      1557.1
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   },
+   {
+    "turn": 1,
+    "status": "interrupted",
+    "endpoint_ms": 416.7,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 2,
+    "status": "interrupted",
+    "endpoint_ms": 416.4,
+    "spans": [],
+    "over_budget": [],
+    "reply": null
+   },
+   {
+    "turn": 3,
+    "status": "done",
+    "endpoint_ms": 420.1,
+    "spans": [
+     [
+      "asr",
+      349.5,
+      3841.6
+     ],
+     [
+      "tts",
+      3841.8,
+      6884.7
+     ],
+     [
+      "llm",
+      3841.8,
+      4361.4
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 0
+   },
+   {
+    "turn": 1,
+    "status": "done",
+    "endpoint_ms": 415.9,
+    "spans": [
+     [
+      "asr",
+      224.9,
+      1745.1
+     ],
+     [
+      "tts",
+      1745.2,
+      3274.6
+     ],
+     [
+      "llm",
+      1745.3,
+      1890.4
+     ]
+    ],
+    "over_budget": [
+     "asr",
+     "llm_first_token",
+     "tts_first_audio"
+    ],
+    "reply": 1
+   }
+  ]
+ }
+}

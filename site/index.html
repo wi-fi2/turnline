@@ -41,8 +41,8 @@
     <p>[[live_n]] recorded episodes: one Indian-English utterance each, streamed in real time through the full session under three endpointers. Pick one to see where each policy declared the turn over and how long every stage took. Arrow keys step through the episodes. No audio is played or shipped.</p>
   </div>
   <div id="app" class="app" data-src="/turnline/data/replays.json">
-    <noscript><p class="empty">The replayer needs JavaScript. The same records are in <a href="https://github.com/{{repo}}/tree/{{sha}}/traces">traces/</a>.</p></noscript>
-    <p class="loading" aria-hidden="true">Loading the traces…</p>
+    <noscript><p class="empty">The replayer needs JavaScript. The same records are in <a href="https://github.com/{{repo}}/blob/{{sha}}/results/replay_spans.json">results/replay_spans.json</a>.</p></noscript>
+    <p class="loading" aria-hidden="true">Loading the replays…</p>
   </div>
 </section>
 
@@ -73,7 +73,7 @@
   </ol>
   <div class="cols">
     <p><strong>Barge-in.</strong> If the VAD hears speech while the agent is talking, the server cancels the LLM and TTS and tells the browser to flush playback.</p>
-    <p><strong>Budget.</strong> Every stage writes a span to a JSONL trace, checked against a latency budget per turn. The replayer above reads those traces.</p>
+    <p><strong>Budget.</strong> Every stage writes a span to a JSONL trace, checked against a latency budget per turn. The replayer above reads the spans exported from those traces.</p>
   </div>
 </section>
 
@@ -136,7 +136,7 @@
     <dt>The live runs are for earlier settings.</dt>
     <dd>They used the thresholds from before the tie-break fix and a voice whose training data is research-only, answered every turn with one of [[n_recordings]] recorded LLM replies, and ran one after another under different machine load.</dd>
     <dt>No audio here.</dt>
-    <dd>The Smart Turn data is CC BY 4.0 but its cards credit third-party audio without separate terms, EdAcc names two licences without saying which covers what, and the replay voice's data forbids redistribution. So this page ships timings and Whisper's transcripts, not recordings.</dd>
+    <dd>The Smart Turn data is CC BY 4.0 but its cards credit third-party audio without separate terms, EdAcc names two licences without saying which covers what, and the replay voice's data forbids redistribution. So this page ships timings and the assistant's recorded replies, not recordings or transcripts.</dd>
   </dl>
 </section>
 
@@ -146,7 +146,7 @@
     <li><a href="https://github.com/{{repo}}">Source code and README</a></li>
     <li><a href="https://github.com/{{repo}}/blob/{{sha}}/results/RESULTS.md">Full results tables, all {{n_targets}} timers</a></li>
     <li><a href="https://github.com/{{repo}}/blob/{{sha}}/results/data_provenance.json">Data provenance and licences</a></li>
-    <li><a href="https://github.com/{{repo}}/tree/{{sha}}/traces">Replay and barge-in traces</a></li>
+    <li><a href="https://github.com/{{repo}}/blob/{{sha}}/results/replay_spans.json">Replay stage spans</a></li>
     <li><a href="https://github.com/pipecat-ai/smart-turn">Pipecat Smart Turn</a></li>
   </ul>
   <p class="small">Transcripts on this page are faster-whisper output on EdAcc audio (edinburghcstr/edacc; its card names Public Domain and CC BY-SA). Replies are recorded <code>gpt-oss-20b</code> output. Smart Turn v3.2 data CC BY 4.0, pipecat-ai. Code MIT.</p>

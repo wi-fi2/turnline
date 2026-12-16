@@ -1,4 +1,4 @@
-// Reads the repository's committed results and traces and writes trimmed JSON into site/public/data/.
+// Reads the repository's committed results and writes trimmed JSON into site/public/data/.
 // Every number on the page comes from here. A missing source file fails the build.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -16,7 +16,6 @@ function text(rel) {
   return readFileSync(p, "utf8");
 }
 const read = (rel) => JSON.parse(text(rel));
-const jsonl = (rel) => text(rel).split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 
 const sha = process.env.GITHUB_SHA || execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim();
 const blob = (rel, at = sha) => `https://github.com/${REPO}/blob/${at}/${rel}`;
@@ -38,9 +37,7 @@ const S = {
   rf: "results/replay_fixed-700.json",
   rl: "results/replay_learned.json",
   rs: "results/replay_smart-turn.json",
-  tf: "traces/replay-fixed-700.jsonl",
-  tl: "traces/replay-learned.jsonl",
-  ts: "traces/replay-smart-turn.jsonl",
+  sp: "results/replay_spans.json",
   vad: "src/turnline/vad.py",
 };
 const ep = read(S.ep);
@@ -180,7 +177,7 @@ fact("downloads_mb", int(prov.serve_model_downloads_bytes.total / 1e6), S.prov);
 
 // Live replays
 const replays = { fixed: read(S.rf), learned: read(S.rl), "smart-turn": read(S.rs) };
-const traces = { fixed: jsonl(S.tf), learned: jsonl(S.tl), "smart-turn": jsonl(S.ts) };
+const spansDoc = read(S.sp);
 const live = {};
 for (const [k, r] of Object.entries(replays)) {
   const s = r.summary;
@@ -221,34 +218,31 @@ fact("paired_all_d", sgnInt(paired.learned.d), S.rl);
 fact("paired_st_d", sgnInt(paired["smart-turn"].d), S.rs);
 fact("paired_n", int(idx.length), S.rf);
 
-// Replayer episodes: results files give status and marks; traces add spans, transcript and the reply.
+// Replayer episodes: replay results give status and marks; replay_spans.json adds stage spans and the reply.
 const wav = Object.fromEntries(wer.utterances.map((u) => [u.file, u.audio_s]));
-const replies = [];
-const replyIdx = (s) => { if (!s) return null; let i = replies.indexOf(s); if (i < 0) { replies.push(s); i = replies.length - 1; } return i; };
-let budget = null;
+const replies = spansDoc.replies;
+const budget = spansDoc.budget_ms;
 const episodes = files.map((file, i) => ({ file, audio_s: wav[file] ?? null, policies: {} }));
 for (const [k, r] of Object.entries(replays)) {
-  const turnsT = traces[k].filter((t) => t.type === "turn");
+  const turnsT = spansDoc.turns[k];
   let j = 0;
   r.episodes.forEach((e, i) => {
     episodes[i].policies[k] = {
       premature: e.premature,
       turns: e.turns.map((t) => {
         const tr = turnsT[j++];
-        if (!tr || tr.turn !== t.turn || tr.status !== t.status || Math.abs((tr.marks_ms.endpoint ?? 0) - (t.marks_ms.endpoint ?? 0)) > 0.05)
-          throw new Error(`trace and result disagree: ${k} ${e.file} turn ${t.turn}`);
-        budget ??= tr.budget;
+        if (!tr || tr.turn !== t.turn || tr.status !== t.status || Math.abs((tr.endpoint_ms ?? 0) - (t.marks_ms.endpoint ?? 0)) > 0.06)
+          throw new Error(`spans and result disagree: ${k} ${e.file} turn ${t.turn}`);
         const dec = e.decisions.find((d) => d[0] === t.turn);
         return {
           turn: t.turn, status: t.status, marks: t.marks_ms,
-          spans: (tr.spans || []).filter((s) => s.name !== "endpoint").map((s) => [s.name, s.start_ms == null ? null : +s.start_ms.toFixed(1), s.end_ms == null ? null : +s.end_ms.toFixed(1)]),
-          heard: tr.transcript ?? null, reply: replyIdx(tr.spoken), over: tr.over_budget,
+          spans: tr.spans, reply: tr.reply, over: tr.over_budget,
           score: dec && dec[1] != null ? +dec[1].toFixed(3) : null, wait: dec ? dec[2] : null,
         };
       }),
     };
   });
-  if (j !== turnsT.length) throw new Error(`unused trace records for ${k}`);
+  if (j !== turnsT.length) throw new Error(`unused span records for ${k}`);
 }
 
 const chart = {
@@ -267,7 +261,7 @@ mkdirSync(OUT, { recursive: true });
 const meta = { sha, sha7: sha.slice(0, 7), repo: REPO };
 writeFileSync(join(OUT, "facts.json"), JSON.stringify({ meta, facts, chart, live, paired, classification: C, hero: POL.map((p) => ({ short: p.short, name: p.name, dec: T[p.key].decision_p50_ms, ready: T[p.key].p50_ms, fir: T[p.key].fir })) }));
 writeFileSync(join(OUT, "replays.json"), JSON.stringify({
-  src: { results: `https://github.com/${REPO}/tree/${sha}/results`, traces: `https://github.com/${REPO}/tree/${sha}/traces` }, budget, replies, episodes,
+  src: { results: `https://github.com/${REPO}/tree/${sha}/results`, spans: blob(S.sp) }, budget, replies, episodes,
   policies: { fixed: replays.fixed.summary.policy, learned: replays.learned.summary.policy, "smart-turn": replays["smart-turn"].summary.policy },
   tts: replays.fixed.tts, llm: replays.fixed.llm, asr: replays.fixed.asr,
 }));

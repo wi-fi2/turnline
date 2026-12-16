@@ -311,9 +311,11 @@ python scripts/make_tables.py                                       # results/RE
 python scripts/provenance.py                                        # results/data_provenance.json
 ```
 
-The project page in `site/` (Vite, no framework) is built only from committed files: `results/`,
-`traces/` and the pre-fix `results/endpointing.json` at `c300cbc`, so it needs the full git history.
-`cd site && npm ci && npm run build`. It ships timings and transcripts, no audio.
+The project page in `site/` (Vite, no framework) is built only from committed files: `results/` and
+the pre-fix `results/endpointing.json` at `c300cbc`, so it needs the full git history. The replayer's
+stage spans come from `results/replay_spans.json`, which `scripts/export_site.py` writes from the local
+`traces/` without the Whisper transcripts. `cd site && npm ci && npm run build`. It ships timings and
+the recorded replies, no audio or EdAcc text.
 
 Deploying to a Hugging Face Space (Docker SDK, CPU basic): the `Dockerfile` builds the web client,
 installs the server and bakes the models into the image, with the LJ Speech Piper voice (public

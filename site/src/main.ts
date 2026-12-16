@@ -12,7 +12,7 @@ if (app) {
     if (started) return;
     started = true;
     import("./replayer").then((m) => m.mount(app)).catch(() => {
-      app.innerHTML = '<p class="empty">The traces did not load. Reload the page to try again.</p>';
+      app.innerHTML = '<p class="empty">The replays did not load. Reload the page to try again.</p>';
     });
   };
   if ("IntersectionObserver" in window) {

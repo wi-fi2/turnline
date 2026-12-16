@@ -1,12 +1,12 @@
-// Turn replayer: recorded episodes from results/replay_*.json and traces/replay-*.jsonl.
+// Turn replayer: recorded episodes from results/replay_*.json and results/replay_spans.json.
 type Span = [string, number | null, number | null];
 interface Turn {
   turn: number; status: string; marks: Record<string, number>; spans: Span[];
-  heard: string | null; reply: number | null; over: string[]; score: number | null; wait: number | null;
+  reply: number | null; over: string[]; score: number | null; wait: number | null;
 }
 interface Episode { file: string; audio_s: number | null; policies: Record<string, { premature: number; turns: Turn[] }> }
 interface Data {
-  src: { results: string; traces: string }; budget: Record<string, number>; replies: string[]; episodes: Episode[];
+  src: { results: string; spans: string }; budget: Record<string, number>; replies: string[]; episodes: Episode[];
   policies: Record<string, string>; tts: string; llm: string; asr: string;
 }
 
@@ -50,7 +50,7 @@ export async function mount(root: HTMLElement) {
 <p class="readout" id="readout" aria-live="polite"></p>
 <div id="lanes"></div>
 <div class="tablewrap"><button class="linkbtn" id="tbl" aria-pressed="false" aria-controls="tblbox">Show the timings as a table</button><div id="tblbox" class="table-scroll" hidden></div></div>
-<p class="epinfo">${esc(data.asr)} ASR, ${esc(data.tts)} TTS, ${esc(data.llm)}. Times are ms after the last speech frame of each turn, measured server-side. <a href="${esc(data.src.results)}">results/</a>, <a href="${esc(data.src.traces)}">traces/</a>.</p>
+<p class="epinfo">${esc(data.asr)} ASR, ${esc(data.tts)} TTS, ${esc(data.llm)}. Times are ms after the last speech frame of each turn, measured server-side. <a href="${esc(data.src.results)}">results/</a>, <a href="${esc(data.src.spans)}">replay_spans.json</a>.</p>
 </div>`;
   const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
   const sel = $<HTMLSelectElement>("ep");
@@ -207,8 +207,6 @@ function lane(k: string, e: Episode, data: Data, D: number, W: number): string {
 <div class="side">
   <h4>Stage budget, final turn</h4>
   <div class="meters">${meters}</div>
-  <h4>Heard (Whisper base)</h4>
-  <p class="heard">${t.heard ? `“${esc(t.heard)}”` : "No transcript recorded."}</p>
   ${reply ? `<details class="reply"><summary>Reply (recorded, closest prompt)</summary><p>${esc(reply)}</p></details>` : ""}
 </div>
 </div>`;

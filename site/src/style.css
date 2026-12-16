@@ -157,7 +157,6 @@ select { max-width: 100%; }
 .tl .playhead { stroke: var(--text); stroke-width: 1.5; transition: transform linear; }
 .side { font-size: 0.875rem; min-width: 0; }
 .side h4 { font: 400 0.75rem var(--mono); color: var(--muted); margin: 0 0 0.3rem; font-weight: 400; }
-.heard { font: 400 0.9375rem/1.45 var(--sans); margin: 0 0 0.9rem; }
 .reply { color: var(--muted); margin: 0 0 0.9rem; }
 .meters { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
 .mt { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.5rem; align-items: baseline; font: 400 0.75rem var(--mono); }
