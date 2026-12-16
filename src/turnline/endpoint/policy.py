@@ -123,10 +123,14 @@ def summarise(latency: np.ndarray, fir_per_clip: np.ndarray, decision: np.ndarra
         "decision_p50_ms": float(np.percentile(decision, 50)),
         "decision_p95_ms": float(np.percentile(decision, 95)),
     }
+    out["decision_mean_ms"] = float(np.mean(decision))
     if nominal is not None:
         out |= {
             "nominal_p50_ms": float(np.percentile(nominal, 50)),
             "nominal_p95_ms": float(np.percentile(nominal, 95)),
             "nominal_mean_ms": float(np.mean(nominal)),
+            # finished turns the policy ends at the first check (score >= hi): a bimodal policy's
+            # median can flip between the two modes, so this and the mean describe it better
+            "first_check_share": float(np.mean(nominal <= CHECK_MS)),
         }
     return out

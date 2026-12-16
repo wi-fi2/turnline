@@ -34,6 +34,8 @@ def test_scored_tiers_and_who_waits_for_asr():
     assert t.nominal.tolist() == [224, 608, 1216]
     assert t.decided.tolist() == [224 + 300, 608, 1216]  # the text model waits for its transcript
     assert t.ready.tolist() == [524, 608, 1216]
+    r = summarise(**evaluate(pol, arrays(3, [0.9, 0.6, 0.1], asr=300, model=5), arrays(1, [0.0]), PausePool([500])))
+    assert r["first_check_share"] == pytest.approx(1 / 3) and r["decision_mean_ms"] == pytest.approx((524 + 608 + 1216) / 3)
     audio_only = Scored("st", 0.8, 0.5, 600, 1200, needs_asr=False)
     t = audio_only.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
     assert t.decided.tolist() == [229, 608, 1216]  # decides on audio alone ...
