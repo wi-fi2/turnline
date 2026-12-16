@@ -25,9 +25,12 @@ TRACES = Path("traces")
 LLM_CACHE = Path("recordings/llm")
 
 
+IGNORE = "IGNORE_TIME_SEGMENT_IN_SCORING"  # EdAcc's marker for segments excluded from scoring
+
+
 def edacc(root: Path) -> list[dict]:
     rows = [json.loads(line) for line in (root / "edacc" / "manifest.jsonl").open()]
-    return [{**r, "path": root / "edacc" / r["file"]} for r in rows]
+    return [{**r, "path": root / "edacc" / r["file"]} for r in rows if r["text"].strip() != IGNORE]
 
 
 def components(policy: str, llm_mode: str):
@@ -222,6 +225,26 @@ def normalise(text: str) -> list[str]:
     return [w.strip("'") for w in t.split() if w.strip("'") and w.strip("'") not in _FILLERS]
 
 
+def summarise_wer(rows: list[dict], seed: int = 0, b: int = 1000) -> dict:
+    edits, words = np.array([r["edits"] for r in rows]), np.array([r["words"] for r in rows])
+    rng = np.random.default_rng(seed)
+    boots = []
+    for _ in range(b):
+        i = rng.integers(0, len(rows), len(rows))
+        boots.append(edits[i].sum() / max(1, words[i].sum()))
+    rtf = np.array([r["asr_s"] / r["audio_s"] for r in rows if r["audio_s"] > 0])
+    return {
+        "utterances": len(rows),
+        "words": int(words.sum()),
+        "wer": float(edits.sum() / words.sum()),
+        "wer_ci": ci(np.array(boots)),
+        "asr_s_p50": float(np.median([r["asr_s"] for r in rows])),
+        "asr_s_p95": float(np.percentile([r["asr_s"] for r in rows], 95)),
+        "rtf_p50": float(np.median(rtf)),
+        "load_avg_1m": _load_stats([r["load"] for r in rows]),
+    }
+
+
 def wer_bench(root: Path, model: str = "base", seed: int = 0, b: int = 1000, threads: int = 2) -> dict:
     from .asr import LocalWhisper
 
@@ -243,25 +266,7 @@ def wer_bench(root: Path, model: str = "base", seed: int = 0, b: int = 1000, thr
                 "load": round(os.getloadavg()[0], 1),
             }
         )
-    edits, words = np.array([r["edits"] for r in rows]), np.array([r["words"] for r in rows])
-    rng = np.random.default_rng(seed)
-    boots = []
-    for _ in range(b):
-        i = rng.integers(0, len(rows), len(rows))
-        boots.append(edits[i].sum() / max(1, words[i].sum()))
-    rtf = np.array([r["asr_s"] / r["audio_s"] for r in rows if r["audio_s"] > 0])
-    summary = {
-        "asr": asr.name,
-        "threads": threads,
-        "utterances": len(rows),
-        "words": int(words.sum()),
-        "wer": float(edits.sum() / words.sum()),
-        "wer_ci": ci(np.array(boots)),
-        "asr_s_p50": float(np.median([r["asr_s"] for r in rows])),
-        "asr_s_p95": float(np.percentile([r["asr_s"] for r in rows], 95)),
-        "rtf_p50": float(np.median(rtf)),
-        "load_avg_1m": _load_stats([r["load"] for r in rows]),
-    }
+    summary = {"asr": asr.name, "threads": threads, **summarise_wer(rows, seed, b)}
     out = {"summary": summary, "utterances": rows, "dataset": "edinburghcstr/edacc test, accent == Indian English, seeded sample"}
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"wer_edacc_{model}.json").write_text(json.dumps(out, indent=1, default=float))

@@ -1,0 +1,1617 @@
+{
+ "summary": {
+  "asr": "faster-whisper/base/int8",
+  "threads": 1,
+  "utterances": 199,
+  "words": 3320,
+  "wer": 0.20903614457831327,
+  "wer_ci": [
+   0.1672772298714551,
+   0.2590925392467713
+  ],
+  "asr_s_p50": 3.067,
+  "asr_s_p95": 4.6960999999999995,
+  "rtf_p50": 0.7981873111782477,
+  "load_avg_1m": {
+   "min": 8.9,
+   "median": 17.7,
+   "max": 31.0
+  }
+ },
+ "utterances": [
+  {
+   "file": "edacc-0000.wav",
+   "edits": 0,
+   "words": 24,
+   "asr_s": 3.297,
+   "audio_s": 7.57,
+   "load": 8.9
+  },
+  {
+   "file": "edacc-0001.wav",
+   "edits": 5,
+   "words": 43,
+   "asr_s": 4.805,
+   "audio_s": 17.47,
+   "load": 8.9
+  },
+  {
+   "file": "edacc-0002.wav",
+   "edits": 6,
+   "words": 11,
+   "asr_s": 3.023,
+   "audio_s": 2.92,
+   "load": 9.5
+  },
+  {
+   "file": "edacc-0003.wav",
+   "edits": 3,
+   "words": 7,
+   "asr_s": 3.787,
+   "audio_s": 2.35,
+   "load": 9.4
+  },
+  {
+   "file": "edacc-0004.wav",
+   "edits": 0,
+   "words": 5,
+   "asr_s": 2.662,
+   "audio_s": 1.81,
+   "load": 9.4
+  },
+  {
+   "file": "edacc-0005.wav",
+   "edits": 5,
+   "words": 21,
+   "asr_s": 2.885,
+   "audio_s": 5.17,
+   "load": 9.3
+  },
+  {
+   "file": "edacc-0006.wav",
+   "edits": 6,
+   "words": 26,
+   "asr_s": 2.967,
+   "audio_s": 10.18,
+   "load": 9.3
+  },
+  {
+   "file": "edacc-0007.wav",
+   "edits": 8,
+   "words": 149,
+   "asr_s": 9.621,
+   "audio_s": 45.91,
+   "load": 9.5
+  },
+  {
+   "file": "edacc-0008.wav",
+   "edits": 5,
+   "words": 32,
+   "asr_s": 3.663,
+   "audio_s": 6.88,
+   "load": 9.3
+  },
+  {
+   "file": "edacc-0009.wav",
+   "edits": 1,
+   "words": 17,
+   "asr_s": 3.397,
+   "audio_s": 7.57,
+   "load": 10.4
+  },
+  {
+   "file": "edacc-0010.wav",
+   "edits": 1,
+   "words": 1,
+   "asr_s": 2.771,
+   "audio_s": 0.16,
+   "load": 10.4
+  },
+  {
+   "file": "edacc-0011.wav",
+   "edits": 1,
+   "words": 22,
+   "asr_s": 3.635,
+   "audio_s": 5.53,
+   "load": 10.7
+  },
+  {
+   "file": "edacc-0012.wav",
+   "edits": 2,
+   "words": 7,
+   "asr_s": 2.449,
+   "audio_s": 1.75,
+   "load": 11.2
+  },
+  {
+   "file": "edacc-0013.wav",
+   "edits": 2,
+   "words": 19,
+   "asr_s": 3.301,
+   "audio_s": 6.01,
+   "load": 11.2
+  },
+  {
+   "file": "edacc-0014.wav",
+   "edits": 11,
+   "words": 31,
+   "asr_s": 3.283,
+   "audio_s": 7.87,
+   "load": 11.6
+  },
+  {
+   "file": "edacc-0015.wav",
+   "edits": 6,
+   "words": 25,
+   "asr_s": 3.188,
+   "audio_s": 7.33,
+   "load": 16.0
+  },
+  {
+   "file": "edacc-0016.wav",
+   "edits": 0,
+   "words": 12,
+   "asr_s": 3.252,
+   "audio_s": 5.17,
+   "load": 16.0
+  },
+  {
+   "file": "edacc-0017.wav",
+   "edits": 2,
+   "words": 9,
+   "asr_s": 2.961,
+   "audio_s": 2.26,
+   "load": 19.7
+  },
+  {
+   "file": "edacc-0018.wav",
+   "edits": 5,
+   "words": 15,
+   "asr_s": 3.396,
+   "audio_s": 3.97,
+   "load": 21.1
+  },
+  {
+   "file": "edacc-0019.wav",
+   "edits": 2,
+   "words": 16,
+   "asr_s": 3.148,
+   "audio_s": 5.29,
+   "load": 21.1
+  },
+  {
+   "file": "edacc-0020.wav",
+   "edits": 1,
+   "words": 1,
+   "asr_s": 2.679,
+   "audio_s": 0.37,
+   "load": 23.0
+  },
+  {
+   "file": "edacc-0021.wav",
+   "edits": 1,
+   "words": 2,
+   "asr_s": 2.429,
+   "audio_s": 0.52,
+   "load": 23.0
+  },
+  {
+   "file": "edacc-0022.wav",
+   "edits": 9,
+   "words": 18,
+   "asr_s": 3.067,
+   "audio_s": 3.76,
+   "load": 23.4
+  },
+  {
+   "file": "edacc-0023.wav",
+   "edits": 2,
+   "words": 2,
+   "asr_s": 5.904,
+   "audio_s": 0.49,
+   "load": 23.9
+  },
+  {
+   "file": "edacc-0024.wav",
+   "edits": 0,
+   "words": 0,
+   "asr_s": 2.392,
+   "audio_s": 0.19,
+   "load": 23.9
+  },
+  {
+   "file": "edacc-0025.wav",
+   "edits": 0,
+   "words": 13,
+   "asr_s": 2.642,
+   "audio_s": 3.31,
+   "load": 23.4
+  },
+  {
+   "file": "edacc-0026.wav",
+   "edits": 17,
+   "words": 36,
+   "asr_s": 3.5,
+   "audio_s": 7.27,
+   "load": 23.8
+  },
+  {
+   "file": "edacc-0027.wav",
+   "edits": 0,
+   "words": 17,
+   "asr_s": 2.836,
+   "audio_s": 3.88,
+   "load": 23.8
+  },
+  {
+   "file": "edacc-0028.wav",
+   "edits": 6,
+   "words": 7,
+   "asr_s": 3.139,
+   "audio_s": 1.3,
+   "load": 24.9
+  },
+  {
+   "file": "edacc-0029.wav",
+   "edits": 2,
+   "words": 19,
+   "asr_s": 2.93,
+   "audio_s": 6.61,
+   "load": 24.9
+  },
+  {
+   "file": "edacc-0030.wav",
+   "edits": 2,
+   "words": 20,
+   "asr_s": 3.438,
+   "audio_s": 6.25,
+   "load": 26.2
+  },
+  {
+   "file": "edacc-0031.wav",
+   "edits": 3,
+   "words": 3,
+   "asr_s": 2.56,
+   "audio_s": 0.73,
+   "load": 27.2
+  },
+  {
+   "file": "edacc-0032.wav",
+   "edits": 9,
+   "words": 33,
+   "asr_s": 3.513,
+   "audio_s": 7.69,
+   "load": 27.2
+  },
+  {
+   "file": "edacc-0033.wav",
+   "edits": 2,
+   "words": 20,
+   "asr_s": 3.714,
+   "audio_s": 7.93,
+   "load": 27.3
+  },
+  {
+   "file": "edacc-0034.wav",
+   "edits": 0,
+   "words": 13,
+   "asr_s": 3.04,
+   "audio_s": 5.32,
+   "load": 27.6
+  },
+  {
+   "file": "edacc-0035.wav",
+   "edits": 11,
+   "words": 15,
+   "asr_s": 3.893,
+   "audio_s": 7.63,
+   "load": 28.0
+  },
+  {
+   "file": "edacc-0036.wav",
+   "edits": 7,
+   "words": 23,
+   "asr_s": 4.204,
+   "audio_s": 7.66,
+   "load": 28.0
+  },
+  {
+   "file": "edacc-0037.wav",
+   "edits": 1,
+   "words": 6,
+   "asr_s": 2.857,
+   "audio_s": 2.89,
+   "load": 29.2
+  },
+  {
+   "file": "edacc-0038.wav",
+   "edits": 4,
+   "words": 12,
+   "asr_s": 2.759,
+   "audio_s": 3.61,
+   "load": 29.2
+  },
+  {
+   "file": "edacc-0039.wav",
+   "edits": 4,
+   "words": 5,
+   "asr_s": 3.826,
+   "audio_s": 1.96,
+   "load": 29.7
+  },
+  {
+   "file": "edacc-0040.wav",
+   "edits": 0,
+   "words": 1,
+   "asr_s": 2.782,
+   "audio_s": 0.58,
+   "load": 31.0
+  },
+  {
+   "file": "edacc-0041.wav",
+   "edits": 4,
+   "words": 6,
+   "asr_s": 2.64,
+   "audio_s": 0.94,
+   "load": 31.0
+  },
+  {
+   "file": "edacc-0042.wav",
+   "edits": 0,
+   "words": 5,
+   "asr_s": 2.945,
+   "audio_s": 1.36,
+   "load": 29.6
+  },
+  {
+   "file": "edacc-0043.wav",
+   "edits": 0,
+   "words": 17,
+   "asr_s": 3.221,
+   "audio_s": 8.95,
+   "load": 28.0
+  },
+  {
+   "file": "edacc-0044.wav",
+   "edits": 5,
+   "words": 15,
+   "asr_s": 2.998,
+   "audio_s": 3.25,
+   "load": 28.0
+  },
+  {
+   "file": "edacc-0045.wav",
+   "edits": 0,
+   "words": 20,
+   "asr_s": 3.584,
+   "audio_s": 5.95,
+   "load": 26.5
+  },
+  {
+   "file": "edacc-0046.wav",
+   "edits": 4,
+   "words": 16,
+   "asr_s": 3.197,
+   "audio_s": 5.77,
+   "load": 26.5
+  },
+  {
+   "file": "edacc-0047.wav",
+   "edits": 1,
+   "words": 8,
+   "asr_s": 2.75,
+   "audio_s": 1.63,
+   "load": 26.5
+  },
+  {
+   "file": "edacc-0048.wav",
+   "edits": 0,
+   "words": 1,
+   "asr_s": 6.715,
+   "audio_s": 0.52,
+   "load": 25.3
+  },
+  {
+   "file": "edacc-0049.wav",
+   "edits": 2,
+   "words": 16,
+   "asr_s": 3.056,
+   "audio_s": 4.87,
+   "load": 24.5
+  },
+  {
+   "file": "edacc-0050.wav",
+   "edits": 9,
+   "words": 10,
+   "asr_s": 2.823,
+   "audio_s": 6.85,
+   "load": 23.7
+  },
+  {
+   "file": "edacc-0051.wav",
+   "edits": 2,
+   "words": 34,
+   "asr_s": 3.787,
+   "audio_s": 16.87,
+   "load": 23.7
+  },
+  {
+   "file": "edacc-0052.wav",
+   "edits": 1,
+   "words": 17,
+   "asr_s": 3.768,
+   "audio_s": 5.05,
+   "load": 22.7
+  },
+  {
+   "file": "edacc-0053.wav",
+   "edits": 4,
+   "words": 7,
+   "asr_s": 3.084,
+   "audio_s": 3.4,
+   "load": 22.5
+  },
+  {
+   "file": "edacc-0054.wav",
+   "edits": 5,
+   "words": 12,
+   "asr_s": 3.358,
+   "audio_s": 4.66,
+   "load": 22.5
+  },
+  {
+   "file": "edacc-0055.wav",
+   "edits": 5,
+   "words": 17,
+   "asr_s": 3.215,
+   "audio_s": 4.3,
+   "load": 22.7
+  },
+  {
+   "file": "edacc-0056.wav",
+   "edits": 3,
+   "words": 9,
+   "asr_s": 3.078,
+   "audio_s": 2.08,
+   "load": 22.0
+  },
+  {
+   "file": "edacc-0057.wav",
+   "edits": 0,
+   "words": 1,
+   "asr_s": 3.137,
+   "audio_s": 0.43,
+   "load": 22.0
+  },
+  {
+   "file": "edacc-0058.wav",
+   "edits": 1,
+   "words": 5,
+   "asr_s": 3.083,
+   "audio_s": 1.96,
+   "load": 22.0
+  },
+  {
+   "file": "edacc-0059.wav",
+   "edits": 1,
+   "words": 6,
+   "asr_s": 3.792,
+   "audio_s": 4.42,
+   "load": 21.6
+  },
+  {
+   "file": "edacc-0060.wav",
+   "edits": 6,
+   "words": 9,
+   "asr_s": 2.514,
+   "audio_s": 2.56,
+   "load": 21.6
+  },
+  {
+   "file": "edacc-0061.wav",
+   "edits": 0,
+   "words": 0,
+   "asr_s": 2.391,
+   "audio_s": 0.13,
+   "load": 20.5
+  },
+  {
+   "file": "edacc-0062.wav",
+   "edits": 5,
+   "words": 8,
+   "asr_s": 2.739,
+   "audio_s": 2.98,
+   "load": 20.5
+  },
+  {
+   "file": "edacc-0063.wav",
+   "edits": 3,
+   "words": 26,
+   "asr_s": 3.277,
+   "audio_s": 7.48,
+   "load": 19.5
+  },
+  {
+   "file": "edacc-0064.wav",
+   "edits": 31,
+   "words": 42,
+   "asr_s": 4.645,
+   "audio_s": 18.94,
+   "load": 18.7
+  },
+  {
+   "file": "edacc-0065.wav",
+   "edits": 2,
+   "words": 6,
+   "asr_s": 2.532,
+   "audio_s": 2.83,
+   "load": 18.7
+  },
+  {
+   "file": "edacc-0066.wav",
+   "edits": 12,
+   "words": 42,
+   "asr_s": 3.402,
+   "audio_s": 10.99,
+   "load": 17.9
+  },
+  {
+   "file": "edacc-0067.wav",
+   "edits": 8,
+   "words": 8,
+   "asr_s": 2.593,
+   "audio_s": 1.57,
+   "load": 17.9
+  },
+  {
+   "file": "edacc-0068.wav",
+   "edits": 1,
+   "words": 15,
+   "asr_s": 2.903,
+   "audio_s": 4.33,
+   "load": 17.5
+  },
+  {
+   "file": "edacc-0069.wav",
+   "edits": 3,
+   "words": 4,
+   "asr_s": 6.604,
+   "audio_s": 0.64,
+   "load": 17.6
+  },
+  {
+   "file": "edacc-0070.wav",
+   "edits": 0,
+   "words": 4,
+   "asr_s": 2.588,
+   "audio_s": 0.88,
+   "load": 17.2
+  },
+  {
+   "file": "edacc-0071.wav",
+   "edits": 2,
+   "words": 10,
+   "asr_s": 3.138,
+   "audio_s": 2.92,
+   "load": 17.2
+  },
+  {
+   "file": "edacc-0072.wav",
+   "edits": 1,
+   "words": 9,
+   "asr_s": 2.726,
+   "audio_s": 4.21,
+   "load": 17.2
+  },
+  {
+   "file": "edacc-0073.wav",
+   "edits": 8,
+   "words": 33,
+   "asr_s": 3.86,
+   "audio_s": 11.38,
+   "load": 17.0
+  },
+  {
+   "file": "edacc-0074.wav",
+   "edits": 8,
+   "words": 20,
+   "asr_s": 3.078,
+   "audio_s": 6.67,
+   "load": 17.0
+  },
+  {
+   "file": "edacc-0075.wav",
+   "edits": 5,
+   "words": 9,
+   "asr_s": 2.707,
+   "audio_s": 1.99,
+   "load": 16.5
+  },
+  {
+   "file": "edacc-0076.wav",
+   "edits": 1,
+   "words": 6,
+   "asr_s": 2.657,
+   "audio_s": 1.36,
+   "load": 16.3
+  },
+  {
+   "file": "edacc-0077.wav",
+   "edits": 0,
+   "words": 4,
+   "asr_s": 2.632,
+   "audio_s": 1.69,
+   "load": 16.3
+  },
+  {
+   "file": "edacc-0078.wav",
+   "edits": 1,
+   "words": 11,
+   "asr_s": 2.986,
+   "audio_s": 2.86,
+   "load": 16.5
+  },
+  {
+   "file": "edacc-0079.wav",
+   "edits": 10,
+   "words": 12,
+   "asr_s": 3.416,
+   "audio_s": 2.89,
+   "load": 16.5
+  },
+  {
+   "file": "edacc-0080.wav",
+   "edits": 1,
+   "words": 1,
+   "asr_s": 2.895,
+   "audio_s": 0.22,
+   "load": 15.9
+  },
+  {
+   "file": "edacc-0081.wav",
+   "edits": 9,
+   "words": 28,
+   "asr_s": 3.429,
+   "audio_s": 8.65,
+   "load": 16.3
+  },
+  {
+   "file": "edacc-0082.wav",
+   "edits": 4,
+   "words": 24,
+   "asr_s": 3.475,
+   "audio_s": 9.28,
+   "load": 16.3
+  },
+  {
+   "file": "edacc-0083.wav",
+   "edits": 1,
+   "words": 2,
+   "asr_s": 2.808,
+   "audio_s": 1.36,
+   "load": 15.9
+  },
+  {
+   "file": "edacc-0084.wav",
+   "edits": 12,
+   "words": 53,
+   "asr_s": 4.684,
+   "audio_s": 16.12,
+   "load": 15.4
+  },
+  {
+   "file": "edacc-0085.wav",
+   "edits": 4,
+   "words": 23,
+   "asr_s": 4.167,
+   "audio_s": 6.22,
+   "load": 16.2
+  },
+  {
+   "file": "edacc-0086.wav",
+   "edits": 3,
+   "words": 24,
+   "asr_s": 3.694,
+   "audio_s": 5.95,
+   "load": 16.2
+  },
+  {
+   "file": "edacc-0087.wav",
+   "edits": 3,
+   "words": 14,
+   "asr_s": 3.679,
+   "audio_s": 4.75,
+   "load": 16.7
+  },
+  {
+   "file": "edacc-0088.wav",
+   "edits": 1,
+   "words": 7,
+   "asr_s": 3.084,
+   "audio_s": 1.93,
+   "load": 17.7
+  },
+  {
+   "file": "edacc-0089.wav",
+   "edits": 1,
+   "words": 14,
+   "asr_s": 3.229,
+   "audio_s": 4.78,
+   "load": 17.7
+  },
+  {
+   "file": "edacc-0090.wav",
+   "edits": 3,
+   "words": 4,
+   "asr_s": 3.202,
+   "audio_s": 1.51,
+   "load": 18.8
+  },
+  {
+   "file": "edacc-0091.wav",
+   "edits": 3,
+   "words": 17,
+   "asr_s": 2.973,
+   "audio_s": 4.33,
+   "load": 20.1
+  },
+  {
+   "file": "edacc-0092.wav",
+   "edits": 2,
+   "words": 12,
+   "asr_s": 3.301,
+   "audio_s": 2.83,
+   "load": 20.1
+  },
+  {
+   "file": "edacc-0093.wav",
+   "edits": 1,
+   "words": 4,
+   "asr_s": 2.665,
+   "audio_s": 1.33,
+   "load": 19.8
+  },
+  {
+   "file": "edacc-0094.wav",
+   "edits": 15,
+   "words": 18,
+   "asr_s": 3.496,
+   "audio_s": 3.46,
+   "load": 20.1
+  },
+  {
+   "file": "edacc-0095.wav",
+   "edits": 0,
+   "words": 28,
+   "asr_s": 3.963,
+   "audio_s": 8.59,
+   "load": 20.1
+  },
+  {
+   "file": "edacc-0096.wav",
+   "edits": 4,
+   "words": 24,
+   "asr_s": 3.316,
+   "audio_s": 9.22,
+   "load": 20.5
+  },
+  {
+   "file": "edacc-0097.wav",
+   "edits": 5,
+   "words": 17,
+   "asr_s": 3.244,
+   "audio_s": 5.92,
+   "load": 19.4
+  },
+  {
+   "file": "edacc-0098.wav",
+   "edits": 1,
+   "words": 3,
+   "asr_s": 2.558,
+   "audio_s": 0.85,
+   "load": 19.4
+  },
+  {
+   "file": "edacc-0099.wav",
+   "edits": 3,
+   "words": 16,
+   "asr_s": 3.313,
+   "audio_s": 6.07,
+   "load": 19.3
+  },
+  {
+   "file": "edacc-0100.wav",
+   "edits": 0,
+   "words": 10,
+   "asr_s": 2.721,
+   "audio_s": 3.34,
+   "load": 19.3
+  },
+  {
+   "file": "edacc-0101.wav",
+   "edits": 2,
+   "words": 2,
+   "asr_s": 3.173,
+   "audio_s": 0.7,
+   "load": 18.6
+  },
+  {
+   "file": "edacc-0102.wav",
+   "edits": 3,
+   "words": 3,
+   "asr_s": 2.723,
+   "audio_s": 1.09,
+   "load": 18.9
+  },
+  {
+   "file": "edacc-0103.wav",
+   "edits": 2,
+   "words": 0,
+   "asr_s": 7.02,
+   "audio_s": 0.13,
+   "load": 19.3
+  },
+  {
+   "file": "edacc-0104.wav",
+   "edits": 4,
+   "words": 9,
+   "asr_s": 2.869,
+   "audio_s": 2.35,
+   "load": 19.3
+  },
+  {
+   "file": "edacc-0105.wav",
+   "edits": 4,
+   "words": 6,
+   "asr_s": 2.786,
+   "audio_s": 3.4,
+   "load": 18.5
+  },
+  {
+   "file": "edacc-0106.wav",
+   "edits": 54,
+   "words": 562,
+   "asr_s": 38.913,
+   "audio_s": 199.48,
+   "load": 18.4
+  },
+  {
+   "file": "edacc-0107.wav",
+   "edits": 5,
+   "words": 17,
+   "asr_s": 3.043,
+   "audio_s": 6.1,
+   "load": 17.7
+  },
+  {
+   "file": "edacc-0108.wav",
+   "edits": 7,
+   "words": 16,
+   "asr_s": 3.338,
+   "audio_s": 5.23,
+   "load": 17.7
+  },
+  {
+   "file": "edacc-0109.wav",
+   "edits": 0,
+   "words": 4,
+   "asr_s": 2.47,
+   "audio_s": 1.54,
+   "load": 17.7
+  },
+  {
+   "file": "edacc-0110.wav",
+   "edits": 0,
+   "words": 9,
+   "asr_s": 3.17,
+   "audio_s": 2.41,
+   "load": 17.7
+  },
+  {
+   "file": "edacc-0111.wav",
+   "edits": 8,
+   "words": 16,
+   "asr_s": 3.436,
+   "audio_s": 5.44,
+   "load": 18.2
+  },
+  {
+   "file": "edacc-0112.wav",
+   "edits": 6,
+   "words": 6,
+   "asr_s": 2.88,
+   "audio_s": 1.54,
+   "load": 18.8
+  },
+  {
+   "file": "edacc-0113.wav",
+   "edits": 2,
+   "words": 3,
+   "asr_s": 2.833,
+   "audio_s": 2.26,
+   "load": 18.8
+  },
+  {
+   "file": "edacc-0114.wav",
+   "edits": 0,
+   "words": 11,
+   "asr_s": 3.387,
+   "audio_s": 6.61,
+   "load": 19.1
+  },
+  {
+   "file": "edacc-0116.wav",
+   "edits": 1,
+   "words": 14,
+   "asr_s": 3.301,
+   "audio_s": 4.81,
+   "load": 19.3
+  },
+  {
+   "file": "edacc-0117.wav",
+   "edits": 2,
+   "words": 18,
+   "asr_s": 3.258,
+   "audio_s": 6.52,
+   "load": 19.2
+  },
+  {
+   "file": "edacc-0118.wav",
+   "edits": 2,
+   "words": 8,
+   "asr_s": 2.759,
+   "audio_s": 2.29,
+   "load": 19.8
+  },
+  {
+   "file": "edacc-0119.wav",
+   "edits": 0,
+   "words": 12,
+   "asr_s": 2.726,
+   "audio_s": 4.93,
+   "load": 19.8
+  },
+  {
+   "file": "edacc-0120.wav",
+   "edits": 8,
+   "words": 28,
+   "asr_s": 2.911,
+   "audio_s": 8.17,
+   "load": 19.7
+  },
+  {
+   "file": "edacc-0121.wav",
+   "edits": 0,
+   "words": 5,
+   "asr_s": 2.902,
+   "audio_s": 1.6,
+   "load": 19.7
+  },
+  {
+   "file": "edacc-0122.wav",
+   "edits": 6,
+   "words": 10,
+   "asr_s": 2.824,
+   "audio_s": 3.31,
+   "load": 20.0
+  },
+  {
+   "file": "edacc-0123.wav",
+   "edits": 2,
+   "words": 22,
+   "asr_s": 3.289,
+   "audio_s": 9.49,
+   "load": 20.9
+  },
+  {
+   "file": "edacc-0124.wav",
+   "edits": 7,
+   "words": 15,
+   "asr_s": 2.539,
+   "audio_s": 4.24,
+   "load": 20.9
+  },
+  {
+   "file": "edacc-0125.wav",
+   "edits": 3,
+   "words": 12,
+   "asr_s": 2.675,
+   "audio_s": 4.03,
+   "load": 24.0
+  },
+  {
+   "file": "edacc-0126.wav",
+   "edits": 8,
+   "words": 34,
+   "asr_s": 4.128,
+   "audio_s": 14.17,
+   "load": 23.1
+  },
+  {
+   "file": "edacc-0127.wav",
+   "edits": 0,
+   "words": 7,
+   "asr_s": 2.823,
+   "audio_s": 4.03,
+   "load": 23.1
+  },
+  {
+   "file": "edacc-0128.wav",
+   "edits": 0,
+   "words": 7,
+   "asr_s": 2.993,
+   "audio_s": 3.25,
+   "load": 23.0
+  },
+  {
+   "file": "edacc-0129.wav",
+   "edits": 4,
+   "words": 33,
+   "asr_s": 3.546,
+   "audio_s": 12.49,
+   "load": 23.0
+  },
+  {
+   "file": "edacc-0130.wav",
+   "edits": 0,
+   "words": 2,
+   "asr_s": 2.697,
+   "audio_s": 2.68,
+   "load": 22.0
+  },
+  {
+   "file": "edacc-0131.wav",
+   "edits": 4,
+   "words": 22,
+   "asr_s": 3.482,
+   "audio_s": 7.27,
+   "load": 21.5
+  },
+  {
+   "file": "edacc-0132.wav",
+   "edits": 5,
+   "words": 7,
+   "asr_s": 2.731,
+   "audio_s": 1.78,
+   "load": 21.5
+  },
+  {
+   "file": "edacc-0133.wav",
+   "edits": 2,
+   "words": 12,
+   "asr_s": 2.969,
+   "audio_s": 5.29,
+   "load": 20.6
+  },
+  {
+   "file": "edacc-0134.wav",
+   "edits": 1,
+   "words": 30,
+   "asr_s": 3.785,
+   "audio_s": 12.01,
+   "load": 19.7
+  },
+  {
+   "file": "edacc-0135.wav",
+   "edits": 5,
+   "words": 8,
+   "asr_s": 2.835,
+   "audio_s": 2.23,
+   "load": 19.7
+  },
+  {
+   "file": "edacc-0136.wav",
+   "edits": 3,
+   "words": 13,
+   "asr_s": 2.977,
+   "audio_s": 5.2,
+   "load": 18.6
+  },
+  {
+   "file": "edacc-0137.wav",
+   "edits": 2,
+   "words": 12,
+   "asr_s": 3.045,
+   "audio_s": 3.88,
+   "load": 18.6
+  },
+  {
+   "file": "edacc-0138.wav",
+   "edits": 4,
+   "words": 18,
+   "asr_s": 3.134,
+   "audio_s": 4.54,
+   "load": 17.9
+  },
+  {
+   "file": "edacc-0139.wav",
+   "edits": 5,
+   "words": 16,
+   "asr_s": 3.398,
+   "audio_s": 5.05,
+   "load": 17.5
+  },
+  {
+   "file": "edacc-0140.wav",
+   "edits": 1,
+   "words": 2,
+   "asr_s": 2.754,
+   "audio_s": 0.49,
+   "load": 17.5
+  },
+  {
+   "file": "edacc-0141.wav",
+   "edits": 3,
+   "words": 22,
+   "asr_s": 3.575,
+   "audio_s": 7.27,
+   "load": 16.8
+  },
+  {
+   "file": "edacc-0142.wav",
+   "edits": 6,
+   "words": 15,
+   "asr_s": 3.085,
+   "audio_s": 7.09,
+   "load": 16.8
+  },
+  {
+   "file": "edacc-0143.wav",
+   "edits": 4,
+   "words": 8,
+   "asr_s": 2.575,
+   "audio_s": 2.41,
+   "load": 15.9
+  },
+  {
+   "file": "edacc-0144.wav",
+   "edits": 1,
+   "words": 15,
+   "asr_s": 3.067,
+   "audio_s": 5.08,
+   "load": 15.5
+  },
+  {
+   "file": "edacc-0145.wav",
+   "edits": 5,
+   "words": 11,
+   "asr_s": 2.803,
+   "audio_s": 3.25,
+   "load": 15.5
+  },
+  {
+   "file": "edacc-0146.wav",
+   "edits": 2,
+   "words": 7,
+   "asr_s": 3.073,
+   "audio_s": 2.14,
+   "load": 14.9
+  },
+  {
+   "file": "edacc-0147.wav",
+   "edits": 3,
+   "words": 6,
+   "asr_s": 3.038,
+   "audio_s": 1.57,
+   "load": 14.9
+  },
+  {
+   "file": "edacc-0148.wav",
+   "edits": 2,
+   "words": 2,
+   "asr_s": 2.446,
+   "audio_s": 0.22,
+   "load": 14.5
+  },
+  {
+   "file": "edacc-0149.wav",
+   "edits": 2,
+   "words": 3,
+   "asr_s": 7.69,
+   "audio_s": 1.66,
+   "load": 14.3
+  },
+  {
+   "file": "edacc-0150.wav",
+   "edits": 3,
+   "words": 12,
+   "asr_s": 3.386,
+   "audio_s": 4.69,
+   "load": 14.6
+  },
+  {
+   "file": "edacc-0151.wav",
+   "edits": 5,
+   "words": 14,
+   "asr_s": 3.557,
+   "audio_s": 3.04,
+   "load": 14.5
+  },
+  {
+   "file": "edacc-0152.wav",
+   "edits": 0,
+   "words": 6,
+   "asr_s": 3.19,
+   "audio_s": 5.68,
+   "load": 14.5
+  },
+  {
+   "file": "edacc-0153.wav",
+   "edits": 0,
+   "words": 15,
+   "asr_s": 3.198,
+   "audio_s": 4.99,
+   "load": 14.6
+  },
+  {
+   "file": "edacc-0154.wav",
+   "edits": 0,
+   "words": 15,
+   "asr_s": 2.906,
+   "audio_s": 3.52,
+   "load": 14.7
+  },
+  {
+   "file": "edacc-0155.wav",
+   "edits": 0,
+   "words": 2,
+   "asr_s": 2.726,
+   "audio_s": 0.7,
+   "load": 14.7
+  },
+  {
+   "file": "edacc-0156.wav",
+   "edits": 1,
+   "words": 5,
+   "asr_s": 3.096,
+   "audio_s": 1.27,
+   "load": 15.2
+  },
+  {
+   "file": "edacc-0157.wav",
+   "edits": 2,
+   "words": 8,
+   "asr_s": 3.115,
+   "audio_s": 2.26,
+   "load": 15.2
+  },
+  {
+   "file": "edacc-0158.wav",
+   "edits": 5,
+   "words": 27,
+   "asr_s": 3.466,
+   "audio_s": 11.17,
+   "load": 15.6
+  },
+  {
+   "file": "edacc-0159.wav",
+   "edits": 2,
+   "words": 6,
+   "asr_s": 3.102,
+   "audio_s": 1.72,
+   "load": 15.7
+  },
+  {
+   "file": "edacc-0160.wav",
+   "edits": 7,
+   "words": 41,
+   "asr_s": 3.599,
+   "audio_s": 21.08,
+   "load": 15.7
+  },
+  {
+   "file": "edacc-0161.wav",
+   "edits": 2,
+   "words": 16,
+   "asr_s": 3.346,
+   "audio_s": 5.86,
+   "load": 15.1
+  },
+  {
+   "file": "edacc-0162.wav",
+   "edits": 0,
+   "words": 2,
+   "asr_s": 2.605,
+   "audio_s": 0.88,
+   "load": 16.2
+  },
+  {
+   "file": "edacc-0163.wav",
+   "edits": 0,
+   "words": 24,
+   "asr_s": 3.807,
+   "audio_s": 9.64,
+   "load": 16.2
+  },
+  {
+   "file": "edacc-0164.wav",
+   "edits": 1,
+   "words": 9,
+   "asr_s": 3.028,
+   "audio_s": 2.35,
+   "load": 15.9
+  },
+  {
+   "file": "edacc-0165.wav",
+   "edits": 1,
+   "words": 7,
+   "asr_s": 2.809,
+   "audio_s": 2.29,
+   "load": 15.7
+  },
+  {
+   "file": "edacc-0166.wav",
+   "edits": 3,
+   "words": 3,
+   "asr_s": 2.82,
+   "audio_s": 0.61,
+   "load": 15.7
+  },
+  {
+   "file": "edacc-0167.wav",
+   "edits": 2,
+   "words": 6,
+   "asr_s": 2.945,
+   "audio_s": 1.72,
+   "load": 15.7
+  },
+  {
+   "file": "edacc-0168.wav",
+   "edits": 3,
+   "words": 31,
+   "asr_s": 3.733,
+   "audio_s": 11.65,
+   "load": 15.4
+  },
+  {
+   "file": "edacc-0169.wav",
+   "edits": 5,
+   "words": 17,
+   "asr_s": 3.158,
+   "audio_s": 4.21,
+   "load": 15.4
+  },
+  {
+   "file": "edacc-0170.wav",
+   "edits": 0,
+   "words": 11,
+   "asr_s": 3.003,
+   "audio_s": 3.1,
+   "load": 16.0
+  },
+  {
+   "file": "edacc-0171.wav",
+   "edits": 4,
+   "words": 14,
+   "asr_s": 2.949,
+   "audio_s": 4.03,
+   "load": 16.0
+  },
+  {
+   "file": "edacc-0172.wav",
+   "edits": 1,
+   "words": 1,
+   "asr_s": 2.206,
+   "audio_s": 0.16,
+   "load": 15.5
+  },
+  {
+   "file": "edacc-0173.wav",
+   "edits": 6,
+   "words": 26,
+   "asr_s": 3.189,
+   "audio_s": 12.13,
+   "load": 15.5
+  },
+  {
+   "file": "edacc-0174.wav",
+   "edits": 1,
+   "words": 26,
+   "asr_s": 3.585,
+   "audio_s": 6.52,
+   "load": 14.8
+  },
+  {
+   "file": "edacc-0175.wav",
+   "edits": 1,
+   "words": 10,
+   "asr_s": 2.483,
+   "audio_s": 2.2,
+   "load": 14.3
+  },
+  {
+   "file": "edacc-0176.wav",
+   "edits": 3,
+   "words": 3,
+   "asr_s": 7.187,
+   "audio_s": 0.49,
+   "load": 13.9
+  },
+  {
+   "file": "edacc-0177.wav",
+   "edits": 3,
+   "words": 25,
+   "asr_s": 3.645,
+   "audio_s": 10.57,
+   "load": 13.3
+  },
+  {
+   "file": "edacc-0178.wav",
+   "edits": 1,
+   "words": 2,
+   "asr_s": 2.706,
+   "audio_s": 0.76,
+   "load": 13.3
+  },
+  {
+   "file": "edacc-0179.wav",
+   "edits": 2,
+   "words": 8,
+   "asr_s": 2.79,
+   "audio_s": 3.25,
+   "load": 13.5
+  },
+  {
+   "file": "edacc-0180.wav",
+   "edits": 6,
+   "words": 22,
+   "asr_s": 2.957,
+   "audio_s": 6.25,
+   "load": 12.9
+  },
+  {
+   "file": "edacc-0181.wav",
+   "edits": 4,
+   "words": 8,
+   "asr_s": 2.371,
+   "audio_s": 1.6,
+   "load": 12.9
+  },
+  {
+   "file": "edacc-0182.wav",
+   "edits": 4,
+   "words": 11,
+   "asr_s": 2.41,
+   "audio_s": 4.99,
+   "load": 12.9
+  },
+  {
+   "file": "edacc-0183.wav",
+   "edits": 0,
+   "words": 12,
+   "asr_s": 2.976,
+   "audio_s": 3.55,
+   "load": 12.9
+  },
+  {
+   "file": "edacc-0184.wav",
+   "edits": 4,
+   "words": 8,
+   "asr_s": 2.407,
+   "audio_s": 2.05,
+   "load": 12.7
+  },
+  {
+   "file": "edacc-0185.wav",
+   "edits": 2,
+   "words": 16,
+   "asr_s": 3.239,
+   "audio_s": 6.22,
+   "load": 12.7
+  },
+  {
+   "file": "edacc-0186.wav",
+   "edits": 3,
+   "words": 24,
+   "asr_s": 3.058,
+   "audio_s": 6.94,
+   "load": 12.3
+  },
+  {
+   "file": "edacc-0187.wav",
+   "edits": 4,
+   "words": 4,
+   "asr_s": 2.38,
+   "audio_s": 1.36,
+   "load": 12.3
+  },
+  {
+   "file": "edacc-0188.wav",
+   "edits": 2,
+   "words": 17,
+   "asr_s": 2.995,
+   "audio_s": 5.05,
+   "load": 11.9
+  },
+  {
+   "file": "edacc-0189.wav",
+   "edits": 0,
+   "words": 17,
+   "asr_s": 3.043,
+   "audio_s": 5.71,
+   "load": 11.9
+  },
+  {
+   "file": "edacc-0190.wav",
+   "edits": 1,
+   "words": 1,
+   "asr_s": 2.407,
+   "audio_s": 0.16,
+   "load": 11.6
+  },
+  {
+   "file": "edacc-0191.wav",
+   "edits": 1,
+   "words": 3,
+   "asr_s": 2.638,
+   "audio_s": 0.97,
+   "load": 11.6
+  },
+  {
+   "file": "edacc-0192.wav",
+   "edits": 5,
+   "words": 20,
+   "asr_s": 3.325,
+   "audio_s": 6.31,
+   "load": 11.3
+  },
+  {
+   "file": "edacc-0193.wav",
+   "edits": 1,
+   "words": 4,
+   "asr_s": 2.708,
+   "audio_s": 1.6,
+   "load": 10.9
+  },
+  {
+   "file": "edacc-0194.wav",
+   "edits": 2,
+   "words": 3,
+   "asr_s": 5.953,
+   "audio_s": 0.43,
+   "load": 10.8
+  },
+  {
+   "file": "edacc-0195.wav",
+   "edits": 6,
+   "words": 7,
+   "asr_s": 4.121,
+   "audio_s": 6.82,
+   "load": 10.5
+  },
+  {
+   "file": "edacc-0196.wav",
+   "edits": 1,
+   "words": 10,
+   "asr_s": 2.724,
+   "audio_s": 2.38,
+   "load": 10.5
+  },
+  {
+   "file": "edacc-0197.wav",
+   "edits": 0,
+   "words": 5,
+   "asr_s": 2.627,
+   "audio_s": 4.85,
+   "load": 10.3
+  },
+  {
+   "file": "edacc-0198.wav",
+   "edits": 0,
+   "words": 1,
+   "asr_s": 2.275,
+   "audio_s": 0.49,
+   "load": 10.3
+  },
+  {
+   "file": "edacc-0199.wav",
+   "edits": 2,
+   "words": 14,
+   "asr_s": 2.813,
+   "audio_s": 4.24,
+   "load": 10.0
+  }
+ ],
+ "dataset": "edinburghcstr/edacc test, accent == Indian English, seeded sample",
+ "note": "One sampled utterance whose reference is EdAcc's IGNORE_TIME_SEGMENT_IN_SCORING marker was dropped after the run; the summary is recomputed from the per-utterance edit and word counts (bench_live.summarise_wer). Reference and hypothesis text are not committed (EdAcc is CC-BY-SA 4.0 and contains conversational speech)."
+}
