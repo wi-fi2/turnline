@@ -6,8 +6,9 @@ Method (README "Method" has the prose version):
    pauses from train-shard clips, test uses pauses from test clips.
 2. Each policy is scored on finished turns (latency) and unfinished turns (FIR); see policy.py.
 3. For every fixed threshold T, each model's policy parameters are picked on validation as the
-   lowest-median-latency setting whose validation FIR is no higher than fixed-T's. The picked
-   setting is then run once on test.
+   setting with the lowest median ready latency (ties broken by p95, then by the median and p95
+   decision latency) whose validation FIR is no higher than fixed-T's. The picked setting is then
+   run once on test.
 4. 95% intervals by bootstrap (finished clips, unfinished clips and the pause pool resampled
    together), and paired: the same resample is used for both policies of a comparison.
 """
@@ -30,6 +31,14 @@ FIXED_MS = [300, 400, 500, 600, 700, 800, 1000, 1200, 1500]
 HEADLINE_FIXED_MS = 700  # chosen before any test result was seen
 MID_MS = [400, 600, 800]
 FALLBACK_MS = [800, 1000, 1200, 1500, 2000]
+# bootstrap statistic -> (result field, its interval field)
+BOOT_FIELDS = {
+    "p50": ("p50_ms", "p50_ci"),
+    "p95": ("p95_ms", "p95_ci"),
+    "dec_p50": ("decision_p50_ms", "decision_p50_ci"),
+    "dec_p95": ("decision_p95_ms", "decision_p95_ci"),
+    "fir": ("fir", "fir_ci"),
+}
 
 
 def pause_pool(rows: list[dict]) -> PausePool:
@@ -64,27 +73,29 @@ def frontier(policies, comp: dict, inc: dict, pool: PausePool) -> list[tuple]:
 
 
 def select(scored: list[tuple], max_fir: float):
-    """Lowest median latency (then p95) among policies whose FIR is within the target."""
+    """Lowest median ready latency (then p95, then decision latency) among policies within the FIR target."""
     ok = [(p, r) for p, r in scored if r["fir"] <= max_fir + 1e-12]
-    return min(ok, key=lambda pr: (pr[1]["p50_ms"], pr[1]["p95_ms"])) if ok else None
+    keys = ("p50_ms", "p95_ms", "decision_p50_ms", "decision_p95_ms")
+    return min(ok, key=lambda pr: tuple(pr[1].get(k, 0.0) for k in keys)) if ok else None
 
 
 def bootstrap(policies: dict, comp: dict, inc: dict, pool: PausePool, b: int, seed: int) -> dict:
-    """Bootstrap distributions of p50/p95/FIR for several policies. Every policy sees the same
-    resample, so differences between them are paired."""
+    """Bootstrap distributions of ready p50/p95, decision p50/p95 and FIR for several policies. Every
+    policy sees the same resample, so differences between them are paired."""
     rng = np.random.default_rng(seed)
-    latency = {n: p.decide(len(comp[n]["asr_ms"]), **comp[n])[1] for n, p in policies.items()}
-    decided = {n: p.decide(len(inc[n]["asr_ms"]), **inc[n])[0] for n, p in policies.items()}  # nominal times
-    n_c = len(next(iter(latency.values())))
-    n_i = len(next(iter(decided.values())))
-    out = {n: {"p50": np.empty(b), "p95": np.empty(b), "fir": np.empty(b)} for n in policies}
+    done = {n: p.decide(len(comp[n]["asr_ms"]), **comp[n]) for n, p in policies.items()}
+    nominal = {n: p.decide(len(inc[n]["asr_ms"]), **inc[n]).nominal for n, p in policies.items()}
+    n_c = len(next(iter(done.values())).ready)
+    n_i = len(next(iter(nominal.values())))
+    out = {n: {k: np.empty(b) for k in ("p50", "p95", "dec_p50", "dec_p95", "fir")} for n in policies}
     for k in range(b):
         ic, ii = rng.integers(0, n_c, n_c), rng.integers(0, n_i, n_i)
         boot_pool = PausePool(pool.p[rng.integers(0, len(pool.p), len(pool.p))])
         for n in policies:
-            lat = latency[n][ic]
-            out[n]["p50"][k], out[n]["p95"][k] = np.percentile(lat, [50, 95])
-            out[n]["fir"][k] = boot_pool.survival(decided[n][ii]).mean()
+            o = out[n]
+            o["p50"][k], o["p95"][k] = np.percentile(done[n].ready[ic], [50, 95])
+            o["dec_p50"][k], o["dec_p95"][k] = np.percentile(done[n].decided[ic], [50, 95])
+            o["fir"][k] = boot_pool.survival(nominal[n][ii]).mean()
     return out
 
 
@@ -163,16 +174,11 @@ def run(root: Path, feats: Path, out: Path, b: int = 1000, seed: int = 0, model_
         for name, pol in policies.items():
             res = summarise(**evaluate(pol, comp_test[name], inc_test[name], pool_test))
             bt = boots[name]
-            res.update({"p50_ci": ci(bt["p50"]), "p95_ci": ci(bt["p95"]), "fir_ci": ci(bt["fir"])})
+            res.update({ci_key: ci(bt[k]) for k, (_, ci_key) in BOOT_FIELDS.items()})
             if name != fname:
                 base, ref = boots[fname], row["test"][fname]
-                res["diff_vs_fixed"] = {
-                    "p50_ms": res["p50_ms"] - ref["p50_ms"],
-                    "p95_ms": res["p95_ms"] - ref["p95_ms"],
-                    "fir": res["fir"] - ref["fir"],
-                    "p50_ci": ci(bt["p50"] - base["p50"]),
-                    "p95_ci": ci(bt["p95"] - base["p95"]),
-                    "fir_ci": ci(bt["fir"] - base["fir"]),
+                res["diff_vs_fixed"] = {f: res[f] - ref[f] for f, _ in BOOT_FIELDS.values()} | {
+                    ci_key: ci(bt[k] - base[k]) for k, (_, ci_key) in BOOT_FIELDS.items()
                 }
             row["test"][name] = res
         matched.append(row)

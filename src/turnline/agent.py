@@ -3,6 +3,10 @@
 The session is driven by audio frames. Silence is counted in frames, so every endpointing decision
 depends only on the audio that arrived, and the replay harness reproduces it exactly. Model calls run
 in worker threads so audio keeps flowing while they work.
+
+ASR starts speculatively as soon as the VAD reports end of speech, whatever the endpointer, and is
+dropped if the speaker resumes. A silence timer therefore overlaps with transcription, and a model
+that reads the transcript waits for that same run rather than starting its own.
 """
 
 from __future__ import annotations
@@ -33,8 +37,7 @@ class Transport(Protocol):
 class Decision:
     wait_ms: float  # end the turn once silence since end of speech reaches this
     score: float | None = None
-    transcript: object | None = None  # asr.Transcript, when the endpointer already ran ASR
-    model_ms: float = 0.0
+    model_ms: float = 0.0  # time to the verdict, including any wait for the transcript
 
 
 class FixedEndpointer:
@@ -42,41 +45,41 @@ class FixedEndpointer:
         self.silence_ms = silence_ms
         self.name = f"fixed-{int(silence_ms)}ms"
 
-    async def decide(self, audio: np.ndarray, probs: np.ndarray, language: str) -> Decision:
+    async def decide(self, audio: np.ndarray, probs: np.ndarray, language: str, transcript=None) -> Decision:
         return Decision(self.silence_ms)
 
 
 class ScoredEndpointer:
     """Scores the turn once the VAD reports end of speech, then picks a wait from the score (the
-    same three-tier rule as endpoint.policy.Scored, so offline and live numbers describe one policy)."""
+    same three-tier rule as endpoint.policy.Scored, so offline and live numbers describe one policy).
+    With `needs_text`, it awaits the session's speculative transcript before scoring."""
 
-    def __init__(self, name: str, score_fn, hi: float, lo: float, mid_ms: float, fallback_ms: float):
-        self.name, self.score_fn = name, score_fn
+    def __init__(self, name: str, score_fn, hi: float, lo: float, mid_ms: float, fallback_ms: float, needs_text: bool = False):
+        self.name, self.score_fn, self.needs_text = name, score_fn, needs_text
         self.hi, self.lo, self.mid_ms, self.fallback_ms = hi, lo, mid_ms, fallback_ms
 
-    async def decide(self, audio: np.ndarray, probs: np.ndarray, language: str) -> Decision:
+    async def decide(self, audio: np.ndarray, probs: np.ndarray, language: str, transcript=None) -> Decision:
+        """`transcript` is an async function returning this turn's asr.Transcript."""
         t0 = time.perf_counter()
-        score, transcript = await asyncio.to_thread(self.score_fn, audio, probs, language)
+        tr = await transcript() if self.needs_text and transcript is not None else None
+        score = await asyncio.to_thread(self.score_fn, audio, probs, language, tr)
         wait = 0.0 if score >= self.hi else self.mid_ms if score >= self.lo else self.fallback_ms
-        return Decision(wait, score, transcript, (time.perf_counter() - t0) * 1000)
+        return Decision(wait, score, (time.perf_counter() - t0) * 1000)
 
 
-def learned_scorer(model, asr):
-    """Score function for the trained endpointer: acoustic features + ASR transcript features."""
-    from .asr import LANG_CODES
+def learned_scorer(model):
+    """Score function for the trained endpointer: acoustic features + transcript features."""
     from .endpoint import features as F
 
-    def score(audio: np.ndarray, probs: np.ndarray, language: str):
-        regions = speech_regions(probs)
-        tr = asr(audio, LANG_CODES.get(language, "en")) if model.needs_text else None
-        p, _ = model.score_one(F.acoustic(audio, regions), tr.text if tr else "", language, tr.logprob if tr else 0.0)
-        return p, tr
+    def score(audio: np.ndarray, probs: np.ndarray, language: str, tr) -> float:
+        p, _ = model.score_one(F.acoustic(audio, speech_regions(probs)), tr.text if tr else "", language, tr.logprob if tr else 0.0)
+        return p
 
     return score
 
 
 def smart_turn_scorer(st):
-    return lambda audio, probs, language: (st(audio), None)
+    return lambda audio, probs, language, tr: st(audio)
 
 
 @dataclass
@@ -109,6 +112,7 @@ class Session:
         self.eos_time = 0.0
         self.decision_task: asyncio.Task | None = None
         self.decision: Decision | None = None
+        self.asr_task: asyncio.Task | None = None  # speculative transcript of the current pause
         self.response_task: asyncio.Task | None = None
         self.playing_until = 0.0
         self.turn_id = 0
@@ -148,20 +152,41 @@ class Session:
             elif self.decision_task is not None:
                 self._note("resume", frame=ev.frame, silence_ms=(ev.speech_frame - self.eos_frame - 1) * FRAME_MS)
                 self.decision_task.cancel()
-                self.decision_task, self.decision = None, None
+                if self.asr_task is not None:
+                    self.asr_task.cancel()
+                self.decision_task, self.decision, self.asr_task = None, None, None
         elif ev and ev.kind == "speech_end" and self.turn_frames is not None:
             self.eos_frame = ev.speech_frame
             self.eos_time = self._time_of(ev.speech_frame)  # a frame arrives when its audio ends
             self._note("vad_end", frame=ev.frame, eos_frame=ev.speech_frame)
-            audio = np.concatenate(self.turn_frames)
-            self.decision_task = asyncio.create_task(self._decide(audio, np.array(self.turn_probs)))
+            audio, probs = np.concatenate(self.turn_frames), np.array(self.turn_probs)
+            self.asr_task = asyncio.create_task(self._transcribe(turn_audio(audio, speech_regions(probs))))
+            self.decision_task = asyncio.create_task(self._decide(audio, probs, self.asr_task))
         await self._maybe_end()
 
     def silence_ms(self) -> float:
         return (self.sm.frame - self.eos_frame) * FRAME_MS if self.eos_frame >= 0 else 0.0
 
-    async def _decide(self, audio: np.ndarray, probs: np.ndarray) -> None:
-        d = await self.c.endpointer.decide(audio, probs, self.c.language)
+    async def _transcribe(self, audio: np.ndarray):
+        """ASR of the turn so far. Returns (transcript, start, end) clock readings. A cancelled run
+        keeps the ASR lock until its worker thread finishes, so abandoned work never overlaps the next."""
+        from .asr import LANG_CODES
+
+        async with self.c.asr_lock:
+            t0 = self.clock()
+            work = asyncio.ensure_future(asyncio.to_thread(self.c.asr, audio, LANG_CODES.get(self.c.language, "en")))
+            try:
+                tr = await asyncio.shield(work)
+            except asyncio.CancelledError:
+                await asyncio.wait([work])
+                raise
+            return tr, t0, self.clock()
+
+    async def _decide(self, audio: np.ndarray, probs: np.ndarray, asr_task: asyncio.Task) -> None:
+        async def transcript():
+            return (await asyncio.shield(asr_task))[0]
+
+        d = await self.c.endpointer.decide(audio, probs, self.c.language, transcript)
         self.decision = d
         await self._maybe_end()
 
@@ -185,28 +210,23 @@ class Session:
         )
         trace.end(trace.start("endpoint", at_ms=0.0), policy=self.c.endpointer.name)
         trace.mark("endpoint")
-        audio = turn_audio(np.concatenate(self.turn_frames), speech_regions(np.array(self.turn_probs)))
+        asr_task = self.asr_task
         self._note("turn_end", turn=self.turn_id, score=d.score, wait_ms=d.wait_ms, frame=self.sm.frame)
-        self.turn_frames, self.turn_probs, self.decision, self.decision_task = None, [], None, None
+        self.turn_frames, self.turn_probs, self.decision, self.decision_task, self.asr_task = None, [], None, None, None
         await self.t.send_json({"type": "turn_end", "turn": self.turn_id, "policy": self.c.endpointer.name, "score": d.score})
         if self.c.max_turns and self.turn_id > self.c.max_turns:
             await self.t.send_json({"type": "limit", "reason": "demo turn limit reached"})
             return
-        self.response_task = asyncio.create_task(self._respond(self.turn_id, audio, d, trace))
+        self.response_task = asyncio.create_task(self._respond(self.turn_id, asr_task, trace))
 
-    async def _respond(self, turn: int, audio: np.ndarray, d: Decision, trace: TurnTrace) -> None:
+    async def _respond(self, turn: int, asr_task: asyncio.Task, trace: TurnTrace) -> None:
         spoken: list[str] = []
         status = "done"
         try:
-            tr = d.transcript
-            span = trace.start("asr")
-            if tr is None:
-                async with self.c.asr_lock:
-                    from .asr import LANG_CODES
-
-                    tr = await asyncio.to_thread(self.c.asr, audio, LANG_CODES.get(self.c.language, "en"))
-            trace.end(span, reused=d.transcript is not None, model_s=round(tr.seconds, 3))
-            trace.mark("asr")
+            tr, t0, t1 = await asr_task
+            at = [(t - trace.origin) * 1000 for t in (t0, t1)]
+            trace.end(trace.start("asr", at_ms=at[0]), at_ms=at[1], model_s=round(tr.seconds, 3))
+            trace.mark("asr", at_ms=max(at[1], trace.marks["endpoint"]))  # transcript in hand and turn over
             trace.attrs["transcript"] = tr.text
             await self.t.send_json({"type": "transcript", "turn": turn, "text": tr.text, "t_ms": round(trace.now_ms(), 1)})
             if not tr.text.strip():
@@ -311,6 +331,6 @@ class Session:
         self.events.append({"event": kind, **kw})
 
     async def close(self) -> None:
-        for task in (self.decision_task, self.response_task):
+        for task in (self.decision_task, self.asr_task, self.response_task):
             if task is not None and not task.done():
                 task.cancel()

@@ -68,7 +68,7 @@ def components(endpointer=None, llm=None, asr=None, **kw) -> Components:
 
 
 def scored(hi=0.8, lo=0.5, mid=600, fallback=1200, score=0.9):
-    return ScoredEndpointer("test", lambda audio, probs, lang: (score, None), hi, lo, mid, fallback)
+    return ScoredEndpointer("test", lambda audio, probs, lang, tr: score, hi, lo, mid, fallback)
 
 
 @pytest.fixture

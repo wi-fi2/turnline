@@ -7,8 +7,12 @@ A policy decides, at each pause, how long to wait before declaring the turn over
   resumes. A pause of duration d is cut off by a decision taken at time t when d > t. t is the
   policy's nominal time (its timer), with model compute counted as instant: a model that wrongly
   says "done" is charged with a cut-off even if it was too slow to act before the speaker resumed.
-* **latency**: over finished turns, the time from the last speech frame until the transcript is
-  ready for the LLM (decision delay plus any ASR still to run).
+* **latency**, over finished turns, measured from the last speech frame in two ways:
+  - *decision*: until the turn is declared over (the timer, plus model compute, plus for a model
+    that reads the transcript the ASR it has to wait for). This is the delay the endpointer adds.
+  - *ready*: until the turn is over and the transcript is in hand, so the LLM can start. Every
+    policy starts ASR speculatively when the VAD reports end of speech (the first check, 224 ms),
+    so a long timer overlaps with ASR. No policy gets credit for pipelining that another lacks.
 
 Pause durations come from an empirical pool (see the benchmark), and FIR is computed as an exact
 expectation over that pool rather than by pairing each clip with one random draw.
@@ -17,6 +21,7 @@ expectation over that pool rather than by pairing each clip with one random draw
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import NamedTuple
 
 import numpy as np
 
@@ -40,9 +45,22 @@ class PausePool:
         return 1.0 - np.searchsorted(self.p, t, side="right") / len(self.p)
 
 
+CHECK_MS = quantise(200.0)  # the VAD reports end of speech after 7 silent frames: the first check
+
+
+class Times(NamedTuple):
+    nominal: np.ndarray  # the policy's own timer: what FIR is judged at
+    decided: np.ndarray  # when the turn is declared over, compute included
+    ready: np.ndarray  # when it is over and the transcript is in hand
+
+
+def _ready(decided: np.ndarray, asr_ms: np.ndarray) -> np.ndarray:
+    return np.maximum(decided, CHECK_MS + asr_ms)  # speculative ASR from the first check, for every policy
+
+
 @dataclass(frozen=True)
 class Fixed:
-    """Wait a fixed silence time, then run ASR."""
+    """Wait a fixed silence time. ASR runs meanwhile, from the first check."""
 
     silence_ms: float
 
@@ -50,9 +68,9 @@ class Fixed:
     def name(self) -> str:
         return f"fixed-{int(self.silence_ms)}ms"
 
-    def decide(self, n: int, asr_ms: np.ndarray, **_) -> tuple[np.ndarray, np.ndarray]:
+    def decide(self, n: int, asr_ms: np.ndarray, **_) -> Times:
         t = np.full(n, quantise(self.silence_ms))
-        return t, t + asr_ms  # (nominal decision time, time the transcript is ready)
+        return Times(t, t, _ready(t, asr_ms))
 
 
 @dataclass(frozen=True)
@@ -63,9 +81,8 @@ class Scored:
     `mid_ms`; anything lower waits until `fallback_ms`. With hi == lo this is the usual one-shot
     "model says done, else fall back to a long timeout" policy.
 
-    `needs_asr` is true for a model that reads the transcript: ASR then runs before the decision and
-    its time is on the critical path for every turn; the transcript is reused once the turn ends.
-    For an audio-only model ASR starts only once the turn is declared over.
+    `needs_asr` is true for a model that reads the transcript: its verdict waits for ASR (started at
+    the check, alongside the acoustic features), so ASR time is on its decision path for every turn.
     """
 
     label: str
@@ -80,26 +97,28 @@ class Scored:
     def name(self) -> str:
         return f"{self.label}(hi={self.hi:.2f},lo={self.lo:.2f},mid={int(self.mid_ms)},fb={int(self.fallback_ms)})"
 
-    def decide(self, n: int, asr_ms: np.ndarray, score: np.ndarray, model_ms: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    def decide(self, n: int, asr_ms: np.ndarray, score: np.ndarray, model_ms: np.ndarray) -> Times:
         check = quantise(self.check_ms)
         nominal = np.where(score >= self.hi, check, np.where(score >= self.lo, quantise(self.mid_ms), quantise(self.fallback_ms)))
-        known = check + model_ms + (asr_ms if self.needs_asr else 0.0)
+        known = check + (np.maximum(model_ms, asr_ms) if self.needs_asr else model_ms)
         decided = np.maximum(nominal, known)  # a verdict cannot be acted on before the model has given it
-        ready = decided if self.needs_asr else decided + asr_ms
-        return nominal, ready
+        return Times(nominal, decided, _ready(decided, asr_ms))
 
 
 def evaluate(policy, complete: dict, incomplete: dict, pool: PausePool) -> dict:
     """`complete` / `incomplete` hold per-clip arrays: asr_ms, score, model_ms."""
-    _, ready = policy.decide(len(complete["asr_ms"]), **complete)
-    decided_inc, _ = policy.decide(len(incomplete["asr_ms"]), **incomplete)
-    return {"latency": ready, "fir_per_clip": pool.survival(decided_inc)}
+    done = policy.decide(len(complete["asr_ms"]), **complete)
+    cut = policy.decide(len(incomplete["asr_ms"]), **incomplete)
+    return {"latency": done.ready, "decision": done.decided, "fir_per_clip": pool.survival(cut.nominal)}
 
 
-def summarise(latency: np.ndarray, fir_per_clip: np.ndarray) -> dict:
+def summarise(latency: np.ndarray, fir_per_clip: np.ndarray, decision: np.ndarray) -> dict:
+    """`p50_ms` / `p95_ms` are the ready latency; `decision_*` the endpointer's own delay."""
     return {
         "fir": float(np.mean(fir_per_clip)),
         "p50_ms": float(np.percentile(latency, 50)),
         "p95_ms": float(np.percentile(latency, 95)),
         "mean_ms": float(np.mean(latency)),
+        "decision_p50_ms": float(np.percentile(decision, 50)),
+        "decision_p95_ms": float(np.percentile(decision, 95)),
     }

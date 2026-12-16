@@ -19,27 +19,31 @@ def arrays(n, score, asr=100.0, model=10.0):
     return {"asr_ms": np.full(n, asr), "score": np.asarray(score, float), "model_ms": np.full(n, model)}
 
 
-def test_fixed_latency_adds_asr_after_the_timeout_and_fir_is_pool_survival():
+def test_fixed_timer_overlaps_speculative_asr_and_fir_is_pool_survival():
     pool = PausePool([250, 400, 800, 1200])
     r = evaluate(Fixed(700), arrays(3, [0, 0, 0]), arrays(5, [0] * 5), pool)
-    assert np.allclose(r["latency"], 704 + 100)
+    assert np.allclose(r["latency"], 704) and np.allclose(r["decision"], 704)  # ASR (224 + 100) finished during the wait
+    slow = evaluate(Fixed(700), arrays(3, [0, 0, 0], asr=900), arrays(5, [0] * 5), pool)
+    assert np.allclose(slow["latency"], 224 + 900) and np.allclose(slow["decision"], 704)
     assert summarise(**r)["fir"] == pytest.approx(0.5)  # pauses of 800 and 1200 outlast 704 ms
 
 
-def test_scored_tiers_and_asr_on_the_critical_path():
+def test_scored_tiers_and_who_waits_for_asr():
     pol = Scored("m", hi=0.8, lo=0.5, mid_ms=600, fallback_ms=1200, needs_asr=True)
-    nominal, ready = pol.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
-    assert nominal.tolist() == [224, 608, 1216]
-    assert ready.tolist() == [224 + 5 + 300, 608, 1216]  # the transcript is already in hand
+    t = pol.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
+    assert t.nominal.tolist() == [224, 608, 1216]
+    assert t.decided.tolist() == [224 + 300, 608, 1216]  # the text model waits for its transcript
+    assert t.ready.tolist() == [524, 608, 1216]
     audio_only = Scored("st", 0.8, 0.5, 600, 1200, needs_asr=False)
-    nominal, ready = audio_only.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
-    assert nominal.tolist() == [224, 608, 1216] and ready.tolist() == [229 + 300, 908, 1516]
+    t = audio_only.decide(3, **arrays(3, [0.9, 0.6, 0.1], asr=300, model=5))
+    assert t.decided.tolist() == [229, 608, 1216]  # decides on audio alone ...
+    assert t.ready.tolist() == [524, 608, 1216]  # ... but the LLM still needs the transcript
 
 
 def test_slow_model_pays_in_latency_but_earns_no_cutoff_credit():
     pol = Scored("m", hi=0.8, lo=0.5, mid_ms=400, fallback_ms=800, needs_asr=True)
-    nominal, ready = pol.decide(2, **arrays(2, [0.6, 0.9], asr=900, model=0))
-    assert ready.tolist() == [224 + 900, 224 + 900]  # the mid tier says 416 ms, but ASR finishes later
+    t = pol.decide(2, **arrays(2, [0.6, 0.9], asr=900, model=0))
+    assert t.decided.tolist() == [224 + 900, 224 + 900]  # the mid tier says 416 ms, but ASR finishes later
     pool = PausePool([300, 500, 1000])
     fir = summarise(**evaluate(pol, arrays(1, [1.0]), arrays(2, [0.6, 0.9], asr=900, model=0), pool))["fir"]
     assert fir == pytest.approx((2 / 3 + 1.0) / 2)  # judged at 416 and 224 ms, not at 1124 ms
@@ -51,8 +55,7 @@ def test_expected_fir_matches_random_pairing():
     pol = Scored("m", 0.7, 0.4, 600, 1000, needs_asr=False)
     inc = arrays(2000, rng.uniform(size=2000), model=3)
     exact = summarise(**evaluate(pol, arrays(1, [1.0]), inc, pool))["fir"]
-    decided, _ = pol.decide(2000, **inc)
-    sampled = np.mean(rng.choice(pool.p, size=2000) > decided)
+    sampled = np.mean(rng.choice(pool.p, size=2000) > pol.decide(2000, **inc).nominal)
     assert exact == pytest.approx(sampled, abs=0.03)
 
 
@@ -61,6 +64,7 @@ def test_longer_fixed_thresholds_trade_latency_for_fewer_cutoffs():
     res = [summarise(**evaluate(Fixed(t), arrays(10, [0] * 10), arrays(10, [0] * 10), pool)) for t in (300, 700, 1500)]
     assert [r["fir"] for r in res] == sorted([r["fir"] for r in res], reverse=True)
     assert [r["p50_ms"] for r in res] == sorted(r["p50_ms"] for r in res)
+    assert [r["decision_p50_ms"] for r in res] == [320, 704, 1504]
 
 
 def test_select_picks_fastest_policy_within_the_fir_target():
@@ -72,6 +76,11 @@ def test_select_picks_fastest_policy_within_the_fir_target():
     ]
     assert select(scored, 0.05)[0] is b
     assert select(scored, 0.01) is None
+    tied = [
+        (a, {"fir": 0.0, "p50_ms": 900, "p95_ms": 1000, "decision_p50_ms": 800, "decision_p95_ms": 800}),
+        (b, {"fir": 0.0, "p50_ms": 900, "p95_ms": 1000, "decision_p50_ms": 224, "decision_p95_ms": 800}),
+    ]
+    assert select(tied, 0.05)[0] is b  # same ready time (ASR-bound): the quicker decision wins
 
 
 def test_bootstrap_is_paired_and_seeded():

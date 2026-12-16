@@ -103,7 +103,7 @@ async def run_episode(ep: Episode, c: Components, pace: float = 1.0, log: TraceL
             # As fast as possible, with model calls treated as instant: a pending endpointing decision
             # and a pending response both finish before the next frame. Whether the agent is still
             # talking is then decided by audio time alone, so every run is the same.
-            for task in (s.decision_task, s.response_task):
+            for task in (s.decision_task, s.asr_task, s.response_task):
                 if task is not None and not task.done():
                     await asyncio.wait([task])
             await asyncio.sleep(0)

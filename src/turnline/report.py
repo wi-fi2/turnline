@@ -12,28 +12,31 @@ def _iv(v: list[float], pct: bool = False) -> str:
 
 
 def endpointing_table(res: dict, names=("learned-all", "learned-acoustic", "smart-turn")) -> str:
+    """decision = end of speech to turn declared over; ready = turn over and transcript in hand."""
     lines = [
-        "| matched to | policy | FIR % [95% CI] | p50 ms [CI] | p95 ms [CI] | Δp50 vs fixed [CI] | Δp95 vs fixed [CI] |",
-        "|---|---|---|---|---|---|---|",
+        "| matched to | policy | FIR % [95% CI] | decision p50 / p95 ms | Δ decision p50 [CI] | ready p50 / p95 ms "
+        "| Δ ready p50 [CI] | Δ ready p95 [CI] |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for row in res["matched"]:
         fname = f"fixed-{row['fixed_ms']}ms"
         star = " (headline)" if row["fixed_ms"] == res.get("headline_fixed_ms") else ""
         f = row["test"][fname]
         lines.append(
-            f"| **{fname}**{star} | fixed | {f['fir'] * 100:.1f} {_iv(f['fir_ci'], True)} | {_ms(f['p50_ms'])} {_iv(f['p50_ci'])} | "
-            f"{_ms(f['p95_ms'])} {_iv(f['p95_ci'])} | | |"
+            f"| **{fname}**{star} | fixed | {f['fir'] * 100:.1f} {_iv(f['fir_ci'], True)} | "
+            f"{_ms(f['decision_p50_ms'])} / {_ms(f['decision_p95_ms'])} | | {_ms(f['p50_ms'])} / {_ms(f['p95_ms'])} | | |"
         )
         for n in names:
             t = row["test"].get(n)
             if t is None:
-                lines.append(f"| | {n} | no setting met the target on validation | | | | |")
+                lines.append(f"| | {n} | no setting met the target on validation | | | | | |")
                 continue
             d = t["diff_vs_fixed"]
             lines.append(
-                f"| | {n} | {t['fir'] * 100:.1f} {_iv(t['fir_ci'], True)} | {_ms(t['p50_ms'])} {_iv(t['p50_ci'])} | "
-                f"{_ms(t['p95_ms'])} {_iv(t['p95_ci'])} | {d['p50_ms']:+.0f} {_iv(d['p50_ci'])} | "
-                f"{d['p95_ms']:+.0f} {_iv(d['p95_ci'])} |"
+                f"| | {n} | {t['fir'] * 100:.1f} {_iv(t['fir_ci'], True)} | "
+                f"{_ms(t['decision_p50_ms'])} / {_ms(t['decision_p95_ms'])} | "
+                f"{d['decision_p50_ms']:+.0f} {_iv(d['decision_p50_ci'])} | {_ms(t['p50_ms'])} / {_ms(t['p95_ms'])} | "
+                f"{d['p50_ms']:+.0f} {_iv(d['p50_ci'])} | {d['p95_ms']:+.0f} {_iv(d['p95_ci'])} |"
             )
     return "\n".join(lines)
 

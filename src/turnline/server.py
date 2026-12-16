@@ -49,7 +49,7 @@ def load_policy(name: str = "endpointer") -> dict:
     return json.loads((MODEL_DIR / f"{name}.json").read_text())
 
 
-def make_endpointer(policy: str, asr):
+def make_endpointer(policy: str):
     if policy.startswith("fixed-"):
         return FixedEndpointer(float(policy.removeprefix("fixed-").removesuffix("ms")))
     if policy == "learned":
@@ -57,7 +57,9 @@ def make_endpointer(policy: str, asr):
 
         cfg = load_policy()
         model = Endpointer.load(MODEL_DIR / "endpointer.pkl")
-        return ScoredEndpointer("learned", learned_scorer(model, asr), cfg["hi"], cfg["lo"], cfg["mid_ms"], cfg["fallback_ms"])
+        return ScoredEndpointer(
+            "learned", learned_scorer(model), cfg["hi"], cfg["lo"], cfg["mid_ms"], cfg["fallback_ms"], needs_text=model.needs_text
+        )
     if policy == "smart-turn":
         from .endpoint.smartturn import SmartTurn
 
@@ -76,7 +78,7 @@ def build_components(cfg: ServeConfig) -> Components:
     llm = DemoLLM(cfg.llm_cache) if cfg.llm_mode == "demo" else RecordedLLM(cfg.llm_cache, mode=cfg.llm_mode)
     tts = ToneTTS() if cfg.tts == "tone" else PiperTTS()
     return Components(
-        asr=asr, llm=llm, tts=tts, endpointer=make_endpointer(cfg.policy, asr), vad_factory=SileroVAD, max_turns=cfg.max_turns
+        asr=asr, llm=llm, tts=tts, endpointer=make_endpointer(cfg.policy), vad_factory=SileroVAD, max_turns=cfg.max_turns
     )
 
 

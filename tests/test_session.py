@@ -101,3 +101,27 @@ async def test_llm_failure_ends_the_turn_with_an_error_instead_of_hanging():
 
     res = await run_episode(episode(Step(tone(800), 1500)), components(FixedEndpointer(400), llm=Broken()), pace=0)
     assert res["turns"][0]["status"].startswith("error: RuntimeError")
+
+
+async def test_asr_starts_at_end_of_speech_and_runs_once_per_turn_for_every_endpointer():
+    from conftest import FakeASR
+    from turnline.agent import ScoredEndpointer
+
+    seen = []
+    reads_text = ScoredEndpointer("text", lambda audio, probs, lang, tr: seen.append(tr.text) or 0.9, 0.8, 0.5, 600, 1200, needs_text=True)
+    for endpointer in (FixedEndpointer(700), reads_text):
+        asr = FakeASR("book a table")
+        c = components(endpointer, asr=asr)
+        res = await run_episode(episode(Step(tone(800), 1500)), c, pace=0)
+        assert res["turns"][0]["status"] == "done" and asr.calls == 1  # the text model reused the speculative run
+    assert seen == ["book a table"]
+
+
+async def test_speculative_transcript_is_dropped_when_the_speaker_resumes():
+    from conftest import FakeASR
+
+    asr = FakeASR()
+    c = components(FixedEndpointer(700), asr=asr)
+    res = await run_episode(episode(Step(tone(600), 400), Step(tone(600), 1500)), c, pace=0)
+    assert res["events"].count("resume") == 1 and res["events"].count("turn_end") == 1
+    assert asr.calls == 2  # one run abandoned at the resume, one for the finished turn
