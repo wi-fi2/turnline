@@ -132,5 +132,9 @@ def summarise(latency: np.ndarray, fir_per_clip: np.ndarray, decision: np.ndarra
             # finished turns the policy ends at the first check (score >= hi): a bimodal policy's
             # median can flip between the two modes, so this and the mean describe it better
             "first_check_share": float(np.mean(nominal <= CHECK_MS)),
+            # share of finished turns per timer value (a scored policy has at most three: check, mid, fallback)
+            "nominal_shares": {str(int(v)): float(np.mean(nominal == v)) for v in np.unique(nominal)}
+            if len(np.unique(nominal)) <= 3
+            else None,
         }
     return out
