@@ -45,7 +45,7 @@ def components(policy: str, llm_mode: str):
     return Components(
         asr=asr,
         llm=llm,
-        tts=PiperTTS(threads=1),
+        tts=PiperTTS(threads=2),  # same as the server; ASR and TTS rarely run at the same moment
         endpointer=make_endpointer(policy, asr),
         vad_factory=SileroVAD,
     )
