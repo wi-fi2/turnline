@@ -155,7 +155,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--asr", default="base", help="faster-whisper size (tiny, base) or 'groq'")
     s.add_argument("--tts", default="piper", choices=["piper", "tone"])
     s.add_argument("--traces", default="traces/turns.jsonl")
-    s.add_argument("--trust-proxy", action="store_true", help="read the client IP from X-Forwarded-For")
+    s.add_argument("--trust-proxy", action="store_true", help="client IP = last X-Forwarded-For hop (proxy-appended)")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=7860)
     s.set_defaults(fn=cmd_serve)

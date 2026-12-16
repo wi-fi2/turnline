@@ -51,9 +51,20 @@ def test_client_ip_trusts_forwarded_header_only_when_told():
     class C:
         host = "10.0.0.1"
 
-    h = {"x-forwarded-for": "203.0.113.9, 10.0.0.2"}
+    h = {"x-forwarded-for": "203.0.113.9"}
     assert client_ip(h, C(), trust_proxy=True) == "203.0.113.9"
     assert client_ip(h, C(), trust_proxy=False) == "10.0.0.1"
+
+
+def test_client_ip_ignores_hops_the_client_wrote_itself():
+    class C:
+        host = "10.0.0.1"
+
+    # A client sends its own X-Forwarded-For to dodge the per-IP limit; the proxy appends the real address.
+    for spoofed in ("1.2.3.4", "1.2.3.4, 5.6.7.8", " , "):
+        h = {"x-forwarded-for": f"{spoofed}, 198.51.100.7"}
+        assert client_ip(h, C(), trust_proxy=True) == "198.51.100.7"
+    assert client_ip({"x-forwarded-for": " , "}, C(), trust_proxy=True) == "10.0.0.1"
 
 
 def _client(**kw):

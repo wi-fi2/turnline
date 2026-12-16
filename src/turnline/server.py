@@ -36,7 +36,7 @@ class ServeConfig:
     asr: str = "base"  # faster-whisper size, or "groq"
     tts: str = "piper"  # piper | tone
     traces: str | None = "traces/turns.jsonl"
-    trust_proxy: bool = False  # take the client IP from X-Forwarded-For (set on Hugging Face Spaces)
+    trust_proxy: bool = False  # take the client IP from the last X-Forwarded-For hop (set on Hugging Face Spaces)
     sessions_per_ip: int = 5  # new conversations per IP per window
     window_s: float = 600.0
     max_concurrent: int = 2
@@ -109,8 +109,12 @@ class RateLimiter:
 
 
 def client_ip(headers, client, trust_proxy: bool) -> str:
+    """With a trusted proxy in front, the client is the hop that proxy appended: the rightmost entry of
+    X-Forwarded-For. Entries to its left come from the client itself and can be anything."""
     if trust_proxy and (xff := headers.get("x-forwarded-for")):
-        return xff.split(",")[0].strip()
+        hops = [h.strip() for h in xff.split(",") if h.strip()]
+        if hops:
+            return hops[-1]
     return client.host if client else "unknown"
 
 
