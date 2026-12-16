@@ -27,3 +27,15 @@ def test_auc_matches_pairwise_definition_with_ties():
 
 def test_ci_is_the_central_interval():
     assert ci(np.arange(1001)) == pytest.approx([25, 975])
+
+
+def test_committed_wer_result_keeps_counts_but_no_edacc_text():
+    import json
+    from pathlib import Path
+
+    from turnline.bench_live import summarise_wer
+
+    res = json.loads((Path(__file__).parent.parent / "results" / "wer_edacc_base.json").read_text())
+    assert all(set(u) == {"file", "edits", "words", "asr_s", "audio_s", "load"} for u in res["utterances"])
+    s, ref = summarise_wer(res["utterances"]), res["summary"]
+    assert (s["utterances"], s["words"], round(s["wer"], 4)) == (ref["utterances"], ref["words"], round(ref["wer"], 4))

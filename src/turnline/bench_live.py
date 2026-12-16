@@ -245,27 +245,33 @@ def summarise_wer(rows: list[dict], seed: int = 0, b: int = 1000) -> dict:
     }
 
 
+def _wer_row(file: str, edits: int, words: int, asr_s: float, n_samples: int, load_avg: float) -> dict:
+    """The committed per-utterance record: counts and timings, no text."""
+    return {
+        "file": file,
+        "edits": edits,
+        "words": words,
+        "asr_s": round(asr_s, 3),
+        "audio_s": round(n_samples / 16000, 2),
+        "load": round(load_avg, 1),
+    }
+
+
 def wer_bench(root: Path, model: str = "base", seed: int = 0, b: int = 1000, threads: int = 2) -> dict:
     from .asr import LocalWhisper
 
     asr = LocalWhisper(model, threads=threads)
     rows = []
-    for r in edacc(root):
-        audio = load(r["path"])
-        tr = asr(audio, "en")
-        e, n = wer(normalise(r["text"]), normalise(tr.text))
-        rows.append(
-            {
-                "file": r["file"],
-                "ref": r["text"],
-                "hyp": tr.text,
-                "edits": e,
-                "words": n,
-                "asr_s": round(tr.seconds, 3),
-                "audio_s": round(len(audio) / 16000, 2),
-                "load": round(os.getloadavg()[0], 1),
-            }
-        )
+    # Reference and hypothesis text stay out of results/ (EdAcc is CC-BY-SA conversational speech): they
+    # go to an uncommitted file under traces/, and the committed result keeps per-utterance counts only.
+    TRACES.mkdir(exist_ok=True)
+    with (TRACES / f"wer_edacc_{model}_text.jsonl").open("w") as text_log:
+        for r in edacc(root):
+            audio = load(r["path"])
+            tr = asr(audio, "en")
+            e, n = wer(normalise(r["text"]), normalise(tr.text))
+            text_log.write(json.dumps({"file": r["file"], "ref": r["text"], "hyp": tr.text}) + "\n")
+            rows.append(_wer_row(r["file"], e, n, tr.seconds, len(audio), os.getloadavg()[0]))
     summary = {"asr": asr.name, "threads": threads, **summarise_wer(rows, seed, b)}
     out = {"summary": summary, "utterances": rows, "dataset": "edinburghcstr/edacc test, accent == Indian English, seeded sample"}
     RESULTS.mkdir(exist_ok=True)
